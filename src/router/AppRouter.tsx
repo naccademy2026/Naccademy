@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
-import Header from "../components/layout/header/header_Navbar";
+import MergedHeader from "../components/layout/header/header_Navbar";
 import Sidebar from "../components/layout/default_Sidebar/sidebar";
 import Home from "../pages/Home/home_Landing";
 
@@ -24,12 +24,12 @@ const AppRouter: React.FC = () => {
   }, [location.pathname]);
 
   return (
-    <div className="min-h-screen bg-white">
-      {/* Header */}
-      <Header />
+    <div className="min-h-screen bg-white flex flex-col">
+      {/* Header/Navigation */}
+      <MergedHeader />
 
-      {/* Layout */}
-      <div className="flex">
+      {/* Content Area with Sidebar */}
+      <div className="flex flex-1 overflow-hidden">
         {/* Sidebar */}
         <Sidebar activeSection={activeSection} setActiveSection={setActiveSection} />
 

@@ -1,21 +1,12 @@
 import React, { useState, useRef, useEffect } from "react";
-
-// You'll need to import your SVG assets or replace with actual paths
-// import LogoImage from "../assets/Logo Image.svg";
-// import Notifications from "../assets/Notifications Icon.svg";
-// import SearchIcon from "../assets/Vector.svg";
+import notificationIconSrc from "../../../assets/icons/state_Notification.svg";
+import searchIconSrc from "../../../assets/icons/state_Search.svg";
 
 interface HeaderProps {
-  logoSrc?: string;
-  notificationIconSrc?: string;
-  searchIconSrc?: string;
   profileName?: string;
 }
 
 const MergedHeader: React.FC<HeaderProps> = ({
-  logoSrc = "D:\\NammaQA\\nAccademy_react\\src\\assets\\images\\image_NQALogo.svg",
-  notificationIconSrc = "D:\\NammaQA\\nAccademy_react\\src\\assets\\icons\\state_Notification.svg",
-  searchIconSrc = "D:\\NammaQA\\nAccademy_react\\src\\assets\\icons\\state_Search.svg",
   profileName = "Aleena"
 }) => {
   const [showSearch, setShowSearch] = useState(false);
@@ -30,30 +21,30 @@ const MergedHeader: React.FC<HeaderProps> = ({
   };
 
   return (
-    <div className="sticky top-0 z-40">
+    <div className="sticky top-0 z-40 bg-white">
       {/* Main Header */}
-      <header className="bg-white border-b border-black">
-        <div className="max-w-[1100px] mx-auto h-[90px] flex items-center justify-between px-[18px] gap-4">
+      <header className="border-b border-gray-300">
+        <div className="h-[60px] flex items-center justify-between px-6 gap-4">
           {/* Logo */}
           <div className="flex-shrink-0">
             <img 
-              src={logoSrc} 
+              src="/NQALogo.svg" 
               alt="NammaQA" 
-              className="h-9"
+              className="h-8 w-auto"
             />
           </div>
 
           {/* Right Section */}
-          <div className="flex items-center gap-5">
+          <div className="flex items-center gap-6 ml-auto">
             {/* Search Box */}
             <div className="relative flex items-center gap-2">
               <input
                 ref={inputRef}
                 type="text"
                 placeholder="Search"
-                className={`h-9 rounded-full bg-[#F7F8FA] text-sm border outline-none transition-all duration-300 ease-in-out order-1 ${
+                className={`h-9 rounded-full bg-gray-100 text-sm border outline-none transition-all duration-300 ease-in-out order-1 ${
                   showSearch 
-                    ? "w-[200px] md:w-[200px] opacity-100 pointer-events-auto px-3 border-[#E6E6E6]" 
+                    ? "w-[220px] opacity-100 pointer-events-auto px-4 border-gray-300" 
                     : "w-0 opacity-0 pointer-events-none p-0 border-transparent"
                 }`}
                 aria-label="Search input"
@@ -61,54 +52,61 @@ const MergedHeader: React.FC<HeaderProps> = ({
               />
 
               <button
-                className="bg-transparent border-none cursor-pointer p-2 inline-flex items-center justify-center rounded-lg order-2"
+                className="bg-transparent border-none cursor-pointer p-2 inline-flex items-center justify-center rounded-lg hover:bg-gray-100 transition-colors order-2"
                 aria-label={showSearch ? "Close search" : "Open search"}
                 onClick={() => setShowSearch(s => !s)}
               >
-                <img src={searchIconSrc} alt="" className="w-[18px] h-[18px] block" />
+                <img src={searchIconSrc} alt="" className="w-5 h-5" />
               </button>
             </div>
 
             {/* Notifications */}
-            <button className="bg-transparent border-none cursor-pointer p-1.5" aria-label="notifications">
-              <img src={notificationIconSrc} alt="notifications" className="w-[22px] h-[22px]" />
+            <button className="bg-transparent border-none cursor-pointer p-2 hover:bg-gray-100 rounded-lg transition-colors" aria-label="notifications">
+              <img src={notificationIconSrc} alt="notifications" className="w-6 h-6" />
             </button>
 
             {/* Profile Pill */}
-            <div className="flex items-center gap-2 bg-white rounded-full py-1.5 px-2.5 border border-[#f0f0f0]">
+            <div className="flex items-center gap-3 bg-white rounded-full py-1.5 px-3 border border-gray-200 hover:shadow-sm transition-shadow">
               <div className="w-8 h-8 rounded-full bg-gradient-to-b from-[#ecd5c5] to-[#c6e0ff]" />
-              <span className="font-semibold text-[#222] text-sm">{profileName}</span>
+              <span className="font-semibold text-gray-900 text-sm whitespace-nowrap">{profileName}</span>
             </div>
           </div>
         </div>
       </header>
 
-      {/* Second Header / Navigation */}
-      <div className="bg-[#f5f5f5] py-2.5 px-5 border-b border-black">
-        <nav className="flex gap-[50px] items-center justify-center">
-          <a href="#" className="no-underline text-[#333] text-lg font-normal hover:text-black transition-colors">
+      {/* Navigation Bar */}
+      <nav className="bg-white border-b border-gray-300">
+        <div className="px-6 flex items-center h-12 gap-8">
+          <a href="#" className="no-underline text-gray-700 text-sm font-normal hover:text-gray-900 transition-colors relative group">
             Community
+            <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gray-900 group-hover:w-full transition-all"></span>
           </a>
-          <a href="#" className="no-underline text-[#333] text-lg font-normal hover:text-black transition-colors">
+          <a href="#" className="no-underline text-gray-700 text-sm font-normal hover:text-gray-900 transition-colors relative group">
             nAcademy
+            <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gray-900 group-hover:w-full transition-all"></span>
           </a>
-          <a href="#" className="no-underline text-[#333] text-lg font-normal hover:text-black transition-colors">
+          <a href="#" className="no-underline text-gray-700 text-sm font-normal hover:text-gray-900 transition-colors relative group">
             Articles
+            <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gray-900 group-hover:w-full transition-all"></span>
           </a>
-          <a href="#" className="no-underline text-[#333] text-lg font-normal hover:text-black transition-colors">
+          <a href="#" className="no-underline text-gray-700 text-sm font-normal hover:text-gray-900 transition-colors relative group">
             Abyasa
+            <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gray-900 group-hover:w-full transition-all"></span>
           </a>
-          <a href="#" className="no-underline text-[#333] text-lg font-normal hover:text-black transition-colors">
+          <a href="#" className="no-underline text-gray-700 text-sm font-normal hover:text-gray-900 transition-colors relative group">
             nCareer
+            <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gray-900 group-hover:w-full transition-all"></span>
           </a>
-          <a href="#" className="no-underline text-[#333] text-lg font-normal hover:text-black transition-colors">
+          <a href="#" className="no-underline text-gray-700 text-sm font-normal hover:text-gray-900 transition-colors relative group">
             Hire From Us
+            <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gray-900 group-hover:w-full transition-all"></span>
           </a>
-          <a href="#" className="no-underline text-[#333] text-lg font-normal hover:text-black transition-colors">
+          <a href="#" className="no-underline text-gray-700 text-sm font-normal hover:text-gray-900 transition-colors relative group">
             Reach Out to Us
+            <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gray-900 group-hover:w-full transition-all"></span>
           </a>
-        </nav>
-      </div>
+        </div>
+      </nav>
     </div>
   );
 };
