@@ -1,0 +1,187 @@
+// src/pages/Home/Home.tsx
+import React from "react";
+
+const Home: React.FC = () => {
+  return (
+    <div className="w-full min-h-screen bg-white">
+      {/* Hero Section */}
+      <section className="relative w-full h-[500px] bg-gradient-to-r from-blue-50 to-indigo-50 flex items-center justify-center overflow-hidden">
+        <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1200')] bg-cover bg-center opacity-20"></div>
+        <div className="relative z-10 text-center px-6 max-w-4xl">
+          <h1 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6">
+            Welcome to nAcademy
+          </h1>
+          <p className="text-xl md:text-2xl text-gray-700 mb-8">
+            Transform your career with industry-leading courses
+          </p>
+          <button className="bg-[#031D4F] text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-[#042a6b] transition-all duration-300 shadow-lg hover:shadow-xl">
+            Explore Courses
+          </button>
+        </div>
+      </section>
+
+      {/* Ongoing Batches Section */}
+      <section className="max-w-7xl mx-auto px-6 py-16">
+        <div className="flex items-center justify-between mb-8">
+          <h2 className="text-3xl font-bold text-gray-900">Ongoing Batches</h2>
+          <button className="text-[#031D4F] font-semibold hover:underline">
+            Explore more →
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {/* Course Card 1 */}
+          <div className="bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100 hover:shadow-xl transition-shadow duration-300">
+            <div className="h-48 bg-gradient-to-br from-blue-400 to-blue-600 relative">
+              <div className="absolute top-4 left-4 bg-blue-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
+                ONLINE
+              </div>
+            </div>
+            <div className="p-6">
+              <h3 className="text-xl font-bold text-gray-900 mb-2">JAVA</h3>
+              <p className="text-sm text-gray-600 mb-4">Batch Code</p>
+              <p className="text-sm text-gray-500 mb-6">00:00 AM/PM</p>
+              <button className="w-full bg-[#031D4F] text-white py-3 rounded-lg font-semibold hover:bg-[#042a6b] transition-colors">
+                View More
+              </button>
+            </div>
+          </div>
+
+          {/* Course Card 2 */}
+          <div className="bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100 hover:shadow-xl transition-shadow duration-300">
+            <div className="h-48 bg-gradient-to-br from-green-400 to-green-600 relative">
+              <div className="absolute top-4 left-4 bg-green-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
+                OFFLINE
+              </div>
+            </div>
+            <div className="p-6">
+              <h3 className="text-xl font-bold text-gray-900 mb-2">Professional Starter: Software Testing (Python)</h3>
+              <p className="text-sm text-gray-600 mb-4">Batch Code</p>
+              <p className="text-sm text-gray-500 mb-6">00:00 AM/PM</p>
+              <button className="w-full bg-[#031D4F] text-white py-3 rounded-lg font-semibold hover:bg-[#042a6b] transition-colors">
+                View More
+              </button>
+            </div>
+          </div>
+
+          {/* Course Card 3 */}
+          <div className="bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100 hover:shadow-xl transition-shadow duration-300">
+            <div className="h-48 bg-gradient-to-br from-purple-400 to-purple-600 relative">
+              <div className="absolute top-4 left-4 bg-purple-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
+                ONLINE
+              </div>
+            </div>
+            <div className="p-6">
+              <h3 className="text-xl font-bold text-gray-900 mb-2">Professional Starter: Test Automation (Selenium)</h3>
+              <p className="text-sm text-gray-600 mb-4">Batch Code</p>
+              <p className="text-sm text-gray-500 mb-6">00:00 AM/PM</p>
+              <button className="w-full bg-[#031D4F] text-white py-3 rounded-lg font-semibold hover:bg-[#042a6b] transition-colors">
+                View More
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Upcoming Batches Section */}
+      <section className="max-w-7xl mx-auto px-6 py-16 bg-gray-50">
+        <div className="flex items-center justify-between mb-8">
+          <h2 className="text-3xl font-bold text-gray-900">Upcoming Batches</h2>
+          <button className="text-[#031D4F] font-semibold hover:underline">
+            Explore more →
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {/* Upcoming Course Card 1 */}
+          <div className="bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100 hover:shadow-xl transition-shadow duration-300">
+            <div className="h-48 bg-gradient-to-br from-orange-400 to-orange-600 relative">
+              <div className="absolute top-4 left-4 bg-orange-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
+                STARTING SOON
+              </div>
+            </div>
+            <div className="p-6">
+              <h3 className="text-xl font-bold text-gray-900 mb-2">Full Stack Development</h3>
+              <p className="text-sm text-gray-600 mb-4">Batch Code: FS-2024-01</p>
+              <p className="text-sm text-gray-500 mb-6">Starts: January 15, 2025</p>
+              <button className="w-full bg-[#031D4F] text-white py-3 rounded-lg font-semibold hover:bg-[#042a6b] transition-colors">
+                Register Now
+              </button>
+            </div>
+          </div>
+
+          {/* Upcoming Course Card 2 */}
+          <div className="bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100 hover:shadow-xl transition-shadow duration-300">
+            <div className="h-48 bg-gradient-to-br from-pink-400 to-pink-600 relative">
+              <div className="absolute top-4 left-4 bg-pink-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
+                STARTING SOON
+              </div>
+            </div>
+            <div className="p-6">
+              <h3 className="text-xl font-bold text-gray-900 mb-2">Data Science & Analytics</h3>
+              <p className="text-sm text-gray-600 mb-4">Batch Code: DS-2024-02</p>
+              <p className="text-sm text-gray-500 mb-6">Starts: January 20, 2025</p>
+              <button className="w-full bg-[#031D4F] text-white py-3 rounded-lg font-semibold hover:bg-[#042a6b] transition-colors">
+                Register Now
+              </button>
+            </div>
+          </div>
+
+          {/* Upcoming Course Card 3 */}
+          <div className="bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100 hover:shadow-xl transition-shadow duration-300">
+            <div className="h-48 bg-gradient-to-br from-teal-400 to-teal-600 relative">
+              <div className="absolute top-4 left-4 bg-teal-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
+                STARTING SOON
+              </div>
+            </div>
+            <div className="p-6">
+              <h3 className="text-xl font-bold text-gray-900 mb-2">Cloud Computing & DevOps</h3>
+              <p className="text-sm text-gray-600 mb-4">Batch Code: CC-2024-03</p>
+              <p className="text-sm text-gray-500 mb-6">Starts: January 25, 2025</p>
+              <button className="w-full bg-[#031D4F] text-white py-3 rounded-lg font-semibold hover:bg-[#042a6b] transition-colors">
+                Register Now
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Stats Section */}
+      <section className="max-w-7xl mx-auto px-6 py-16">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 text-center">
+          <div className="p-6">
+            <h3 className="text-4xl font-bold text-[#031D4F] mb-2">5000+</h3>
+            <p className="text-gray-600 font-medium">Students Enrolled</p>
+          </div>
+          <div className="p-6">
+            <h3 className="text-4xl font-bold text-[#031D4F] mb-2">50+</h3>
+            <p className="text-gray-600 font-medium">Expert Instructors</p>
+          </div>
+          <div className="p-6">
+            <h3 className="text-4xl font-bold text-[#031D4F] mb-2">100+</h3>
+            <p className="text-gray-600 font-medium">Courses Available</p>
+          </div>
+          <div className="p-6">
+            <h3 className="text-4xl font-bold text-[#031D4F] mb-2">95%</h3>
+            <p className="text-gray-600 font-medium">Placement Rate</p>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="bg-[#031D4F] text-white py-20">
+        <div className="max-w-4xl mx-auto text-center px-6">
+          <h2 className="text-4xl font-bold mb-6">Ready to Start Your Journey?</h2>
+          <p className="text-xl mb-8 text-gray-200">
+            Join thousands of students who have transformed their careers with nAcademy
+          </p>
+          <button className="bg-white text-[#031D4F] px-8 py-4 rounded-full text-lg font-semibold hover:bg-gray-100 transition-all duration-300 shadow-lg hover:shadow-xl">
+            Get Started Today
+          </button>
+        </div>
+      </section>
+    </div>
+  );
+};
+
+export default Home;
