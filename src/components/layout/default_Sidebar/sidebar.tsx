@@ -42,31 +42,35 @@ const Sidebar: React.FC<SidebarProps> = ({ activeSection, setActiveSection }) =>
     }
   }, [location.pathname]);
 
-  const handleMenuClick = (item: MenuItem) => {
-    setActiveSection(item.id);
-    navigate(item.route);
-  };
+  // const handleMenuClick = (item: MenuItem) => {
+  //   setActiveSection(item.id);
+  //   navigate(item.route);
+  // };
 
   const handleBackClick = () => {
     navigate("/home");
   };
 
   return (
-    <aside style={{ display: "flex", flexDirection: "column", minHeight: "100vh" }}>
-
+    <>
       {/* Inject Mada font + styles */}
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Mada:wght@400;500;600;700&display=swap');
 
         .sidebar-wrapper {
+          position: fixed;
+          left: 0;
+          top: 128px;
           width: 280px;
-          min-height: 100vh;
+          height: calc(100vh - 128px);
           background: #ffffff;
           border-right: 1px solid #e5e7eb;
           padding-top: 40px;
           font-family: 'Mada', sans-serif;
           display: flex;
           flex-direction: column;
+          overflow-y: auto;
+          z-index: 30;
         }
 
         .back-button {
@@ -77,8 +81,8 @@ const Sidebar: React.FC<SidebarProps> = ({ activeSection, setActiveSection }) =>
           margin-bottom: 32px;
           background: none;
           border: none;
-          color: #374151;
-          font-size: 18px;
+          color: #000000;
+          font-size: 28px;
           font-weight: 500;
           cursor: pointer;
           transition: color 0.2s;
@@ -96,23 +100,24 @@ const Sidebar: React.FC<SidebarProps> = ({ activeSection, setActiveSection }) =>
         .menu-list {
           display: flex;
           flex-direction: column;
-          gap: 4px;
+          gap: 1px;
         }
 
         .menu-item {
           display: flex;
           align-items: center;
           gap: 14px;
-          padding: 14px 16px;
+          padding: 6px 16px;
           background: none;
           border: none;
           width: 100%;
           text-align: left;
           cursor: pointer;
           font-size: 16px;
-          color: #4b5563;
+          color: #000000;
           transition: all 0.2s;
           font-weight: 400;
+          text-decoration: none;
         }
 
         .menu-item:hover {
@@ -135,11 +140,11 @@ const Sidebar: React.FC<SidebarProps> = ({ activeSection, setActiveSection }) =>
           display: flex;
           align-items: center;
           justify-content: center;
+          flex-shrink: 0;
         }
       `}</style>
 
-      <div className="sidebar-wrapper">
-
+      <aside className="sidebar-wrapper">
         {/* Back Button */}
         <button className="back-button" onClick={handleBackClick}>
           ← <span>nAcademy</span>
@@ -163,9 +168,8 @@ const Sidebar: React.FC<SidebarProps> = ({ activeSection, setActiveSection }) =>
             ))}
           </div>
         </nav>
-
-      </div>
-    </aside>
+      </aside>
+    </>
   );
 };
 

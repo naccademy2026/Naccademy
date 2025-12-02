@@ -33,27 +33,24 @@ const AppRouter: React.FC = () => {
       {/* Header/Navigation */}
       <MergedHeader />
 
-      {/* Content Area with Sidebar */}
-      <div className="flex flex-1 overflow-hidden">
-        {/* Sidebar */}
-        <Sidebar activeSection={activeSection} setActiveSection={setActiveSection} />
+      {/* Sidebar (Fixed) */}
+      <Sidebar activeSection={activeSection} setActiveSection={setActiveSection} />
 
-        {/* Main Content */}
-        <main className="flex-1 overflow-auto">
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/home" element={<Home />} />
-            <Route path="/explore" element={<CourseDetails />} />
-            <Route path="/classrooms" element={<ClassRoom />} />
-            <Route path="/attendance" element={<Attendance />} />
-            <Route path="/placements" element={<Placement />} />
-            <Route path="/profile" element={<ProfileLanding />} />
+      {/* Main Content - with left margin for fixed sidebar */}
+      <main className="flex-1 overflow-auto" style={{ marginLeft: "280px" }}>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/home" element={<Home />} />
+          <Route path="/explore" element={<CourseDetails />} />
+          <Route path="/classrooms" element={<ClassRoom />} />
+          <Route path="/attendance" element={<Attendance />} />
+          <Route path="/placements" element={<Placement />} />
+          <Route path="/profile" element={<ProfileLanding />} />
 
-            {/* Catch-all */}
-            <Route path="*" element={<Navigate to="/home" replace />} />
-          </Routes>
-        </main>
-      </div>
+          {/* Catch-all */}
+          <Route path="*" element={<Navigate to="/home" replace />} />
+        </Routes>
+      </main>
     </div>
   );
 };
