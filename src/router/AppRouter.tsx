@@ -51,6 +51,9 @@ const AppRouter: React.FC = () => {
           <Route path="*" element={<Navigate to="/home" replace />} />
         </Routes>
       </main>
+
+      {/* Footer */}
+      {/* <Footer /> */}
     </div>
   );
 };
