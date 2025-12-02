@@ -1,0 +1,37 @@
+{
+  "classroom": {
+    "title": "My Classrooms",
+    "image": "/images/classroom.png",
+    "buttonText": "Join Class"
+  },
+  "noCourses": {
+    "title": "Not joined to any courses?",
+    "cta": "Explore more"
+  },
+  "courses": [
+    {
+      "id": 1,
+      "title": "Cybersecurity and Security Testing",
+      "type": "OFFLINE",
+      "rating": 4.0,
+      "students": 2000,
+      "image": "/images/course1.png"
+    },
+    {
+      "id": 2,
+      "title": "Professional Starter Development: Java Full Stack",
+      "type": "OFFLINE",
+      "rating": 4.0,
+      "students": 2000,
+      "image": "/images/course2.png"
+    },
+    {
+      "id": 3,
+      "title": "Professional Starter Development: Django with Python",
+      "type": "OFFLINE",
+      "rating": 4.0,
+      "students": 2000,
+      "image": "/images/course3.png"
+    }
+  ]
+}
