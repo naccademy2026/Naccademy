@@ -1,12 +1,13 @@
 // src/pages/Home/Home.tsx
 import React from "react";
+import HeroImage from "../../assets/images/image_HomeCarousel.svg";
 
 const Home: React.FC = () => {
   return (
-    <div className="w-full min-h-screen bg-white">
+    <div className="w-full min-h-screen bg-white" style={{ paddingLeft: "50px", paddingRight: "80px", paddingTop: "10px" }}>
       {/* Hero Section */}
-      <section className="relative w-full h-[500px] bg-gradient-to-r from-blue-50 to-indigo-50 flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1200')] bg-cover bg-center opacity-20"></div>
+      <section className="relative w-full h-[500px] bg-gradient-to-r from-blue-50 to-indigo-50 flex items-center justify-center overflow-hidden rounded-lg">
+        <img src={HeroImage} alt="Hero" className="absolute inset-0 w-full h-full object-cover opacity-50 rounded-lg" />
         <div className="relative z-10 text-center px-6 max-w-4xl">
           <h1 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6">
             Welcome to nAcademy
@@ -21,7 +22,7 @@ const Home: React.FC = () => {
       </section>
 
       {/* Ongoing Batches Section */}
-      <section className="max-w-7xl mx-auto px-6 py-16">
+      <section className="py-16">
         <div className="flex items-center justify-between mb-8">
           <h2 className="text-3xl font-bold text-gray-900">Ongoing Batches</h2>
           <button className="text-[#031D4F] font-semibold hover:underline">
@@ -84,7 +85,7 @@ const Home: React.FC = () => {
       </section>
 
       {/* Upcoming Batches Section */}
-      <section className="max-w-7xl mx-auto px-6 py-16 bg-gray-50">
+      <section className="py-16 bg-gray-50 -mx-[50px] -mr-[80px] px-[50px] pr-[80px] rounded-lg">
         <div className="flex items-center justify-between mb-8">
           <h2 className="text-3xl font-bold text-gray-900">Upcoming Batches</h2>
           <button className="text-[#031D4F] font-semibold hover:underline">
@@ -147,7 +148,7 @@ const Home: React.FC = () => {
       </section>
 
       {/* Stats Section */}
-      <section className="max-w-7xl mx-auto px-6 py-16">
+      <section className="py-16">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 text-center">
           <div className="p-6">
             <h3 className="text-4xl font-bold text-[#031D4F] mb-2">5000+</h3>
@@ -169,8 +170,8 @@ const Home: React.FC = () => {
       </section>
 
       {/* CTA Section */}
-      <section className="bg-[#031D4F] text-white py-20">
-        <div className="max-w-4xl mx-auto text-center px-6">
+      <section className="bg-[#031D4F] text-white py-20 -mx-[50px] -mr-[80px] px-[50px] pr-[80px] rounded-lg">
+        <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-4xl font-bold mb-6">Ready to Start Your Journey?</h2>
           <p className="text-xl mb-8 text-gray-200">
             Join thousands of students who have transformed their careers with nAcademy
