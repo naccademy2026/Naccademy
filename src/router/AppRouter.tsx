@@ -3,6 +3,11 @@ import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import MergedHeader from "../components/layout/header/header_Navbar";
 import Sidebar from "../components/layout/default_Sidebar/sidebar";
 import Home from "../pages/Home/home_Landing";
+import CourseDetails from "../pages/ExploreCourses/CourseDetails";
+import ClassRoom from "../pages/MyClassroom/Class_Room";
+import Attendance from "../pages/Attendance/Attendance";
+import Placement from "../pages/Placements/Placement";
+import ProfileLanding from "../pages/Profile/profile_Landing";
 
 const AppRouter: React.FC = () => {
   const [activeSection, setActiveSection] = useState<string>("home");
@@ -38,56 +43,11 @@ const AppRouter: React.FC = () => {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/home" element={<Home />} />
-
-            <Route
-              path="/explore"
-              element={
-                <div className="p-8">
-                  <h2 className="text-2xl font-bold">Explore Courses</h2>
-                  <p className="mt-4 text-gray-600">Browse and enroll in courses here.</p>
-                </div>
-              }
-            />
-
-            <Route
-              path="/classrooms"
-              element={
-                <div className="p-8">
-                  <h2 className="text-2xl font-bold">My Classrooms</h2>
-                  <p className="mt-4 text-gray-600">Your enrolled classrooms will appear here.</p>
-                </div>
-              }
-            />
-
-            <Route
-              path="/attendance"
-              element={
-                <div className="p-8">
-                  <h2 className="text-2xl font-bold">Attendance</h2>
-                  <p className="mt-4 text-gray-600">Track your attendance records here.</p>
-                </div>
-              }
-            />
-
-            <Route
-              path="/placements"
-              element={
-                <div className="p-8">
-                  <h2 className="text-2xl font-bold">Placements</h2>
-                  <p className="mt-4 text-gray-600">View placement opportunities and updates.</p>
-                </div>
-              }
-            />
-
-            <Route
-              path="/profile"
-              element={
-                <div className="p-8">
-                  <h2 className="text-2xl font-bold">Profile</h2>
-                  <p className="mt-4 text-gray-600">Manage your profile settings here.</p>
-                </div>
-              }
-            />
+            <Route path="/explore" element={<CourseDetails />} />
+            <Route path="/classrooms" element={<ClassRoom />} />
+            <Route path="/attendance" element={<Attendance />} />
+            <Route path="/placements" element={<Placement />} />
+            <Route path="/profile" element={<ProfileLanding />} />
 
             {/* Catch-all */}
             <Route path="*" element={<Navigate to="/home" replace />} />

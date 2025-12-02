@@ -1,6 +1,6 @@
 // src/components/layout/Sidebar.tsx
-import React from "react";
-import { useNavigate } from "react-router-dom";
+import React, { useEffect } from "react";
+import { useNavigate, useLocation, Link } from "react-router-dom";
 import homeIcon from "../../../assets/icons/state_Home.svg";
 import exploreIcon from "../../../assets/icons/state_Explore.svg";
 import classroomIcon from "../../../assets/icons/state_Classrooms.svg";
@@ -22,6 +22,7 @@ interface MenuItem {
 
 const Sidebar: React.FC<SidebarProps> = ({ activeSection, setActiveSection }) => {
   const navigate = useNavigate();
+  const location = useLocation();
 
   const menuItems: MenuItem[] = [
     { id: "home", label: "Home", icon: homeIcon, route: "/home" },
@@ -32,46 +33,138 @@ const Sidebar: React.FC<SidebarProps> = ({ activeSection, setActiveSection }) =>
     { id: "profile", label: "My Nacademy Profile", icon: profileIcon, route: "/profile" }
   ];
 
+  // Update active section based on current route
+  useEffect(() => {
+    const currentPath = location.pathname;
+    const activeItem = menuItems.find(item => currentPath.startsWith(item.route));
+    if (activeItem) {
+      setActiveSection(activeItem.id);
+    }
+  }, [location.pathname]);
+
   const handleMenuClick = (item: MenuItem) => {
     setActiveSection(item.id);
     navigate(item.route);
   };
 
-  return (
-    <aside className="w-72 bg-white border-r border-gray-200 h-screen overflow-y-auto">
-      {/* Sidebar Header with Back Arrow */}
-      <div className="py-8 px-6 border-b border-gray-200 flex items-center gap-2">
-        <button className="text-gray-600 hover:text-gray-900 transition-colors text-xl p-0 bg-none border-none cursor-pointer">
-          ←
-        </button>
-        <h3 className="text-lg font-semibold text-gray-900 m-0">nAcademy</h3>
-      </div>
+  const handleBackClick = () => {
+    navigate("/home");
+  };
 
-      {/* Navigation Items */}
-      <nav className="py-6 px-0">
-        {menuItems.map((item) => (
-          <button
-            key={item.id}
-            onClick={() => handleMenuClick(item)}
-            className={`w-full flex items-center gap-4 py-4 px-6 cursor-pointer transition-all duration-200 text-left border-l-4 ${
-              activeSection === item.id
-                ? "bg-white border-l-gray-900 text-gray-900"
-                : "bg-white border-l-transparent text-gray-700 hover:bg-gray-50 hover:text-gray-900"
-            }`}
-          >
-            <img
-              src={item.icon}
-              alt={item.label}
-              className="w-5 h-5 object-contain flex-shrink-0"
-            />
-            <span className={`text-sm font-medium whitespace-nowrap ${
-              activeSection === item.id ? "font-semibold" : "font-normal"
-            }`}>
-              {item.label}
-            </span>
-          </button>
-        ))}
-      </nav>
+  return (
+    <aside style={{ display: "flex", flexDirection: "column", minHeight: "100vh" }}>
+
+      {/* Inject Mada font + styles */}
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Mada:wght@400;500;600;700&display=swap');
+
+        .sidebar-wrapper {
+          width: 280px;
+          min-height: 100vh;
+          background: #ffffff;
+          border-right: 1px solid #e5e7eb;
+          padding-top: 40px;
+          font-family: 'Mada', sans-serif;
+          display: flex;
+          flex-direction: column;
+        }
+
+        .back-button {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          padding: 12px 24px;
+          margin-bottom: 32px;
+          background: none;
+          border: none;
+          color: #374151;
+          font-size: 18px;
+          font-weight: 500;
+          cursor: pointer;
+          transition: color 0.2s;
+        }
+
+        .back-button:hover {
+          color: #111827;
+        }
+
+        .menu-container {
+          flex: 1;
+          padding: 0 20px;
+        }
+
+        .menu-list {
+          display: flex;
+          flex-direction: column;
+          gap: 4px;
+        }
+
+        .menu-item {
+          display: flex;
+          align-items: center;
+          gap: 14px;
+          padding: 14px 16px;
+          background: none;
+          border: none;
+          width: 100%;
+          text-align: left;
+          cursor: pointer;
+          font-size: 16px;
+          color: #4b5563;
+          transition: all 0.2s;
+          font-weight: 400;
+        }
+
+        .menu-item:hover {
+          background-color: #f9fafb;
+        }
+
+        .menu-item.active {
+          color: #1e3a8a;
+          font-weight: 600;
+        }
+
+        .menu-item.active .menu-label {
+          border-bottom: 2px solid #1e3a8a;
+          padding-bottom: 2px;
+        }
+
+        .menu-icon {
+          width: 22px;
+          height: 22px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+      `}</style>
+
+      <div className="sidebar-wrapper">
+
+        {/* Back Button */}
+        <button className="back-button" onClick={handleBackClick}>
+          ← <span>nAcademy</span>
+        </button>
+
+        {/* Menu Items */}
+        <nav className="menu-container">
+          <div className="menu-list">
+            {menuItems.map((item) => (
+              <Link
+                key={item.id}
+                to={item.route}
+                onClick={() => setActiveSection(item.id)}
+                className={`menu-item ${activeSection === item.id ? "active" : ""}`}
+              >
+                <span className="menu-icon">
+                  <img src={item.icon} alt={item.label} style={{ width: 22, height: 22 }} />
+                </span>
+                <span className="menu-label">{item.label}</span>
+              </Link>
+            ))}
+          </div>
+        </nav>
+
+      </div>
     </aside>
   );
 };
