@@ -9,15 +9,13 @@ import AdminRouter from "./AdminsRouter";
 export default function AppRouter() {
   return (
     <Routes>
-      {/* Student default home */}
-      <Route path="/*" element={<StudentRouter />} />
-
       {/* Instructor */}
       <Route path="/instructor/*" element={<InstructorRouter />} />
 
       {/* Admin */}
       <Route path="/admin/*" element={<AdminRouter />} />
-
+      {/* Student */}
+      <Route path="/*" element={<StudentRouter />} />
       {/* Fallback */}
       <Route path="*" element={<Navigate to="/home" replace />} />
     </Routes>
