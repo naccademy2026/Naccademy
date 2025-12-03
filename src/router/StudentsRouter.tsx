@@ -11,6 +11,7 @@ import CourseDetails from "../pages/ExploreCourses/CourseDetails";
 import ClassRoom from "../pages/MyClassroom/Class_Room";
 import Attendance from "../pages/Attendance/Attendance";
 import Placement from "../pages/Placements/Placement";
+import PersonalDetails from "../pages/Placements/Personal_Details";
 import ProfileLanding from "../pages/Profile/profile_Landing";
 
 export default function StudentRouter() {
@@ -46,6 +47,7 @@ export default function StudentRouter() {
             <Route path="/classrooms" element={<ClassRoom />} />
             <Route path="/attendance" element={<Attendance />} />
             <Route path="/placements" element={<Placement />} />
+            <Route path="/placements/personal_details" element={<PersonalDetails />} />
             <Route path="/profile" element={<ProfileLanding />} />
             <Route path="*" element={<Navigate to="/home" replace />} />
           </Routes>
