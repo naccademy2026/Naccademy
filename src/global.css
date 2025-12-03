@@ -1,11 +1,11 @@
 /* Global CSS Reset & Base Styles */
 *,  
-*::before,
+/* *::before,
 *::after {
   box-sizing: border-box;
   margin: 0;
   padding: 50;
-}
+} */
 
 html {
   -webkit-font-smoothing: antialiased;
@@ -32,19 +32,19 @@ code {
 }
 
 /* Typography */
-h1, h2, h3, h4, h5, h6 {
+/* h1, h2, h3, h4, h5, h6 {
   margin: 0;
   font-weight: 600;
   line-height: 1.2;
   color: #000;
-}
+} */
 
-p {
+/* p {
   margin: 0;
-}
+} */
 
 /* Links */
-a {
+/* a {
   color: inherit;
   text-decoration: none;
   transition: color 0.2s ease;
@@ -52,21 +52,21 @@ a {
 
 a:hover {
   color: #000;
-}
+} */
 
 /* Buttons */
-button {
+/* button {
   font-family: inherit;
   cursor: pointer;
   border: none;
-  background: none;
+  background: #031D4F;
   outline: none;
-}
+} */
 
-button:disabled {
+/* button:disabled {
   cursor: not-allowed;
   opacity: 0.6;
-}
+} */
 
 /* Inputs */
 input,
@@ -83,11 +83,11 @@ select:focus {
 }
 
 /* Images */
-img {
+/* img {
   max-width: 100%;
   height: auto;
   display: block;
-}
+} */
 
 /* Scrollbar Styling - Hide scrollbar but keep scrolling */
 ::-webkit-scrollbar {
@@ -105,14 +105,14 @@ body {
 }
 
 /* Custom Utilities */
-.container {
+/* .container {
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 20px;
-}
+} */
 
 /* Animations */
-@keyframes fadeIn {
+/* @keyframes fadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
 }
@@ -125,8 +125,8 @@ body {
 @keyframes slideInFromRight {
   from { transform: translateX(100%); opacity: 0; }
   to { transform: translateX(0); opacity: 1; }
-}
-
+} */
+/* 
 .fade-in {
   animation: fadeIn 0.3s ease-in;
 }
@@ -137,7 +137,7 @@ body {
 
 .slide-in-right {
   animation: slideInFromRight 0.3s ease-out;
-}
+} */
 
 /* Responsive Typography */
 @media (max-width: 768px) {
@@ -147,7 +147,7 @@ body {
 }
 
 /* Print Styles */
-@media print {
+/* @media print {
   body {
     background: white;
   }
@@ -155,4 +155,4 @@ body {
   @page {
     margin: 2cm;
   }
-}
+} */
