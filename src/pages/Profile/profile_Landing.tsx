@@ -1,4 +1,6 @@
-import React from "react";
+import React from "react"
+import { useNavigate } from "react-router-dom";
+import ProfileCoursesViewAll from "./profile_CoursesViewAll";
 
 interface StatCardProps {
   icon: string;
@@ -42,6 +44,7 @@ const StatCard: React.FC<StatCardProps> = ({ icon, iconAlt, count, label, bgColo
 };
 
 const ProfileLanding: React.FC = () => {
+   const navigate = useNavigate();
   return (
     <div className="bg-[#F7F7F7] w-full min-h-screen flex flex-col items-start py-6 pl-[5px]">
       {/* Header */}
@@ -89,7 +92,9 @@ const ProfileLanding: React.FC = () => {
         <div className="w-full p-6 rounded-lg border border-[#E1E1E1] flex flex-col gap-4 bg-white">
           <div className="flex items-center justify-between mb-4">
             <h3 className="text-black text-xl font-bold">Course Information</h3>
-            <button className="text-black text-base border-b border-black">View all</button>
+          <button className="text-black text-base border-b border-black" onClick={() => navigate("/profile/courses")}>
+            View all
+          </button>      
           </div>
 
           <div className="space-y-4">

@@ -8,6 +8,7 @@ import ClassRoom from "../pages/MyClassroom/Class_Room";
 import Attendance from "../pages/Attendance/Attendance";
 import Placement from "../pages/Placements/Placement";
 import ProfileLanding from "../pages/Profile/profile_Landing";
+import ProfileCoursesViewAll from "../pages/Profile/profile_CoursesViewAll"; 
 
 const AppRouter: React.FC = () => {
   const [activeSection, setActiveSection] = useState<string>("home");
@@ -22,6 +23,7 @@ const AppRouter: React.FC = () => {
     "/attendance": "attendance",
     "/placements": "placements",
     "/profile": "profile",
+    "/profile/courses": "profile",
   };
 
   useEffect(() => {
@@ -46,6 +48,7 @@ const AppRouter: React.FC = () => {
           <Route path="/attendance" element={<Attendance />} />
           <Route path="/placements" element={<Placement />} />
           <Route path="/profile" element={<ProfileLanding />} />
+          <Route path="/profile/courses" element={<ProfileCoursesViewAll />} /> {/* Add the new route here */}
 
           {/* Catch-all */}
           <Route path="*" element={<Navigate to="/home" replace />} />
