@@ -1190,7 +1190,7 @@ const BatchDetailsView: React.FC<BatchDetailsViewProps> = ({ batch, course, onBa
           text-decoration: none;
           font-size: 14px;
           font-weight: 500;
-          cursor: pointer;
+          cursor: "pointer";
           margin-bottom: 24px;
           font-family: 'Mada', sans-serif;
           background: none;
@@ -1457,90 +1457,22 @@ const BatchDetailsView: React.FC<BatchDetailsViewProps> = ({ batch, course, onBa
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td>1</td>
-                <td>Title</td>
-                <td>dd/mm/yyyy</td>
-                <td style={{ textAlign: "right" }}>
-                  <span 
-                    className="review-arrow"
-                    onClick={() => setSelectedAssignment(1)}
-                    title="Click to view review"
-                  >
-                    →
-                  </span>
-                </td>
-              </tr>
-              <tr>
-                <td>2</td>
-                <td>Title</td>
-                <td>dd/mm/yyyy</td>
-                <td style={{ textAlign: "right" }}>
-                  <span 
-                    className="review-arrow"
-                    onClick={() => setSelectedAssignment(2)}
-                    title="Click to view review"
-                  >
-                    →
-                  </span>
-                </td>
-              </tr>
-              <tr>
-                <td>3</td>
-                <td>Title</td>
-                <td>dd/mm/yyyy</td>
-                <td style={{ textAlign: "right" }}>
-                  <span 
-                    className="review-arrow"
-                    onClick={() => setSelectedAssignment(3)}
-                    title="Click to view review"
-                  >
-                    →
-                  </span>
-                </td>
-              </tr>
-              <tr>
-                <td>4</td>
-                <td>Title</td>
-                <td>dd/mm/yyyy</td>
-                <td style={{ textAlign: "right" }}>
-                  <span 
-                    className="review-arrow"
-                    onClick={() => setSelectedAssignment(4)}
-                    title="Click to view review"
-                  >
-                    →
-                  </span>
-                </td>
-              </tr>
-              <tr>
-                <td>5</td>
-                <td>Title</td>
-                <td>dd/mm/yyyy</td>
-                <td style={{ textAlign: "right" }}>
-                  <span 
-                    className="review-arrow"
-                    onClick={() => setSelectedAssignment(5)}
-                    title="Click to view review"
-                  >
-                    →
-                  </span>
-                </td>
-              </tr>
-              <tr>
-                <td>6</td>
-                <td>Title</td>
-                <td>dd/mm/yyyy</td>
-                <td style={{ textAlign: "right" }}>
-                  <span 
-                    className="review-arrow"
-                    onClick={() => setSelectedAssignment(6)}
-                    title="Click to view review"
-                  >
-                    →
-                  </span>
-                </td>
-              </tr>
+              {[1, 2, 3, 4, 5, 6].map((num) => (
+                <tr key={num}>
+                  <td>{num}</td>
+                  <td>Assignment Title {num}</td>
+                  <td>dd/mm/yyyy</td>
+                  <td style={{ textAlign: "right" }}>
+                    <span 
+                      className="review-arrow"
+                      onClick={() => setSelectedAssignment(num)}
+                      title="Click to view review"
+                    >
+                      →
+                    </span>
+                  </td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>
@@ -1731,38 +1663,16 @@ const AssignmentReviewView: React.FC<AssignmentReviewViewProps> = ({ assignmentI
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td>1</td>
-                <td>Name</td>
-                <td>Name</td>
-                <td>dd/mm/yyyy</td>
-                <td>dd/mm/yyyy</td>
-                <td>Text</td>
-              </tr>
-              <tr>
-                <td>2</td>
-                <td>Name</td>
-                <td>Name</td>
-                <td>dd/mm/yyyy</td>
-                <td>dd/mm/yyyy</td>
-                <td>Text</td>
-              </tr>
-              <tr>
-                <td>3</td>
-                <td>Name</td>
-                <td>Name</td>
-                <td>dd/mm/yyyy</td>
-                <td>dd/mm/yyyy</td>
-                <td>Text</td>
-              </tr>
-              <tr>
-                <td>4</td>
-                <td>Name</td>
-                <td>Name</td>
-                <td>dd/mm/yyyy</td>
-                <td>dd/mm/yyyy</td>
-                <td>Text</td>
-              </tr>
+              {[1, 2, 3, 4].map((num) => (
+                <tr key={num}>
+                  <td>{num}</td>
+                  <td>Student Name {num}</td>
+                  <td>Assignment {assignmentId}</td>
+                  <td>dd/mm/yyyy</td>
+                  <td>dd/mm/yyyy</td>
+                  <td>Review comments here</td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>
