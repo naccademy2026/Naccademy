@@ -1,37 +1,125 @@
 {
+
   "classroom": {
+
     "title": "My Classrooms",
+
     "image": "/images/classroom.png",
+
     "buttonText": "Join Class"
+
   },
+
   "noCourses": {
+
     "title": "Not joined to any courses?",
+
     "cta": "Explore more"
+
   },
+
   "courses": [
+
     {
+
       "id": 1,
+
       "title": "Cybersecurity and Security Testing",
+
       "type": "OFFLINE",
+
       "rating": 4.0,
+
       "students": 2000,
+
       "image": "/images/course1.png"
+
     },
+
     {
+
       "id": 2,
+
       "title": "Professional Starter Development: Java Full Stack",
+
       "type": "OFFLINE",
+
       "rating": 4.0,
+
       "students": 2000,
+
       "image": "/images/course2.png"
+
     },
+
     {
+
       "id": 3,
+
       "title": "Professional Starter Development: Django with Python",
+
       "type": "OFFLINE",
+
       "rating": 4.0,
+
       "students": 2000,
+
       "image": "/images/course3.png"
+
     }
+
+  ],
+
+  "joinedClassrooms": [
+
+    {
+
+      "id": 1,
+
+      "title": "Professional Starter: Software Testing (Java)",
+
+      "image": "/images/course1.png",
+
+      "instructor": "Amit Verma",
+
+      "students": 127,
+
+      "rating": 4.5
+
+    },
+
+    {
+
+      "id": 2,
+
+      "title": "Diploma in Software Testing",
+
+      "image": "/images/course2.png",
+
+      "instructor": "Sneha Rao",
+
+      "students": 98,
+
+      "rating": 4.2
+
+    },
+
+    {
+
+      "id": 3,
+
+      "title": "Professional Starter Development: Java Full Stack",
+
+      "image": "/images/course3.png",
+
+      "instructor": "Rahul Sharma",
+
+      "students": 215,
+
+      "rating": 4.8
+
+    }
+
   ]
+
 }
