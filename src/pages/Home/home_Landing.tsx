@@ -1,10 +1,31 @@
 // src/pages/Home/Home.tsx
-import React from "react";
+import React, { useState, useEffect } from "react";
 import HeroImage from "../../assets/images/image_HomeCarousel.svg";
+import InterestsDialogue from "../../components/common/home_InterstsDialogue";
 
 const Home: React.FC = () => {
+  const [showInterestsDialogue, setShowInterestsDialogue] = useState(true);
+
+  // useEffect(() => {
+  //   // Check if user has already completed interests dialogue
+  //   const hasCompletedInterests = localStorage.getItem("interestsCompleted");
+  //   if (hasCompletedInterests) {
+  //     setShowInterestsDialogue(false);
+  //   }
+  // }, []);
+
+  const handleCloseDialogue = () => {
+    setShowInterestsDialogue(false);
+    // localStorage.setItem("interestsCompleted", "true");
+  };
+
   return (
-    <div className="w-full min-h-screen bg-white" style={{ paddingLeft: "50px", paddingRight: "80px", paddingTop: "10px" }}>
+    <>
+      <InterestsDialogue
+        isOpen={showInterestsDialogue}
+        onClose={handleCloseDialogue}
+      />
+      <div className="w-full min-h-screen bg-white" style={{ paddingLeft: "50px", paddingRight: "80px", paddingTop: "10px" }}>
       {/* Hero Section */}
       <section className="relative w-full h-[500px] bg-gradient-to-r from-blue-50 to-indigo-50 flex items-center justify-center overflow-hidden rounded-lg">
         <img src={HeroImage} alt="Hero" className="absolute inset-0 w-full h-full object-cover opacity-50 rounded-lg" />
@@ -181,7 +202,8 @@ const Home: React.FC = () => {
           </button>
         </div>
       </section>
-    </div>
+      </div>
+    </>
   );
 };
 
