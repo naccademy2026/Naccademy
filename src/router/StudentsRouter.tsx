@@ -7,7 +7,7 @@ import Sidebar from "../components/layout/default_Sidebar/sidebar";
 
 // Student Pages
 import Home from "../pages/Home/home_Landing";
-import CourseDetails from "../pages/ExploreCourses/CourseDetails";
+import Enroled_Explore from "../pages/ExploreCourses/Enroled_Explore";
 import ClassRoom from "../pages/MyClassroom/Class_Room";
 import Attendance from "../pages/Attendance/Attendance";
 import Placement from "../pages/Placements/Placement";
@@ -43,7 +43,7 @@ export default function StudentRouter() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/home" element={<Home />} />
-            <Route path="/explore" element={<CourseDetails />} />
+            <Route path="/explore" element={<Enroled_Explore />} />
             <Route path="/classrooms" element={<ClassRoom />} />
             <Route path="/attendance" element={<Attendance />} />
             <Route path="/placements" element={<Placement />} />
