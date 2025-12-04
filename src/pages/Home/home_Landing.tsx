@@ -2,6 +2,7 @@
 import React, { useState, useEffect } from "react";
 import HeroImage from "../../assets/images/image_HomeCarousel.svg";
 import InterestsDialogue from "../../components/common/home_InterstsDialogue";
+import PlacementImage from "../../assets/images/home_image_Placement.svg";
 
 const Home: React.FC = () => {
   const [showInterestsDialogue, setShowInterestsDialogue] = useState(true);
@@ -45,7 +46,7 @@ const Home: React.FC = () => {
       {/* Ongoing Batches Section */}
       <section className="py-16">
         <div className="flex items-center justify-between mb-8">
-          <h2 className="text-3xl font-bold text-gray-900">Ongoing Batches</h2>
+          <h2 className="text-3xl font-bold text-gray-900">Enhance your skills today!</h2>
           <button className="text-[#031D4F] font-semibold hover:underline">
             Explore more →
           </button>
@@ -108,7 +109,7 @@ const Home: React.FC = () => {
       {/* Upcoming Batches Section */}
       <section className="py-16 bg-gray-50 -mx-[50px] -mr-[80px] px-[50px] pr-[80px] rounded-lg">
         <div className="flex items-center justify-between mb-8">
-          <h2 className="text-3xl font-bold text-gray-900">Upcoming Batches</h2>
+          <h2 className="text-3xl font-bold text-gray-900">Courses we offer in other fields</h2>
           <button className="text-[#031D4F] font-semibold hover:underline">
             Explore more →
           </button>
@@ -168,7 +169,7 @@ const Home: React.FC = () => {
         </div>
       </section>
 
-      {/* Stats Section */}
+      {/* Stats Section
       <section className="py-16">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 text-center">
           <div className="p-6">
@@ -188,18 +189,31 @@ const Home: React.FC = () => {
             <p className="text-gray-600 font-medium">Placement Rate</p>
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* CTA Section */}
-      <section className="bg-[#031D4F] text-white py-20 -mx-[50px] -mr-[80px] px-[50px] pr-[80px] rounded-lg">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-4xl font-bold mb-6">Ready to Start Your Journey?</h2>
-          <p className="text-xl mb-8 text-gray-200">
-            Join thousands of students who have transformed their careers with nAcademy
-          </p>
-          <button className="bg-white text-[#031D4F] px-8 py-4 rounded-full text-lg font-semibold hover:bg-gray-100 transition-all duration-300 shadow-lg hover:shadow-xl">
-            Get Started Today
-          </button>
+      <section className="bg-white py-16 -mx-[50px] -mr-[80px] px-[50px] pr-[80px]">
+        <h2 className="text-3xl font-bold mb-8 text-gray-900">Placements</h2>
+        <div className="bg-[#0A2463] text-white rounded-2xl p-12 flex items-center gap-8">
+          <div style={{ width: '714px', height: '189px', gap: '32px' }} className="flex flex-col justify-center">
+            <h3 className="text-3xl font-bold mb-4">Your Skills Deserve the Right Opportunity</h3>
+            <p className="text-lg mb-6 text-gray-200">
+              We don't just train you — we guide you till you get placed. Our dedicated placement team connects you with top companies.
+            </p>
+            <button className="bg-transparent border-2 border-white text-white px-6 py-3 rounded-lg font-semibold hover:bg-white hover:text-[#0A2463] transition-all duration-300 inline-flex items-center gap-2 w-fit">
+              Enroll Now
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+          <div className="flex-shrink-0">
+            <img 
+              src={PlacementImage} 
+              alt="Student success" 
+              className="w-80 h-80 object-cover rounded-xl"
+            />
+          </div>
         </div>
       </section>
       </div>
