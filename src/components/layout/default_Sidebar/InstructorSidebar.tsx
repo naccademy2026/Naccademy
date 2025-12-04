@@ -5,6 +5,7 @@ import homeIcon from "../../../assets/icons/state_Home.svg";
 import classroomIcon from "../../../assets/icons/state_Classrooms.svg";
 import attendanceIcon from "../../../assets/icons/state_Attendance.svg";
 import profileIcon from "../../../assets/icons/state_Profile.svg";
+import feedIcon from "../../../assets/icons/state_myFeed.svg";
 
 interface InstructorSidebarProps {
   activeSection: string;
@@ -32,6 +33,12 @@ const InstructorSidebar: React.FC<InstructorSidebarProps> = ({
       label: "My Courses",
       icon: classroomIcon,
       route: "/instructor/courses",
+    },
+    {
+      id: "feed",
+      label: "My Feed",
+      icon: feedIcon,
+      route: "/instructor/feed",
     },
     {
       id: "attendance",
