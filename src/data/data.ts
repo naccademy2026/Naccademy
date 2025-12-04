@@ -1,4 +1,5 @@
 // data.js
+// import instructorProfileImage from '../assets/images/i.jpg';
 
 export const coursesData = [
   {
@@ -77,3 +78,24 @@ export const coursesData = [
     ],
   },
 ];
+
+// Default static data used by Create Batch popup
+export const defaultBatchValues = {
+  defaultSessionLink: "https://meet.google.com/xyz-abcd-efg",
+  defaultBatchLink: "https://chat.whatsapp.com/nAcademy-LearningHub-Invite",
+  defaultStatusList: ["Yet to Start", "In-progress", "Completed"]
+};
+
+export const instructorProfileData = {
+  name: "Aleena",
+  role: "Instructor",
+  rating: 4.0,
+  profileImage: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop",
+  description: "Lorem ipsum dolor sit amet consectetur. Commodo eleifend pulvinar consectetur dui dui feugiat ante nulla.",
+  subjects: "Java, Python, Javascript",
+  courses: {
+    studentsTaught: 3,
+    totalAssignmentsCreated: 10,
+    totalMockInterview: 41
+  }
+};
