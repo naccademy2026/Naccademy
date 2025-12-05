@@ -4,8 +4,9 @@ import React, { useState } from "react";
 import { Edit2, Trash2, ChevronRight, Plus, Copy, Filter } from "lucide-react";
 import { coursesData } from "../../../data/data";
 import CreateBatchModal from "./CreateBatchModal";
+import CreateAssignmentModal from "./CreateAssignmentModal";  
 
-interface Batch {
+interface Batch { 
   batchCode: string;
   batchName: string;
   sessionDate: string;
@@ -31,6 +32,7 @@ interface MyCoursesProps {
 
 const MyCourses: React.FC<MyCoursesProps> = ({ onViewMore }) => {
   const [selectedCourse, setSelectedCourse] = useState<Course | null>(null);
+  const [openCreateAssignment, setOpenCreateAssignment] = useState(false);
 
   const handleViewMore = (course: Course) => {
     setSelectedCourse(course);
@@ -43,7 +45,14 @@ const MyCourses: React.FC<MyCoursesProps> = ({ onViewMore }) => {
 
   // If a course is selected, show course details
   if (selectedCourse) {
-    return <CourseDetailsView course={selectedCourse} onBack={handleBack} />;
+    return (
+      <CourseDetailsView 
+        course={selectedCourse} 
+        onBack={handleBack}
+        openCreateAssignment={openCreateAssignment}
+        setOpenCreateAssignment={setOpenCreateAssignment}
+      />
+    );
   }
 
   // Otherwise show courses list
@@ -200,6 +209,23 @@ const MyCourses: React.FC<MyCoursesProps> = ({ onViewMore }) => {
           margin-bottom: 8px;
           font-family: 'Mada', sans-serif;
         }
+
+        .plus-button {
+          background: none;
+          border: none;
+          cursor: pointer;
+          padding: 0;
+          color: #000000;
+          font-size: 24px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          transition: color 0.2s;
+        }
+
+        .plus-button:hover {
+          color: #1e3a8a;
+        }
       `}</style>
 
       <div className="my-courses-wrapper">
@@ -269,9 +295,16 @@ const MyCourses: React.FC<MyCoursesProps> = ({ onViewMore }) => {
 interface CourseDetailsViewProps {
   course: Course;
   onBack: () => void;
+  openCreateAssignment: boolean;
+  setOpenCreateAssignment: (value: boolean) => void;
 }
 
-const CourseDetailsView: React.FC<CourseDetailsViewProps> = ({ course, onBack }) => {
+const CourseDetailsView: React.FC<CourseDetailsViewProps> = ({ 
+  course, 
+  onBack,
+  openCreateAssignment,
+  setOpenCreateAssignment 
+}) => {
   const [showPeopleModal, setShowPeopleModal] = useState(false);
   const [showCreateBatchModal, setShowCreateBatchModal] = useState(false);
   const [batches, setBatches] = useState(course.batches || []);
@@ -298,7 +331,15 @@ const CourseDetailsView: React.FC<CourseDetailsViewProps> = ({ course, onBack })
 
   // If a batch is selected, show batch details
   if (selectedBatch) {
-    return <BatchDetailsView batch={selectedBatch} course={course} onBack={() => setSelectedBatch(null)} />;
+    return (
+      <BatchDetailsView 
+        batch={selectedBatch} 
+        course={course} 
+        onBack={() => setSelectedBatch(null)}
+        openCreateAssignment={openCreateAssignment}
+        setOpenCreateAssignment={setOpenCreateAssignment}
+      />
+    );
   }
 
   return (
@@ -994,9 +1035,17 @@ interface BatchDetailsViewProps {
   batch: Batch;
   course: Course;
   onBack: () => void;
+  openCreateAssignment: boolean;
+  setOpenCreateAssignment: (value: boolean) => void;
 }
 
-const BatchDetailsView: React.FC<BatchDetailsViewProps> = ({ batch, course, onBack }) => {
+const BatchDetailsView: React.FC<BatchDetailsViewProps> = ({ 
+  batch, 
+  course, 
+  onBack,
+  openCreateAssignment,
+  setOpenCreateAssignment 
+}) => {
   const [activeTab, setActiveTab] = useState("Assignments");
   const [selectedAssignment, setSelectedAssignment] = useState<number | null>(null);
 
@@ -1437,9 +1486,15 @@ const BatchDetailsView: React.FC<BatchDetailsViewProps> = ({ batch, course, onBa
               <span className="assignment-header-title">Due Date</span>
             </div>
             <div className="assignment-actions">
-              <button className="action-icon-btn" title="Add">
-                +
+              <button 
+                type="button" 
+                className="action-icon-btn"
+                onClick={() => setOpenCreateAssignment(true)}
+                title="Add assignment"
+              >
+                <Plus width="20" height="20" />
               </button>
+
               <button className="action-icon-btn" title="Delete">
                 <Trash2 width="18" height="18" />
               </button>
@@ -1453,13 +1508,14 @@ const BatchDetailsView: React.FC<BatchDetailsViewProps> = ({ batch, course, onBa
                 <th style={{ width: "30%" }}>Sl No.</th>
                 <th style={{ width: "30%" }}></th>
                 <th style={{ width: "20%" }}></th>
-                <th style={{ width: "20%" }}></th>
+                <th style={{ width: "20%" }}></th> 
               </tr>
             </thead>
             <tbody>
               {[1, 2, 3, 4, 5, 6].map((num) => (
                 <tr key={num}>
                   <td>{num}</td>
+                  <td>SI.No</td>
                   <td>Assignment Title {num}</td>
                   <td>dd/mm/yyyy</td>
                   <td style={{ textAlign: "right" }}>
@@ -1477,6 +1533,11 @@ const BatchDetailsView: React.FC<BatchDetailsViewProps> = ({ batch, course, onBa
           </table>
         </div>
       </div>
+
+      <CreateAssignmentModal
+        open={openCreateAssignment}
+        onClose={() => setOpenCreateAssignment(false)}
+      />
     </div>
   );
 };
