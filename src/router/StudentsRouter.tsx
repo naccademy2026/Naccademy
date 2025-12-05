@@ -1,16 +1,14 @@
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
-
-// Student Layout Components
 import MergedHeader from "../components/layout/header/header_Navbar";
-import Sidebar from "../components/layout/default_Sidebar/sidebar";
-
-// Student Pages
+import Sidebar from "../components/layout/default_Sidebar/sidebar"
 import Home from "../pages/Home/home_Landing";
 import Enroled_Explore from "../pages/ExploreCourses/Enroled_Explore";
 import MyClassrooms  from "../pages/MyClassroom/Class_Room";
 import ClassFeed from "../pages/MyClassroom/ClassFeed";
 import Attendance from "../pages/Attendance/Attendance";
+import AttendanceRolled from "../pages/Attendance/AttendanceRolled";
+import AttendanceCourseDetails from "../pages/Attendance/AttendanceCourseDetails";
 import Placement from "../pages/Placements/Placement";
 import PersonalDetails from "../pages/Placements/Personal_Details";
 import ProfileLanding from "../pages/Profile/profile_Landing";
@@ -21,18 +19,22 @@ export default function StudentRouter() {
   const [selectedModuleId, setSelectedModuleId] = useState<number | null>(null);
   const location = useLocation();
 
-  const routeToSectionMap = {
+  const routeToSectionMap: Record<string, string> = {
     "/": "home",
     "/home": "home",
     "/explore": "explore",
     "/classrooms": "classrooms",
     "/attendance": "attendance",
+    "/attendance/rolled": "attendance",
+    "/attendance/rolled/details": "attendance",
     "/placements": "placements",
+    "/placements/personal_details": "placements",
     "/profile": "profile",
   };
 
   useEffect(() => {
-    setActiveSection(routeToSectionMap[location.pathname as keyof typeof routeToSectionMap] || "home");
+    const path = location.pathname.split("/").slice(0, 3).join("/");
+    setActiveSection(routeToSectionMap[path] || "home");
   }, [location.pathname]);
 
   return (
@@ -61,6 +63,8 @@ export default function StudentRouter() {
               }
             />
             <Route path="/attendance" element={<Attendance />} />
+            <Route path="/attendance/rolled" element={<AttendanceRolled />} />
+            <Route path="/attendance/rolled/details/:id" element={<AttendanceCourseDetails />} />
             <Route path="/placements" element={<Placement />} />
             <Route path="/placements/personal_details" element={<PersonalDetails />} />
             <Route path="/profile" element={<ProfileLanding />} />
@@ -72,3 +76,6 @@ export default function StudentRouter() {
     </div>
   );
 }
+
+
+
