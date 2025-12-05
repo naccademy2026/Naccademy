@@ -8,7 +8,8 @@ import Sidebar from "../components/layout/default_Sidebar/sidebar";
 // Student Pages
 import Home from "../pages/Home/home_Landing";
 import Enroled_Explore from "../pages/ExploreCourses/Enroled_Explore";
-import ClassRoom from "../pages/MyClassroom/Class_Room";
+import MyClassrooms  from "../pages/MyClassroom/Class_Room";
+import ClassFeed from "../pages/MyClassroom/ClassFeed";
 import Attendance from "../pages/Attendance/Attendance";
 import Placement from "../pages/Placements/Placement";
 import PersonalDetails from "../pages/Placements/Personal_Details";
@@ -16,6 +17,7 @@ import ProfileLanding from "../pages/Profile/profile_Landing";
 
 export default function StudentRouter() {
   const [activeSection, setActiveSection] = useState("home");
+  const [selectedModuleId, setSelectedModuleId] = useState<number | null>(null);
   const location = useLocation();
 
   const routeToSectionMap = {
@@ -44,7 +46,19 @@ export default function StudentRouter() {
             <Route path="/" element={<Home />} />
             <Route path="/home" element={<Home />} />
             <Route path="/explore" element={<Enroled_Explore />} />
-            <Route path="/classrooms" element={<ClassRoom />} />
+             <Route
+              path="/classrooms"
+              element={
+                selectedModuleId === null ? (
+                  <MyClassrooms onModuleClick={(id) => setSelectedModuleId(id)} />
+                ) : (
+                  <ClassFeed
+                    moduleId={selectedModuleId}
+                    onBack={() => setSelectedModuleId(null)}
+                  />
+                )
+              }
+            />
             <Route path="/attendance" element={<Attendance />} />
             <Route path="/placements" element={<Placement />} />
             <Route path="/placements/personal_details" element={<PersonalDetails />} />
