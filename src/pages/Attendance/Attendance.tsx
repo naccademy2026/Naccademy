@@ -1,7 +1,5 @@
-
 import React from "react";
 import styled from "styled-components";
-
 
 import attendanceHero from "../../assets/images/image_attendance.svg";
 import imgCyber from "../../assets/images/image_cs.svg";
@@ -105,6 +103,23 @@ const Badge = styled.span`
   margin-top: 12px;
 `;
 
+const EnrollButton = styled.button`
+  width: 100%;
+  padding: 8px 0;
+  margin-top: 12px;
+  background: #007bff;
+  border: none;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+
+  &:hover {
+    background: #0066da;
+  }
+`;
+
 const Attendance: React.FC = () => {
   const [showMore, setShowMore] = React.useState(false);
 
@@ -139,6 +154,7 @@ const Attendance: React.FC = () => {
         </p>
         <HeroImage src={attendanceHero} alt="Attendance Banner" />
       </Header>
+
       <CoursesHeader>
         <h3>Not joined to any courses?</h3>
         <button onClick={() => setShowMore(!showMore)}>
@@ -153,6 +169,7 @@ const Attendance: React.FC = () => {
           <Badge>OFFLINE</Badge>
           <h4>Cybersecurity and Security Testing</h4>
           <p>⭐ 4.0 (2000)</p>
+          <EnrollButton>Enroll Now</EnrollButton>
         </CourseCard>
 
         <CourseCard>
@@ -160,6 +177,7 @@ const Attendance: React.FC = () => {
           <Badge>OFFLINE</Badge>
           <h4>Professional Starter Development: Java Full Stack</h4>
           <p>⭐ 4.0 (2000)</p>
+          <EnrollButton>Enroll Now</EnrollButton>
         </CourseCard>
 
         <CourseCard>
@@ -167,9 +185,10 @@ const Attendance: React.FC = () => {
           <Badge>OFFLINE</Badge>
           <h4>Professional Development with Python</h4>
           <p>⭐ 4.0 (2000)</p>
+          <EnrollButton>Enroll Now</EnrollButton>
         </CourseCard>
 
-        {/* SHOW MORE COURSES WHEN CLICKED */}
+        {/* SHOW MORE COURSES */}
         {showMore &&
           moreCourses.map((course) => (
             <CourseCard key={course.id}>
@@ -177,6 +196,7 @@ const Attendance: React.FC = () => {
               <Badge>OFFLINE</Badge>
               <h4>{course.title}</h4>
               <p>{course.rating}</p>
+              <EnrollButton>Enroll Now</EnrollButton>
             </CourseCard>
           ))}
       </CourseList>
