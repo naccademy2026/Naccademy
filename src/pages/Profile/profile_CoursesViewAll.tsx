@@ -131,7 +131,7 @@ export const ProfileCoursesViewAll: React.FC = () => {
 
       {/* Receipt Modal */}
       {isReceiptOpen && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center z-50 p-4">
+<div className="fixed inset-0 bg-white/30 backdrop-blur-md flex justify-center items-center z-50 p-4">
           <div className="bg-white rounded-3xl shadow-2xl w-full max-w-4xl relative" style={{ maxHeight: "90vh", overflowY: "auto" }}>
             
             {/* Close Button */}
