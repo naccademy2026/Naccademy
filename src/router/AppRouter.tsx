@@ -9,10 +9,9 @@ import Attendance from "../pages/Attendance/Attendance";
 import Placement from "../pages/Placements/Placement";
 import ProfileLanding from "../pages/Profile/profile_Landing";
 import ProfileCoursesViewAll from "../pages/Profile/profile_CoursesViewAll"; 
+//AppRouter.tsx
 
-const AppRouter: React.FC = () => {
-  const [activeSection, setActiveSection] = useState<string>("home");
-  const location = useLocation();
+import { Routes, Route, Navigate } from "react-router-dom";
 
   // Map routes to section IDs for sidebar active state
   const routeToSectionMap: Record<string, string> = {
@@ -29,7 +28,11 @@ const AppRouter: React.FC = () => {
   useEffect(() => {
     setActiveSection(routeToSectionMap[location.pathname] || "home");
   }, [location.pathname]);
+import StudentRouter from "./StudentsRouter";
+import InstructorRouter from "./InstructorsRouter";
+import AdminRouter from "./AdminsRouter";
 
+export default function AppRouter() {
   return (
     <div className="min-h-screen bg-white flex flex-col">
       {/* Header/Navigation */}
@@ -55,7 +58,16 @@ const AppRouter: React.FC = () => {
         </Routes>
       </main>
     </div>
-  );
-};
+    <Routes>
+      {/* Instructor */}
+      <Route path="/instructor/*" element={<InstructorRouter />} />
 
-export default AppRouter;
+      {/* Admin */}
+      <Route path="/admin/*" element={<AdminRouter />} />
+      {/* Student */}
+      <Route path="/*" element={<StudentRouter />} />
+      {/* Fallback */}
+      <Route path="*" element={<Navigate to="/home" replace />} />
+    </Routes>
+  );
+}

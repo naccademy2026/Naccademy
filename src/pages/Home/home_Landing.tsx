@@ -1,12 +1,35 @@
 // src/pages/Home/Home.tsx
-import React from "react";
+import React, { useState, useEffect } from "react";
+import HeroImage from "../../assets/images/image_HomeCarousel.svg";
+import InterestsDialogue from "../../components/common/home_InterstsDialogue";
+import PlacementImage from "../../assets/images/home_image_Placement.svg";
 
 const Home: React.FC = () => {
+  const [showInterestsDialogue, setShowInterestsDialogue] = useState(true);
+
+  // useEffect(() => {
+  //   // Check if user has already completed interests dialogue
+  //   const hasCompletedInterests = localStorage.getItem("interestsCompleted");
+  //   if (hasCompletedInterests) {
+  //     setShowInterestsDialogue(false);
+  //   }
+  // }, []);
+
+  const handleCloseDialogue = () => {
+    setShowInterestsDialogue(false);
+    // localStorage.setItem("interestsCompleted", "true");
+  };
+
   return (
-    <div className="w-full min-h-screen bg-white">
+    <>
+      <InterestsDialogue
+        isOpen={showInterestsDialogue}
+        onClose={handleCloseDialogue}
+      />
+      <div className="w-full min-h-screen bg-white" style={{ paddingLeft: "50px", paddingRight: "80px", paddingTop: "10px" }}>
       {/* Hero Section */}
-      <section className="relative w-full h-[500px] bg-gradient-to-r from-blue-50 to-indigo-50 flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1200')] bg-cover bg-center opacity-20"></div>
+      <section className="relative w-full h-[500px] bg-gradient-to-r from-blue-50 to-indigo-50 flex items-center justify-center overflow-hidden rounded-lg">
+        <img src={HeroImage} alt="Hero" className="absolute inset-0 w-full h-full object-cover opacity-50 rounded-lg" />
         <div className="relative z-10 text-center px-6 max-w-4xl">
           <h1 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6">
             Welcome to nAcademy
@@ -21,9 +44,9 @@ const Home: React.FC = () => {
       </section>
 
       {/* Ongoing Batches Section */}
-      <section className="max-w-7xl mx-auto px-6 py-16">
+      <section className="py-16">
         <div className="flex items-center justify-between mb-8">
-          <h2 className="text-3xl font-bold text-gray-900">Ongoing Batches</h2>
+          <h2 className="text-3xl font-bold text-gray-900">Enhance your skills today!</h2>
           <button className="text-[#031D4F] font-semibold hover:underline">
             Explore more →
           </button>
@@ -84,9 +107,9 @@ const Home: React.FC = () => {
       </section>
 
       {/* Upcoming Batches Section */}
-      <section className="max-w-7xl mx-auto px-6 py-16 bg-gray-50">
+      <section className="py-16 bg-gray-50 -mx-[50px] -mr-[80px] px-[50px] pr-[80px] rounded-lg">
         <div className="flex items-center justify-between mb-8">
-          <h2 className="text-3xl font-bold text-gray-900">Upcoming Batches</h2>
+          <h2 className="text-3xl font-bold text-gray-900">Courses we offer in other fields</h2>
           <button className="text-[#031D4F] font-semibold hover:underline">
             Explore more →
           </button>
@@ -146,8 +169,8 @@ const Home: React.FC = () => {
         </div>
       </section>
 
-      {/* Stats Section */}
-      <section className="max-w-7xl mx-auto px-6 py-16">
+      {/* Stats Section
+      <section className="py-16">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 text-center">
           <div className="p-6">
             <h3 className="text-4xl font-bold text-[#031D4F] mb-2">5000+</h3>
@@ -166,21 +189,35 @@ const Home: React.FC = () => {
             <p className="text-gray-600 font-medium">Placement Rate</p>
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* CTA Section */}
-      <section className="bg-[#031D4F] text-white py-20">
-        <div className="max-w-4xl mx-auto text-center px-6">
-          <h2 className="text-4xl font-bold mb-6">Ready to Start Your Journey?</h2>
-          <p className="text-xl mb-8 text-gray-200">
-            Join thousands of students who have transformed their careers with nAcademy
-          </p>
-          <button className="bg-white text-[#031D4F] px-8 py-4 rounded-full text-lg font-semibold hover:bg-gray-100 transition-all duration-300 shadow-lg hover:shadow-xl">
-            Get Started Today
-          </button>
+      <section className="bg-white py-16 -mx-[50px] -mr-[80px] px-[50px] pr-[80px]">
+        <h2 className="text-3xl font-bold mb-8 text-gray-900">Placements</h2>
+        <div className="bg-[#0A2463] text-white rounded-2xl p-12 flex items-center gap-8">
+          <div style={{ width: '714px', height: '189px', gap: '32px' }} className="flex flex-col justify-center">
+            <h3 className="text-3xl font-bold mb-4">Your Skills Deserve the Right Opportunity</h3>
+            <p className="text-lg mb-6 text-gray-200">
+              We don't just train you — we guide you till you get placed. Our dedicated placement team connects you with top companies.
+            </p>
+            <button className="bg-transparent border-2 border-white text-white px-6 py-3 rounded-lg font-semibold hover:bg-white hover:text-[#0A2463] transition-all duration-300 inline-flex items-center gap-2 w-fit">
+              Enroll Now
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+          <div className="flex-shrink-0">
+            <img 
+              src={PlacementImage} 
+              alt="Student success" 
+              className="w-80 h-80 object-cover rounded-xl"
+            />
+          </div>
         </div>
       </section>
-    </div>
+      </div>
+    </>
   );
 };
 
