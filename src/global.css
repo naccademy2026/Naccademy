@@ -156,3 +156,7 @@ body {
     margin: 2cm;
   }
 } */
+
+:root {
+  --font-mada: 'Mada', sans-serif;
+}

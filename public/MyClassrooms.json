@@ -1,125 +1,159 @@
 {
-
   "classroom": {
-
     "title": "My Classrooms",
-
     "image": "/images/classroom.png",
-
     "buttonText": "Join Class"
-
   },
-
   "noCourses": {
-
     "title": "Not joined to any courses?",
-
     "cta": "Explore more"
-
   },
-
   "courses": [
-
     {
-
       "id": 1,
-
       "title": "Cybersecurity and Security Testing",
-
       "type": "OFFLINE",
-
       "rating": 4.0,
-
       "students": 2000,
-
       "image": "/images/course1.png"
-
     },
-
     {
-
       "id": 2,
-
       "title": "Professional Starter Development: Java Full Stack",
-
       "type": "OFFLINE",
-
       "rating": 4.0,
-
       "students": 2000,
-
       "image": "/images/course2.png"
-
     },
-
     {
-
       "id": 3,
-
       "title": "Professional Starter Development: Django with Python",
-
       "type": "OFFLINE",
-
       "rating": 4.0,
-
       "students": 2000,
-
       "image": "/images/course3.png"
-
     }
-
   ],
-
   "joinedClassrooms": [
-
     {
-
       "id": 1,
-
       "title": "Professional Starter: Software Testing (Java)",
-
       "image": "/images/course1.png",
-
       "instructor": "Amit Verma",
-
       "students": 127,
-
-      "rating": 4.5
-
+      "rating": 4.5,
+      "modules": [
+        {
+          "id": 1,
+          "title": "Manual Testing",
+          "batchNo": 1,
+          "timings": "9:00 am - 12:00 am"
+        },
+        {
+          "id": 2,
+          "title": "Java",
+          "batchNo": 1,
+          "timings": "9:00 am - 10:00 am"
+        },
+        {
+          "id": 3,
+          "title": "Selenium",
+          "batchNo": 1,
+          "timings": "9:00 am - 10:00 am"
+        },
+        {
+          "id": 4,
+          "title": "Frameworks + CI/CD",
+          "batchNo": 1,
+          "timings": "9:00 am - 10:00 am"
+        },
+        {
+          "id": 5,
+          "title": "SQL",
+          "batchNo": 1,
+          "timings": "9:00 am - 10:00 am"
+        },
+        {
+          "id": 6,
+          "title": "API Testing",
+          "batchNo": 1,
+          "timings": "9:00 am - 10:00 am"
+        },
+        {
+          "id": 7,
+          "title": "Mobile Testing",
+          "batchNo": 1,
+          "timings": "9:00 am - 10:00 am"
+        },
+        {
+          "id": 8,
+          "title": "AI Testing",
+          "batchNo": 1,
+          "timings": "9:00 am - 10:00 am"
+        }
+      ]
     },
-
     {
-
       "id": 2,
-
       "title": "Diploma in Software Testing",
-
       "image": "/images/course2.png",
-
       "instructor": "Sneha Rao",
-
       "students": 98,
-
-      "rating": 4.2
-
+      "rating": 4.2,
+      "modules": [
+        {
+          "id": 1,
+          "title": "Introduction to Testing",
+          "batchNo": 2,
+          "timings": "10:00 am - 1:00 pm"
+        },
+        {
+          "id": 2,
+          "title": "Test Automation Basics",
+          "batchNo": 2,
+          "timings": "1:00 pm - 3:00 pm"
+        },
+        {
+          "id": 3,
+          "title": "Advanced Testing Strategies",
+          "batchNo": 2,
+          "timings": "3:00 pm - 5:00 pm"
+        }
+      ]
     },
-
     {
-
       "id": 3,
-
       "title": "Professional Starter Development: Java Full Stack",
-
       "image": "/images/course3.png",
-
       "instructor": "Rahul Sharma",
-
       "students": 215,
-
-      "rating": 4.8
-
+      "rating": 4.8,
+      "modules": [
+        {
+          "id": 1,
+          "title": "Core Java",
+          "batchNo": 1,
+          "timings": "9:00 am - 12:00 pm"
+        },
+        {
+          "id": 2,
+          "title": "Spring Boot",
+          "batchNo": 1,
+          "timings": "1:00 pm - 4:00 pm"
+        },
+        {
+          "id": 3,
+          "title": "React Frontend",
+          "batchNo": 1,
+          "timings": "2:00 pm - 5:00 pm"
+        },
+        {
+          "id": 4,
+          "title": "Database Management",
+          "batchNo": 1,
+          "timings": "9:00 am - 11:00 am"
+        }
+      ]
     }
-
   ]
-
 }
