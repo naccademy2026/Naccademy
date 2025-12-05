@@ -13,6 +13,7 @@ import Attendance from "../pages/Attendance/Attendance";
 import Placement from "../pages/Placements/Placement";
 import PersonalDetails from "../pages/Placements/Personal_Details";
 import ProfileLanding from "../pages/Profile/profile_Landing";
+import ProfileCoursesViewAll from "../pages/Profile/profile_CoursesViewAll";
 
 export default function StudentRouter() {
   const [activeSection, setActiveSection] = useState("home");
@@ -49,6 +50,7 @@ export default function StudentRouter() {
             <Route path="/placements" element={<Placement />} />
             <Route path="/placements/personal_details" element={<PersonalDetails />} />
             <Route path="/profile" element={<ProfileLanding />} />
+             <Route path="/profile/courses" element={<ProfileCoursesViewAll />} /> 
             <Route path="*" element={<Navigate to="/home" replace />} />
           </Routes>
         </main>
