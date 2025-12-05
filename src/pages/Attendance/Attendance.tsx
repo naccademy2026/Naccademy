@@ -1,5 +1,6 @@
 import React from "react";
 import styled from "styled-components";
+import { useNavigate } from "react-router-dom";
 
 import attendanceHero from "../../assets/images/image_attendance.svg";
 import imgCyber from "../../assets/images/image_cs.svg";
@@ -119,8 +120,24 @@ const EnrollButton = styled.button`
     background: #0066da;
   }
 `;
+const SmallButton = styled.button`
+  background: #007bff;
+  padding: 3px 6px;
+  border-radius: 5px;
+  border: none;
+  color: #fff;
+  font-size: 5px;
+  font-weight: 450;
+  cursor: pointer;
+  margin-top:5px;
+
+  &:hover {
+    background: #0066da;
+  }
+`;
 
 const Attendance: React.FC = () => {
+  const navigate = useNavigate();
   const [showMore, setShowMore] = React.useState(false);
 
   const moreCourses = [
@@ -148,10 +165,15 @@ const Attendance: React.FC = () => {
     <Container>
       <Header>
         <h2>Attendance</h2>
+        <SmallButton onClick={() => navigate("/attendance/rolled")}>
+          View Attendance Rolled
+        </SmallButton>
+
         <p>
           Vel ridiculus porta eget tristique sit donec. Massa dui vestibulum sed
           tincidunt consectetur vulputate
         </p>
+
         <HeroImage src={attendanceHero} alt="Attendance Banner" />
       </Header>
 
@@ -163,7 +185,6 @@ const Attendance: React.FC = () => {
       </CoursesHeader>
 
       <CourseList>
-        {/* DEFAULT 3 COURSES */}
         <CourseCard>
           <img src={imgCyber} alt="Cybersecurity" />
           <Badge>OFFLINE</Badge>
@@ -188,7 +209,6 @@ const Attendance: React.FC = () => {
           <EnrollButton>Enroll Now</EnrollButton>
         </CourseCard>
 
-        {/* SHOW MORE COURSES */}
         {showMore &&
           moreCourses.map((course) => (
             <CourseCard key={course.id}>
