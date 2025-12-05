@@ -47,49 +47,49 @@
           "id": 1,
           "title": "Manual Testing",
           "batchNo": 1,
-          "timings": "9:00 am - 12:00 am"
+          "timings": "9:00 am - 12:00 pm"
         },
         {
           "id": 2,
           "title": "Java",
           "batchNo": 1,
-          "timings": "9:00 am - 10:00 am"
+          "timings": "1:00 pm - 3:00 pm"
         },
         {
           "id": 3,
           "title": "Selenium",
           "batchNo": 1,
-          "timings": "9:00 am - 10:00 am"
+          "timings": "3:00 pm - 5:00 pm"
         },
         {
           "id": 4,
           "title": "Frameworks + CI/CD",
           "batchNo": 1,
-          "timings": "9:00 am - 10:00 am"
+          "timings": "9:00 am - 11:00 am"
         },
         {
           "id": 5,
           "title": "SQL",
           "batchNo": 1,
-          "timings": "9:00 am - 10:00 am"
+          "timings": "11:00 am - 1:00 pm"
         },
         {
           "id": 6,
           "title": "API Testing",
           "batchNo": 1,
-          "timings": "9:00 am - 10:00 am"
+          "timings": "2:00 pm - 4:00 pm"
         },
         {
           "id": 7,
           "title": "Mobile Testing",
           "batchNo": 1,
-          "timings": "9:00 am - 10:00 am"
+          "timings": "4:00 pm - 6:00 pm"
         },
         {
           "id": 8,
           "title": "AI Testing",
           "batchNo": 1,
-          "timings": "9:00 am - 10:00 am"
+          "timings": "10:00 am - 12:00 pm"
         }
       ]
     },
@@ -102,19 +102,19 @@
       "rating": 4.2,
       "modules": [
         {
-          "id": 1,
+          "id": 9,
           "title": "Introduction to Testing",
           "batchNo": 2,
           "timings": "10:00 am - 1:00 pm"
         },
         {
-          "id": 2,
+          "id": 10,
           "title": "Test Automation Basics",
           "batchNo": 2,
           "timings": "1:00 pm - 3:00 pm"
         },
         {
-          "id": 3,
+          "id": 11,
           "title": "Advanced Testing Strategies",
           "batchNo": 2,
           "timings": "3:00 pm - 5:00 pm"
@@ -130,30 +130,617 @@
       "rating": 4.8,
       "modules": [
         {
-          "id": 1,
+          "id": 12,
           "title": "Core Java",
           "batchNo": 1,
           "timings": "9:00 am - 12:00 pm"
         },
         {
-          "id": 2,
+          "id": 13,
           "title": "Spring Boot",
           "batchNo": 1,
           "timings": "1:00 pm - 4:00 pm"
         },
         {
-          "id": 3,
+          "id": 14,
           "title": "React Frontend",
           "batchNo": 1,
           "timings": "2:00 pm - 5:00 pm"
         },
         {
-          "id": 4,
+          "id": 15,
           "title": "Database Management",
           "batchNo": 1,
           "timings": "9:00 am - 11:00 am"
         }
       ]
     }
-  ]
+  ],
+  "classFeedData": {
+    "1": {
+      "batchName": "Manual Testing",
+      "batchNo": 1,
+      "startDate": "19 Sept 2025",
+      "timings": "9:00 am - 12:00 pm",
+      "image": "/images/course4.png",
+      "participants": [
+        "/images/profile.png",
+        "/images/profile.png",
+        "/images/profile.png"
+      ],
+      "feed": [
+        {
+          "id": 1,
+          "author": "Sreeraj K A",
+          "action": "posted a new assignment:",
+          "title": "Class Project",
+          "date": "18 Nov 2025",
+          "icon": "/icons/Icon1.svg"
+        },
+        {
+          "id": 2,
+          "author": "Ahaana Das",
+          "action": "has made an announcement:",
+          "title": "Exam Details",
+          "date": "18 Nov 2025",
+          "icon": "/icons/Icon2.svg"
+        },
+        {
+          "id": 3,
+          "author": "Ahaana Das",
+          "action": "posted a new material:",
+          "title": "Java Notes",
+          "date": "18 Nov 2025",
+          "icon": "/icons/Icon3.svg"
+        },
+        {
+          "id": 4,
+          "author": "Aiswarya K A",
+          "action": "posted a new interview:",
+          "title": "Mock Interview 1",
+          "date": "18 Nov 2025",
+          "icon": "/icons/Icon4.svg"
+        }
+      ]
+    },
+    "2": {
+      "batchName": "Java",
+      "batchNo": 1,
+      "startDate": "25 Sept 2025",
+      "timings": "1:00 pm - 3:00 pm",
+      "image": "/images/course1.png",
+      "participants": [
+        "/images/profile.png",
+        "/images/profile.png",
+        "/images/profile.png",
+        "/images/profile.png"
+      ],
+      "feed": [
+        {
+          "id": 1,
+          "author": "Priya Menon",
+          "action": "posted a new assignment:",
+          "title": "Java Basics Exercise",
+          "date": "20 Nov 2025",
+          "icon": "/icons/Icon1.svg"
+        },
+        {
+          "id": 2,
+          "author": "Amit Verma",
+          "action": "has made an announcement:",
+          "title": "OOP Concepts Session",
+          "date": "19 Nov 2025",
+          "icon": "/icons/Icon2.svg"
+        },
+        {
+          "id": 3,
+          "author": "Karthik R",
+          "action": "posted a new material:",
+          "title": "Collections Framework Guide",
+          "date": "19 Nov 2025",
+          "icon": "/icons/Icon3.svg"
+        }
+      ]
+    },
+    "3": {
+      "batchName": "Selenium",
+      "batchNo": 1,
+      "startDate": "1 Oct 2025",
+      "timings": "3:00 pm - 5:00 pm",
+      "image": "/images/course2.png",
+      "participants": [
+        "/images/profile.png",
+        "/images/profile.png",
+        "/images/profile.png"
+      ],
+      "feed": [
+        {
+          "id": 1,
+          "author": "Rohan Nair",
+          "action": "posted a new assignment:",
+          "title": "WebDriver Automation",
+          "date": "21 Nov 2025",
+          "icon": "/icons/Icon1.svg"
+        },
+        {
+          "id": 2,
+          "author": "Sneha Patel",
+          "action": "posted a new material:",
+          "title": "Selenium WebDriver Commands",
+          "date": "20 Nov 2025",
+          "icon": "/icons/Icon3.svg"
+        },
+        {
+          "id": 3,
+          "author": "Amit Verma",
+          "action": "has made an announcement:",
+          "title": "XPath Tutorial Session",
+          "date": "20 Nov 2025",
+          "icon": "/icons/Icon2.svg"
+        }
+      ]
+    },
+    "4": {
+      "batchName": "Frameworks + CI/CD",
+      "batchNo": 1,
+      "startDate": "8 Oct 2025",
+      "timings": "9:00 am - 11:00 am",
+      "image": "/images/course3.png",
+      "participants": [
+        "/images/profile.png",
+        "/images/profile.png",
+        "/images/profile.png",
+        "/images/profile.png"
+      ],
+      "feed": [
+        {
+          "id": 1,
+          "author": "Vijay Kumar",
+          "action": "posted a new assignment:",
+          "title": "Jenkins Pipeline Setup",
+          "date": "22 Nov 2025",
+          "icon": "/icons/Icon1.svg"
+        },
+        {
+          "id": 2,
+          "author": "Ananya S",
+          "action": "posted a new material:",
+          "title": "TestNG Framework Guide",
+          "date": "21 Nov 2025",
+          "icon": "/icons/Icon3.svg"
+        },
+        {
+          "id": 3,
+          "author": "Amit Verma",
+          "action": "has made an announcement:",
+          "title": "Docker Integration Workshop",
+          "date": "21 Nov 2025",
+          "icon": "/icons/Icon2.svg"
+        }
+      ]
+    },
+    "5": {
+      "batchName": "SQL",
+      "batchNo": 1,
+      "startDate": "15 Oct 2025",
+      "timings": "11:00 am - 1:00 pm",
+      "image": "/images/course4.png",
+      "participants": [
+        "/images/profile.png",
+        "/images/profile.png",
+        "/images/profile.png"
+      ],
+      "feed": [
+        {
+          "id": 1,
+          "author": "Divya Reddy",
+          "action": "posted a new assignment:",
+          "title": "Complex Queries Practice",
+          "date": "23 Nov 2025",
+          "icon": "/icons/Icon1.svg"
+        },
+        {
+          "id": 2,
+          "author": "Rajesh M",
+          "action": "posted a new material:",
+          "title": "SQL Joins Explained",
+          "date": "22 Nov 2025",
+          "icon": "/icons/Icon3.svg"
+        },
+        {
+          "id": 3,
+          "author": "Amit Verma",
+          "action": "has made an announcement:",
+          "title": "Database Normalization Quiz",
+          "date": "22 Nov 2025",
+          "icon": "/icons/Icon2.svg"
+        }
+      ]
+    },
+    "6": {
+      "batchName": "API Testing",
+      "batchNo": 1,
+      "startDate": "22 Oct 2025",
+      "timings": "2:00 pm - 4:00 pm",
+      "image": "/images/course2.png",
+      "participants": [
+        "/images/profile.png",
+        "/images/profile.png",
+        "/images/profile.png",
+        "/images/profile.png"
+      ],
+      "feed": [
+        {
+          "id": 1,
+          "author": "Meera Krishnan",
+          "action": "posted a new assignment:",
+          "title": "REST API Testing with Postman",
+          "date": "24 Nov 2025",
+          "icon": "/icons/Icon1.svg"
+        },
+        {
+          "id": 2,
+          "author": "Suresh Babu",
+          "action": "posted a new material:",
+          "title": "API Authentication Methods",
+          "date": "23 Nov 2025",
+          "icon": "/icons/Icon3.svg"
+        },
+        {
+          "id": 3,
+          "author": "Amit Verma",
+          "action": "has made an announcement:",
+          "title": "GraphQL Testing Session",
+          "date": "23 Nov 2025",
+          "icon": "/icons/Icon2.svg"
+        }
+      ]
+    },
+    "7": {
+      "batchName": "Mobile Testing",
+      "batchNo": 1,
+      "startDate": "29 Oct 2025",
+      "timings": "4:00 pm - 6:00 pm",
+      "image": "/images/course1.png",
+      "participants": [
+        "/images/profile.png",
+        "/images/profile.png",
+        "/images/profile.png"
+      ],
+      "feed": [
+        {
+          "id": 1,
+          "author": "Lakshmi Iyer",
+          "action": "posted a new assignment:",
+          "title": "Appium Android Automation",
+          "date": "25 Nov 2025",
+          "icon": "/icons/Icon1.svg"
+        },
+        {
+          "id": 2,
+          "author": "Naveen P",
+          "action": "posted a new material:",
+          "title": "Mobile Testing Best Practices",
+          "date": "24 Nov 2025",
+          "icon": "/icons/Icon3.svg"
+        },
+        {
+          "id": 3,
+          "author": "Amit Verma",
+          "action": "has made an announcement:",
+          "title": "iOS Testing Workshop",
+          "date": "24 Nov 2025",
+          "icon": "/icons/Icon2.svg"
+        }
+      ]
+    },
+    "8": {
+      "batchName": "AI Testing",
+      "batchNo": 1,
+      "startDate": "5 Nov 2025",
+      "timings": "10:00 am - 12:00 pm",
+      "image": "/images/course2.png",
+      "participants": [
+        "/images/profile.png",
+        "/images/profile.png",
+        "/images/profile.png",
+        "/images/profile.png"
+      ],
+      "feed": [
+        {
+          "id": 1,
+          "author": "Arjun Menon",
+          "action": "posted a new assignment:",
+          "title": "ML Model Testing Assignment",
+          "date": "26 Nov 2025",
+          "icon": "/icons/Icon1.svg"
+        },
+        {
+          "id": 2,
+          "author": "Priyanka Shah",
+          "action": "posted a new material:",
+          "title": "AI Testing Fundamentals",
+          "date": "25 Nov 2025",
+          "icon": "/icons/Icon3.svg"
+        },
+        {
+          "id": 3,
+          "author": "Amit Verma",
+          "action": "has made an announcement:",
+          "title": "Test Data Generation with AI",
+          "date": "25 Nov 2025",
+          "icon": "/icons/Icon2.svg"
+        }
+      ]
+    },
+    "9": {
+      "batchName": "Introduction to Testing",
+      "batchNo": 2,
+      "startDate": "12 Sept 2025",
+      "timings": "10:00 am - 1:00 pm",
+      "image": "/images/course4.png",
+      "participants": [
+        "/images/profile.png",
+        "/images/profile.png",
+        "/images/profile.png"
+      ],
+      "feed": [
+        {
+          "id": 1,
+          "author": "Sneha Rao",
+          "action": "has made an announcement:",
+          "title": "Testing Fundamentals Quiz",
+          "date": "27 Nov 2025",
+          "icon": "/icons/Icon2.svg"
+        },
+        {
+          "id": 2,
+          "author": "Ravi Prakash",
+          "action": "posted a new material:",
+          "title": "SDLC and STLC Notes",
+          "date": "26 Nov 2025",
+          "icon": "/icons/Icon3.svg"
+        },
+        {
+          "id": 3,
+          "author": "Deepa K",
+          "action": "posted a new assignment:",
+          "title": "Test Case Writing Exercise",
+          "date": "26 Nov 2025",
+          "icon": "/icons/Icon1.svg"
+        }
+      ]
+    },
+    "10": {
+      "batchName": "Test Automation Basics",
+      "batchNo": 2,
+      "startDate": "26 Sept 2025",
+      "timings": "1:00 pm - 3:00 pm",
+      "image": "/images/course4.png",
+      "participants": [
+        "/images/profile.png",
+        "/images/profile.png",
+        "/images/profile.png",
+        "/images/profile.png"
+      ],
+      "feed": [
+        {
+          "id": 1,
+          "author": "Manoj Kumar",
+          "action": "posted a new assignment:",
+          "title": "Automation Framework Design",
+          "date": "28 Nov 2025",
+          "icon": "/icons/Icon1.svg"
+        },
+        {
+          "id": 2,
+          "author": "Sneha Rao",
+          "action": "has made an announcement:",
+          "title": "Selenium Grid Session",
+          "date": "27 Nov 2025",
+          "icon": "/icons/Icon2.svg"
+        },
+        {
+          "id": 3,
+          "author": "Swathi R",
+          "action": "posted a new material:",
+          "title": "Page Object Model Guide",
+          "date": "27 Nov 2025",
+          "icon": "/icons/Icon3.svg"
+        }
+      ]
+    },
+    "11": {
+      "batchName": "Advanced Testing Strategies",
+      "batchNo": 2,
+      "startDate": "10 Oct 2025",
+      "timings": "3:00 pm - 5:00 pm",
+      "image": "/images/course1.png",
+      "participants": [
+        "/images/profile.png",
+        "/images/profile.png",
+        "/images/profile.png"
+      ],
+      "feed": [
+        {
+          "id": 1,
+          "author": "Aditya Verma",
+          "action": "posted a new assignment:",
+          "title": "Performance Testing Project",
+          "date": "29 Nov 2025",
+          "icon": "/icons/Icon1.svg"
+        },
+        {
+          "id": 2,
+          "author": "Nisha Gupta",
+          "action": "posted a new material:",
+          "title": "Security Testing Checklist",
+          "date": "28 Nov 2025",
+          "icon": "/icons/Icon3.svg"
+        },
+        {
+          "id": 3,
+          "author": "Sneha Rao",
+          "action": "has made an announcement:",
+          "title": "Final Project Guidelines",
+          "date": "28 Nov 2025",
+          "icon": "/icons/Icon2.svg"
+        }
+      ]
+    },
+    "12": {
+      "batchName": "Core Java",
+      "batchNo": 1,
+      "startDate": "5 Sept 2025",
+      "timings": "9:00 am - 12:00 pm",
+      "image": "/images/course4.png",
+      "participants": [
+        "/images/profile.png",
+        "/images/profile.png",
+        "/images/profile.png",
+        "/images/profile.png"
+      ],
+      "feed": [
+        {
+          "id": 1,
+          "author": "Rahul Sharma",
+          "action": "posted a new assignment:",
+          "title": "Java Collections Project",
+          "date": "30 Nov 2025",
+          "icon": "/icons/Icon1.svg"
+        },
+        {
+          "id": 2,
+          "author": "Kavita Singh",
+          "action": "posted a new material:",
+          "title": "Multithreading in Java",
+          "date": "29 Nov 2025",
+          "icon": "/icons/Icon3.svg"
+        },
+        {
+          "id": 3,
+          "author": "Rahul Sharma",
+          "action": "has made an announcement:",
+          "title": "Stream API Workshop",
+          "date": "29 Nov 2025",
+          "icon": "/icons/Icon2.svg"
+        }
+      ]
+    },
+    "13": {
+      "batchName": "Spring Boot",
+      "batchNo": 1,
+      "startDate": "19 Sept 2025",
+      "timings": "1:00 pm - 4:00 pm",
+      "image": "/images/course4.png",
+      "participants": [
+        "/images/profile.png",
+        "/images/profile.png",
+        "/images/profile.png"
+      ],
+      "feed": [
+        {
+          "id": 1,
+          "author": "Sanjay Reddy",
+          "action": "posted a new assignment:",
+          "title": "REST API Development",
+          "date": "1 Dec 2025",
+          "icon": "/icons/Icon1.svg"
+        },
+        {
+          "id": 2,
+          "author": "Rahul Sharma",
+          "action": "has made an announcement:",
+          "title": "Microservices Architecture Session",
+          "date": "30 Nov 2025",
+          "icon": "/icons/Icon2.svg"
+        },
+        {
+          "id": 3,
+          "author": "Pooja M",
+          "action": "posted a new material:",
+          "title": "Spring Security Guide",
+          "date": "30 Nov 2025",
+          "icon": "/icons/Icon3.svg"
+        }
+      ]
+    },
+    "14": {
+      "batchName": "React Frontend",
+      "batchNo": 1,
+      "startDate": "3 Oct 2025",
+      "timings": "2:00 pm - 5:00 pm",
+      "image": "/images/course4.png",
+      "participants": [
+        "/images/profile.png",
+        "/images/profile.png",
+        "/images/profile.png",
+        "/images/profile.png"
+      ],
+      "feed": [
+        {
+          "id": 1,
+          "author": "Neha Sharma",
+          "action": "posted a new assignment:",
+          "title": "E-commerce Dashboard UI",
+          "date": "2 Dec 2025",
+          "icon": "/icons/Icon1.svg"
+        },
+        {
+          "id": 2,
+          "author": "Arjun Nair",
+          "action": "posted a new material:",
+          "title": "React Hooks Explained",
+          "date": "1 Dec 2025",
+          "icon": "/icons/Icon3.svg"
+        },
+        {
+          "id": 3,
+          "author": "Rahul Sharma",
+          "action": "has made an announcement:",
+          "title": "Redux Toolkit Session",
+          "date": "1 Dec 2025",
+          "icon": "/icons/Icon2.svg"
+        }
+      ]
+    },
+    "15": {
+      "batchName": "Database Management",
+      "batchNo": 1,
+      "startDate": "17 Oct 2025",
+      "timings": "9:00 am - 11:00 am",
+      "image": "/images/course4.png",
+      "participants": [
+        "/images/profile.png",
+        "/images/profile.png",
+        "/images/profile.png"
+      ],
+      "feed": [
+        {
+          "id": 1,
+          "author": "Vikram Patel",
+          "action": "posted a new assignment:",
+          "title": "Database Design Project",
+          "date": "3 Dec 2025",
+          "icon": "/icons/Icon1.svg"
+        },
+        {
+          "id": 2,
+          "author": "Anita Desai",
+          "action": "posted a new material:",
+          "title": "MongoDB vs SQL Comparison",
+          "date": "2 Dec 2025",
+          "icon": "/icons/Icon3.svg"
+        },
+        {
+          "id": 3,
+          "author": "Rahul Sharma",
+          "action": "has made an announcement:",
+          "title": "Database Optimization Workshop",
+          "date": "2 Dec 2025",
+          "icon": "/icons/Icon2.svg"
+        }
+      ]
+    }
+  }
 }
