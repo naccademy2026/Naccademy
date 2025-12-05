@@ -99,3 +99,42 @@ export const instructorProfileData = {
     totalMockInterview: 41
   }
 };
+// ...existing code...
+
+export const attendanceData = {
+  courses: [
+    {
+      title: "JAVA",
+      code: "JAVA",
+      date: "22 - Aug - 2025",
+      image: "https://images.unsplash.com/photo-1516116216624-53e697fedbea?w=500&h=300&fit=crop",
+    },
+    {
+      title: "SQL",
+      code: "SQL",
+      date: "21 - Aug - 2025",
+      image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=500&h=300&fit=crop",
+    },
+  ],
+};
+
+export const courseAttendanceDetails = {
+  JAVA: {
+    bannerImage: "https://images.unsplash.com/photo-1516116216624-53e697fedbea?w=500&h=300&fit=crop",
+    students: [
+      { id: 1, name: "John Doe", email: "john@gmail.com", total: 20, attended: 18 },
+      { id: 2, name: "Emma Watson", email: "emma@gmail.com", total: 20, attended: 16 },
+      { id: 3, name: "Alex Carter", email: "alex@gmail.com", total: 20, attended: 19 },
+      { id: 4, name: "Sarah Smith", email: "sarah@gmail.com", total: 20, attended: 20 },
+      { id: 5, name: "Michael Brown", email: "michael@gmail.com", total: 20, attended: 15 },
+    ],
+  },
+  SQL: {
+    bannerImage: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=500&h=300&fit=crop",
+    students: [
+      { id: 1, name: "Lisa Johnson", email: "lisa@gmail.com", total: 18, attended: 17 },
+      { id: 2, name: "David Lee", email: "david@gmail.com", total: 18, attended: 14 },
+      { id: 3, name: "Emma Watson", email: "emma@gmail.com", total: 18, attended: 18 },
+    ],
+  },
+};
