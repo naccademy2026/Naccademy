@@ -108,7 +108,7 @@ const EnrollButton = styled.button`
   width: 100%;
   padding: 8px 0;
   margin-top: 12px;
-  background: #007bff;
+  background: #031D4F;
   border: none;
   color: #fff;
   font-size: 14px;
@@ -117,11 +117,12 @@ const EnrollButton = styled.button`
   cursor: pointer;
 
   &:hover {
-    background: #0066da;
+  background: #031D4F;
+
   }
 `;
 const SmallButton = styled.button`
-  background: #007bff;
+ background: #031D4F;
   padding: 3px 6px;
   border-radius: 5px;
   border: none;
@@ -132,7 +133,8 @@ const SmallButton = styled.button`
   margin-top:5px;
 
   &:hover {
-    background: #0066da;
+    background: #031D4F;
+
   }
 `;
 

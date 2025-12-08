@@ -1,7 +1,7 @@
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
 import MergedHeader from "../components/layout/header/header_Navbar";
-import Sidebar from "../components/layout/default_Sidebar/sidebar"
+import Sidebar from "../components/layout/default_Sidebar/sidebar";
 import Home from "../pages/Home/home_Landing";
 import Enroled_Explore from "../pages/ExploreCourses/Enroled_Explore";
 import ClassRoom from "../pages/MyClassroom/Class_Room";
@@ -11,11 +11,9 @@ import AttendanceCourseDetails from "../pages/Attendance/AttendanceCourseDetails
 import Placement from "../pages/Placements/Placement";
 import PersonalDetails from "../pages/Placements/Personal_Details";
 import ProfileLanding from "../pages/Profile/profile_Landing";
-
 export default function StudentRouter() {
   const [activeSection, setActiveSection] = useState("home");
   const location = useLocation();
-
   const routeToSectionMap: Record<string, string> = {
     "/": "home",
     "/home": "home",
@@ -30,8 +28,10 @@ export default function StudentRouter() {
   };
 
   useEffect(() => {
-    const path = location.pathname.split("/").slice(0, 3).join("/");
-    setActiveSection(routeToSectionMap[path] || "home");
+    const path = location.pathname.split("/").slice(0, 4).join("/");
+    const section: string = routeToSectionMap[path] ?? "home";
+
+    setActiveSection(section);
   }, [location.pathname]);
 
   return (
@@ -60,6 +60,3 @@ export default function StudentRouter() {
     </div>
   );
 }
-
-
-
