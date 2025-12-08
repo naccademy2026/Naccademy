@@ -6,6 +6,8 @@ import CreateBatchModal from "./CreateBatchModal";
 import CreateAssignmentModal from "./CreateAssignmentModal";
 import AssignmentReview from "./AssignmentReview";
 import MockInterviews from "./Mockinterview";
+import Materials from "./Materials";
+import FeedbackTab from "./FeedBack";
 
 interface Batch { 
   batchCode: string;
@@ -26,7 +28,6 @@ interface Course {
   batches?: Batch[];
   instructors?: Array<{ id: string; avatar: string }>;
 }
-
 interface MyCoursesProps {
   onViewMore: (course: Course) => void;
 }
@@ -1051,7 +1052,6 @@ const BatchDetailsView: React.FC<BatchDetailsViewProps> = ({
   const [selectedAssignment, setSelectedAssignment] = useState<number | null>(null);
 
   // If an assignment is selected, show review details
-  // If an assignment is selected, show review details
 if (selectedAssignment !== null) {
   return (
     <AssignmentReview 
@@ -1305,341 +1305,193 @@ if (selectedAssignment !== null) {
           margin-bottom: 24px;
           gap: 16px;
         }
+          .assignment-header-titles {
+            display: grid;
+            grid-template-columns: 60px 200px 140px 140px 80px;
+          }
 
-        .assignment-header-titles {
-          display: flex;
-          gap: 120px;
-        }
+          .assignment-table td {
+            padding: 18px 0;
+            border-bottom: 1px solid #e5e7eb;
+          }
 
-        .assignment-header-title {
-          font-size: 14px;
-          font-weight: 600;
-          color: #000000;
-        }
+          .assignment-table tr {
+            display: grid;
+            grid-template-columns: 60px 200px 140px 140px 80px;
+          }
 
-        .assignment-actions {
-          display: flex;
-          gap: 12px;
-        }
+          .assignment-title-cell {
+            color: #1e3a8a;
+            font-weight: 500;
+            cursor: pointer;
+          }
 
-        .action-icon-btn {
-          background: none;
-          border: none;
-          cursor: pointer;
-          padding: 4px;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          color: #000000;
-          transition: all 0.2s;
-        }
+          .assignment-title-underline {
+            text-decoration: underline;
+            cursor: pointer;
+          }
 
-        .action-icon-btn:hover {
-          color: #1e3a8a;
-          transform: scale(1.1);
-        }
+          .assignment-title-underline:hover {
+            color: #1e40af;
+          }
 
-        .assignment-table {
-          width: 100%;
-          border-collapse: collapse;
-        }
+          .review-arrow {
+            color: #1e3a8a;
+            font-size: 18px;
+            cursor: pointer;
+            font-weight: 600;
+          }
 
-        .assignment-table thead {
-          background-color: transparent;
-          border-bottom: none;
-        }
-
-        .assignment-table th {
-          padding: 0 0 12px 0;
-          text-align: left;
-          font-size: 13px;
-          font-weight: 600;
-          color: #6b7280;
-          font-family: 'Mada', sans-serif;
-          border-bottom: none;
-        }
-
-        .assignment-table td {
-          padding: 16px 0;
-          border-bottom: 1px solid #e5e7eb;
-          font-size: 14px;
-          color: #374151;
-        }
-
-        .assignment-table tr:hover {
-          background-color: transparent;
-        }
-
-        .add-button {
-          background: none;
-          border: none;
-          color: #000000;
-          cursor: pointer;
-          font-size: 24px;
-          transition: color 0.2s;
-          padding: 0;
-          width: 24px;
-          height: 24px;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-        }
-
-        .add-button:hover {
-          color: #1e3a8a;
-        }
-
-        .review-arrow {
-          color: #1e3a8a;
-          cursor: pointer;
-          font-weight: 600;
-          font-size: 18px;
-          transition: all 0.2s;
-          user-select: none;
-        }
 
         .review-arrow:hover {
           color: #1e40af;
           transform: translateX(4px);
         }
       `}</style>
-      {/* Batch Details Container */}
-<div className="batch-details-container">
-  <div className="tabs-section">
-    <button 
-      className={`tab-button ${activeTab === "Assignments" ? "active" : ""}`}
-      onClick={() => setActiveTab("Assignments")}
-    >
-      Assignments
-    </button>
-    <button 
-      className={`tab-button ${activeTab === "Mock Interviews" ? "active" : ""}`}
-      onClick={() => setActiveTab("Mock Interviews")}
-    >
-      Mock Interviews
-    </button>
-    <button 
-      className={`tab-button ${activeTab === "Materials" ? "active" : ""}`}
-      onClick={() => setActiveTab("Materials")}
-    >
-      Materials
-    </button>
-    <button 
-      className={`tab-button ${activeTab === "Feedback" ? "active" : ""}`}
-      onClick={() => setActiveTab("Feedback")}
-    >
-      Feedback
-    </button>
-  </div>
-
-  {/* Conditional Rendering Based on Active Tab */}
-  {activeTab === "Mock Interviews" ? (
-    <MockInterviews 
-      batchName={batch.batchName}
-      batchCode={batch.batchCode}
-      sessionDate={batch.sessionDate}
-    />
-  ) : activeTab === "Assignments" ? (
-    <>
-      {/* Header with Column Titles and Action Buttons */}
-      <div className="assignment-header-section">
-        <div className="assignment-header-titles">
-          <span className="assignment-header-title">Assignment</span>
-          <span className="assignment-header-title">Created Date</span>
-          <span className="assignment-header-title">Due Date</span>
-        </div>
-        <div className="assignment-actions">
-          <button 
-            type="button" 
-            className="action-icon-btn"
-            onClick={() => setOpenCreateAssignment(true)}
-            title="Add assignment"
-          >
-            <Plus width="20" height="20" />
-          </button>
-
-          <button className="action-icon-btn" title="Delete">
-            <Trash2 width="18" height="18" />
-          </button>
-        </div>
-      </div>
-
-      {/* Assignments Table */}
-      <table className="assignment-table">
-        <thead>
-          <tr>
-            <th style={{ width: "30%" }}>Sl No.</th>
-            <th style={{ width: "30%" }}></th>
-            <th style={{ width: "20%" }}></th>
-            <th style={{ width: "20%" }}></th> 
-          </tr>
-        </thead>
-        <tbody>
-          {[1, 2, 3, 4, 5, 6].map((num) => (
-            <tr key={num}>
-              <td>{num}</td>
-              <td>SI.No</td>
-              <td>Assignment Title {num}</td>
-              <td>dd/mm/yyyy</td>
-              <td style={{ textAlign: "right" }}>
-                <span 
-                  className="review-arrow"
-                  onClick={() => setSelectedAssignment(num)}
-                  title="Click to view review"
-                >
-                  →
-                </span>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </>
-  ) : (
-    <div style={{ padding: "40px", textAlign: "center", color: "#6b7280" }}>
-      {activeTab} content coming soon...
-    </div>
-  )}
-</div>
-
-      <div className="course-details-wrapper">
-        <button className="back-link" onClick={onBack}>
-          ← Back to Batches
-        </button>
-
-        {/* Course Header Card */}
-        <div className="course-details-container">
-          <div className="course-header-card">
-            <div className="course-header-content">
-              <div className="course-header-left">
-                <div className="course-header-info">
+      {/* Course Header */}
+    <div className="course-details-container">
+      <div className="course-header-card">
+         <div className="course-header-content">
+          <div className="course-header-info">
                   <div>
-                    <p className="course-code-label">JAVA</p>
-                    <h1 className="course-header-title">{batch.batchName}</h1>
+                    <p className="course-code-label">Course Code</p>
+                    <h1 className="course-header-title">{course.title}</h1>
                   </div>
                   <div className="course-meta-info">
                     <div className="course-meta-item">
-                      <span className="meta-label">Batch Name</span>
-                      <span className="meta-value">{batch.batchCode}</span>
-                    </div>
-                    <div className="course-meta-item">
-                      <span className="meta-label">Batch Code</span>
-                      <span className="meta-value">{batch.batchCode}</span>
+                      <span className="meta-label">Course Code</span>
+                      <span className="meta-value">{course.courseCode}</span>
                     </div>
                   </div>
                 </div>
-              </div>
+         </div>
+      </div>
+    </div>
 
-              <div className="course-header-right">
-                <div style={{ textAlign: "right" }}>
-                  <div className="meta-label">Status</div>
-                  <div className="meta-value">{batch.status}</div>
-                </div>
-                <div className="instructors-avatars">
-                  <img src="https://via.placeholder.com/40" alt="avatar" className="avatar" />
-                  <img src="https://via.placeholder.com/40" alt="avatar" className="avatar" />
-                  <img src="https://via.placeholder.com/40" alt="avatar" className="avatar" />
-                </div>
-                <a className="show-all-link">Show all people</a>
-                <div className="created-date-right">
-                  Session Date : {batch.sessionDate}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+    {/* Batch Details Container */}
+    <div className="batch-details-container">
 
-        {/* Batch Details Container */}
-        <div className="batch-details-container">
-          <div className="tabs-section">
-            <button 
-              className={`tab-button ${activeTab === "Assignments" ? "active" : ""}`}
-              onClick={() => setActiveTab("Assignments")}
-            >
-              Assignments
-            </button>
-            <button 
-              className={`tab-button ${activeTab === "Mock Interviews" ? "active" : ""}`}
-              onClick={() => setActiveTab("Mock Interviews")}
-            >
-              Mock Interviews
-            </button>
-            <button 
-              className={`tab-button ${activeTab === "Materials" ? "active" : ""}`}
-              onClick={() => setActiveTab("Materials")}
-            >
-              Materials
-            </button>
-            <button 
-              className={`tab-button ${activeTab === "Feedback" ? "active" : ""}`}
-              onClick={() => setActiveTab("Feedback")}
-            >
-              Feedback
-            </button>
-          </div>
+      {/* TABS */}
+      <div className="tabs-section">
+        <button
+          className={`tab-button ${activeTab === "Assignments" ? "active" : ""}`}
+          onClick={() => setActiveTab("Assignments")}
+        >
+          Assignments
+        </button>
 
-          {/* Header with Column Titles and Action Buttons */}
-          <div className="assignment-header-section">
-            <div className="assignment-header-titles">
-              <span className="assignment-header-title">Assignment</span>
-              <span className="assignment-header-title">Created Date</span>
-              <span className="assignment-header-title">Due Date</span>
-            </div>
-            <div className="assignment-actions">
-              <button 
-                type="button" 
-                className="action-icon-btn"
-                onClick={() => setOpenCreateAssignment(true)}
-                title="Add assignment"
-              >
-                <Plus width="20" height="20" />
-              </button>
+        <button
+          className={`tab-button ${activeTab === "Mock Interviews" ? "active" : ""}`}
+          onClick={() => setActiveTab("Mock Interviews")}
+        >
+          Mock Interviews
+        </button>
 
-              <button className="action-icon-btn" title="Delete">
-                <Trash2 width="18" height="18" />
-              </button>
-            </div>
-          </div>
+        <button
+        className={`tab-button ${activeTab === "Materials" ? "active" : ""}`}
+        onClick={() => setActiveTab("Materials")}
+      >
+        Materials
+      </button>
 
-          {/* Assignments Table */}
-          <table className="assignment-table">
-            <thead>
-              <tr>
-                <th style={{ width: "30%" }}>Sl No.</th>
-                <th style={{ width: "30%" }}></th>
-                <th style={{ width: "20%" }}></th>
-                <th style={{ width: "20%" }}></th> 
-              </tr>
-            </thead>
-            <tbody>
-              {[1, 2, 3, 4, 5, 6].map((num) => (
-                <tr key={num}>
-                  <td>{num}</td>
-                  <td>SI.No</td>
-                  <td>Assignment Title {num}</td>
-                  <td>dd/mm/yyyy</td>
-                  <td style={{ textAlign: "right" }}>
-                    <span 
-                      className="review-arrow"
-                      onClick={() => setSelectedAssignment(num)}
-                      title="Click to view review"
-                    >
-                      →
-                    </span>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+
+        <button
+          className={`tab-button ${activeTab === "Feedback" ? "active" : ""}`}
+          onClick={() => setActiveTab("Feedback")}
+        >
+          Feedback
+        </button>
       </div>
 
-      <CreateAssignmentModal
-        open={openCreateAssignment}
-        onClose={() => setOpenCreateAssignment(false)}
-      />
+      {/* TAB CONTENT */}
+      {activeTab === "Feedback"? 
+      <FeedbackTab 
+        course={course}
+        batch={batch}
+        onBack={() => setActiveTab("Feedback")}
+        />
+      : null}
+      {activeTab === "Materials" ? (
+        <Materials 
+          course={course}
+          batch={batch}
+          onBack={() => setActiveTab("Materials")}
+        />
+      ) : activeTab === "Mock Interviews" ? (
+        <MockInterviews
+          batchName={batch.batchName}
+          batchCode={batch.batchCode}
+          sessionDate={batch.sessionDate}
+        />
+      ) : activeTab === "Assignments" ? (
+        <>
+          {/* Assignment Header */}
+<div className="assignment-header-section">
+  <div className="assignment-header-titles">
+    <span className="assignment-header-title">Sl No.</span>
+    <span className="assignment-header-title">Assignment</span>
+    <span className="assignment-header-title">Created Date</span>
+    <span className="assignment-header-title">Due Date</span>
+    <span className="assignment-header-title">Review</span>
+  </div>
+
+  <div className="assignment-actions">
+    <button
+      type="button"
+      className="action-icon-btn"
+      onClick={() => setOpenCreateAssignment(true)}
+    >
+      <Plus width="20" height="20" />
+    </button>
+    <button className="action-icon-btn">
+      <Trash2 width="18" height="18" />
+    </button>
+  </div>
+</div>
+
+{/* Assignment Table */}
+<table className="assignment-table">
+  <tbody>
+    {[1, 2, 3, 4, 5].map((num) => (
+      <tr key={num}>
+        <td>{num}</td>
+
+        <td className="assignment-title-cell">
+          <span className="assignment-title-underline">Title</span>
+        </td>
+
+        <td>dd/mm/yyyy</td>
+        <td>dd/mm/yyyy</td>
+
+        <td>
+          <span
+            className="review-arrow"
+            onClick={() => setSelectedAssignment(num)}
+          >
+            →
+          </span>
+        </td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+        </>
+      ) : (
+        <div style={{ padding: "40px", textAlign: "center", color: "#6b7280" }}>
+          {activeTab} content coming soon...
+        </div>
+      )}
     </div>
-  );
+
+    {/* Modal */}
+    <CreateAssignmentModal
+      open={openCreateAssignment}
+      onClose={() => setOpenCreateAssignment(false)}
+    />
+    
+  </div>
+);
 }
 
 export default MyCourses;

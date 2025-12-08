@@ -1,5 +1,5 @@
 // CreateAssignmentModal.tsx
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { Bold, Italic, Underline, AlignLeft, List, Type, Link2 } from "lucide-react";
 
 type Props = {
@@ -103,6 +103,11 @@ const styles = {
     color: "#6b7280",
     transition: "all 0.2s",
   } as React.CSSProperties,
+  toolbarButtonHover: {
+    background: "#e5e7eb",
+    borderColor: "#001f5b",
+    color: "#001f5b",
+  } as React.CSSProperties,
   textarea: {
     width: "100%",
     padding: "12px",
@@ -143,13 +148,54 @@ const styles = {
 };
 
 const CreateAssignmentModal: React.FC<Props> = ({ open, onClose }) => {
-  const [description, setDescription] = useState("");
+  const editorRef = useRef<HTMLDivElement | null>(null);
+  const [activeCommand, setActiveCommand] = useState<string>("");
+  const [formData, setFormData] = useState({
+    classroom: "JAVA",
+    batch: "",
+    createdDate: "",
+    dueDate: "",
+    title: "",
+  });
 
   if (!open) return null;
 
-  const handleToolbarClick = (command: string) => {
-    document.execCommand(command, false);
+  const handleToolbarClick = (command: string, value?: string) => {
+    editorRef.current?.focus();
+    document.execCommand(command, false, value);
+    setActiveCommand(command);
   };
+
+  const handleLinkClick = () => {
+    const url = window.prompt("Enter URL:");
+    if (url) {
+      if (!url.startsWith("http://") && !url.startsWith("https://")) {
+        handleToolbarClick("createLink", "https://" + url);
+      } else {
+        handleToolbarClick("createLink", url);
+      }
+    }
+  };
+
+  const handleHeadingClick = () => {
+    const dialog = window.prompt("Select heading level (1-6):");
+    if (dialog) {
+      const level = Math.min(Math.max(parseInt(dialog), 1), 6);
+      handleToolbarClick("formatBlock", `<h${level}>`);
+    }
+  };
+
+  const handleSubmit: React.FormEventHandler<HTMLFormElement> = (e) => {
+    e.preventDefault();
+    const descriptionHtml = editorRef.current?.innerHTML || "";
+    console.log("Form data:", { ...formData, description: descriptionHtml });
+    // TODO: send to backend
+  };
+
+  const getButtonStyle = (command: string) => ({
+    ...styles.toolbarButton,
+    ...(activeCommand === command && styles.toolbarButtonHover),
+  });
 
   return (
     <div style={styles.backdrop} onClick={onClose}>
@@ -158,20 +204,24 @@ const CreateAssignmentModal: React.FC<Props> = ({ open, onClose }) => {
           <h2 style={styles.headerTitle}>Create Assignment</h2>
         </div>
 
-        <form style={styles.form}>
+        <form style={styles.form} onSubmit={handleSubmit}>
           <div style={styles.row}>
             <div style={styles.field}>
               <label style={styles.label}>Classroom</label>
               <input 
                 type="text" 
-                value="JAVA" 
+                value={formData.classroom}
                 disabled 
                 style={styles.input} 
               />
             </div>
             <div style={styles.field}>
               <label style={styles.label}>Batch Code</label>
-              <select style={styles.select}>
+              <select 
+                style={styles.select}
+                value={formData.batch}
+                onChange={(e) => setFormData({...formData, batch: e.target.value})}
+              >
                 <option>Select Batch</option>
                 <option>Batch 1</option>
                 <option>Batch 2</option>
@@ -184,7 +234,9 @@ const CreateAssignmentModal: React.FC<Props> = ({ open, onClose }) => {
               <label style={styles.label}>Created Date</label>
               <input 
                 type="text" 
-                placeholder="dd/mm/yyyy" 
+                placeholder="dd/mm/yyyy"
+                value={formData.createdDate}
+                onChange={(e) => setFormData({...formData, createdDate: e.target.value})}
                 style={styles.input} 
               />
             </div>
@@ -192,7 +244,9 @@ const CreateAssignmentModal: React.FC<Props> = ({ open, onClose }) => {
               <label style={styles.label}>Due Date</label>
               <input 
                 type="text" 
-                placeholder="dd/mm/yyyy" 
+                placeholder="dd/mm/yyyy"
+                value={formData.dueDate}
+                onChange={(e) => setFormData({...formData, dueDate: e.target.value})}
                 style={styles.input} 
               />
             </div>
@@ -202,7 +256,9 @@ const CreateAssignmentModal: React.FC<Props> = ({ open, onClose }) => {
             <label style={styles.label}>Title</label>
             <input 
               type="text" 
-              placeholder="Title" 
+              placeholder="Title"
+              value={formData.title}
+              onChange={(e) => setFormData({...formData, title: e.target.value})}
               style={styles.input} 
             />
           </div>
@@ -212,68 +268,130 @@ const CreateAssignmentModal: React.FC<Props> = ({ open, onClose }) => {
             <div style={styles.editorContainer}>
               <div style={styles.toolbar}>
                 <button 
-                  style={styles.toolbarButton} 
-                  onClick={() => handleToolbarClick("createLink")}
+                  style={getButtonStyle("createLink")}
                   type="button"
-                  title="Link"
+                  onClick={handleLinkClick}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.background = "#e5e7eb";
+                    e.currentTarget.style.borderColor = "#001f5b";
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.background = "none";
+                    e.currentTarget.style.borderColor = "#d3d6e0";
+                  }}
+                  title="Add Link (Ctrl+K)"
                 >
                   <Link2 size={16} />
                 </button>
+
                 <button 
-                  style={styles.toolbarButton} 
-                  onClick={() => handleToolbarClick("bold")}
+                  style={getButtonStyle("bold")}
                   type="button"
-                  title="Bold"
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.background = "#e5e7eb";
+                    e.currentTarget.style.borderColor = "#001f5b";
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.background = "none";
+                    e.currentTarget.style.borderColor = "#d3d6e0";
+                  }}
+                  onClick={() => handleToolbarClick("bold")}
+                  title="Bold (Ctrl+B)"
                 >
                   <Bold size={16} />
                 </button>
+
                 <button 
-                  style={styles.toolbarButton} 
-                  onClick={() => handleToolbarClick("italic")}
+                  style={getButtonStyle("italic")}
                   type="button"
-                  title="Italic"
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.background = "#e5e7eb";
+                    e.currentTarget.style.borderColor = "#001f5b";
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.background = "none";
+                    e.currentTarget.style.borderColor = "#d3d6e0";
+                  }}
+                  onClick={() => handleToolbarClick("italic")}
+                  title="Italic (Ctrl+I)"
                 >
                   <Italic size={16} />
                 </button>
+
                 <button 
-                  style={styles.toolbarButton} 
-                  onClick={() => handleToolbarClick("underline")}
+                  style={getButtonStyle("underline")}
                   type="button"
-                  title="Underline"
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.background = "#e5e7eb";
+                    e.currentTarget.style.borderColor = "#001f5b";
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.background = "none";
+                    e.currentTarget.style.borderColor = "#d3d6e0";
+                  }}
+                  onClick={() => handleToolbarClick("underline")}
+                  title="Underline (Ctrl+U)"
                 >
                   <Underline size={16} />
                 </button>
+
                 <button 
-                  style={styles.toolbarButton} 
-                  onClick={() => handleToolbarClick("justifyLeft")}
+                  style={getButtonStyle("justifyLeft")}
                   type="button"
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.background = "#e5e7eb";
+                    e.currentTarget.style.borderColor = "#001f5b";
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.background = "none";
+                    e.currentTarget.style.borderColor = "#d3d6e0";
+                  }}
+                  onClick={() => handleToolbarClick("justifyLeft")}
                   title="Align Left"
                 >
                   <AlignLeft size={16} />
                 </button>
+
                 <button 
-                  style={styles.toolbarButton} 
-                  onClick={() => handleToolbarClick("insertUnorderedList")}
+                  style={getButtonStyle("insertUnorderedList")}
                   type="button"
-                  title="List"
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.background = "#e5e7eb";
+                    e.currentTarget.style.borderColor = "#001f5b";
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.background = "none";
+                    e.currentTarget.style.borderColor = "#d3d6e0";
+                  }}
+                  onClick={() => handleToolbarClick("insertUnorderedList")}
+                  title="Bullet List"
                 >
                   <List size={16} />
                 </button>
+
                 <button 
-                  style={styles.toolbarButton} 
-                  onClick={() => handleToolbarClick("formatBlock")}
+                  style={getButtonStyle("formatBlock")}
                   type="button"
-                  title="Text Format"
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.background = "#e5e7eb";
+                    e.currentTarget.style.borderColor = "#001f5b";
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.background = "none";
+                    e.currentTarget.style.borderColor = "#d3d6e0";
+                  }}
+                  onClick={handleHeadingClick}
+                  title="Text Heading Level"
                 >
                   <Type size={16} />
                 </button>
               </div>
-              <textarea
+              <div
+                ref={editorRef}
                 contentEditable
-                placeholder="Enter the text or Upload the file/s."
                 style={styles.textarea}
-                value={description}
-                onChange={(e) => setDescription(e.target.value)}
+                suppressContentEditableWarning
+                data-placeholder="Enter the text or Upload the file/s."
               />
             </div>
           </div>
