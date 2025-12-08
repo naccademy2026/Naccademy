@@ -1,7 +1,7 @@
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
 import MergedHeader from "../components/layout/header/header_Navbar";
-import Sidebar from "../components/layout/default_Sidebar/sidebar"
+import Sidebar from "../components/layout/default_Sidebar/sidebar";
 import Home from "../pages/Home/home_Landing";
 import Enroled_Explore from "../pages/ExploreCourses/Enroled_Explore";
 import MyClassrooms from "../pages/MyClassroom/Class_Room";
@@ -20,7 +20,6 @@ export default function StudentRouter() {
   const [selectedModuleId, setSelectedModuleId] = useState<number | null>(null);
   const [showPeople, setShowPeople] = useState(false);
   const location = useLocation();
-
   const routeToSectionMap: Record<string, string> = {
     "/": "home",
     "/home": "home",
@@ -105,6 +104,3 @@ export default function StudentRouter() {
     </div>
   );
 }
-
-
-

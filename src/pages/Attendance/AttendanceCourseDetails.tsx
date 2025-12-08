@@ -29,7 +29,6 @@ const CourseCard = styled.div`
   border-radius: 12px;
   padding: 16px;
   margin-bottom: 15px;
-  cursor: pointer;
 `;
 
 const HeaderRow = styled.div`
@@ -45,7 +44,9 @@ const LeftSide = styled.div`
 
   img {
     width: 70px;
+    height: 55px;
     border-radius: 10px;
+    object-fit: cover;
   }
 
   h3 {
@@ -68,27 +69,28 @@ const Percent = styled.span`
 
 const Arrow = styled.span<{ open: boolean }>`
   display: inline-block;
-  transform: rotate(${(p) => (p.open ? "180deg" : "0deg")});
+  transform: rotate(${p => (p.open ? "180deg" : "0deg")});
   transition: 0.3s ease;
   font-size: 16px;
+  cursor: pointer;
 `;
 
 const TopicsWrapper = styled.div`
-  margin-top: 15px;
-  padding-left: 10px;
+  margin-top: 12px;
 `;
 
 const TopicRow = styled.div`
   display: flex;
   justify-content: space-between;
-  padding: 10px 8px;
-  border-bottom: 1px solid #eee;
+  padding: 10px 4px;
+  cursor: pointer;
+  align-items: center;
 `;
 
 const TopicLeft = styled.div`
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 
   p {
     margin: 0;
@@ -98,24 +100,30 @@ const TopicLeft = styled.div`
 
 const TopicArrow = styled.span<{ open: boolean }>`
   display: inline-block;
-  transform: rotate(${(p) => (p.open ? "180deg" : "0deg")});
-  transition: 0.2s;
+  transform: rotate(${p => (p.open ? "180deg" : "0deg")});
+  transition: 0.2s ease;
   font-size: 14px;
 `;
 
-const TopicDropdown = styled.div<{ open: boolean }>`
-  max-height: ${(p) => (p.open ? "300px" : "0")};
-  overflow: hidden;
-  transition: 0.3s ease;
-  padding-left: ${(p) => (p.open ? "20px" : "20px")};
+const SubDetail = styled.div`
   font-size: 13px;
-  color: #555;
+  color: #444;
+  margin-left: 25px;
+  margin-top: -6px;
+  margin-bottom: 6px;
 `;
+
+type CourseItem = {
+  img: string;
+  title: string;
+  percent: string;
+  topics: string[];
+};
 
 const AttendanceCourseDetails: React.FC = () => {
   const { id } = useParams();
 
-  const courseData: any = {
+  const courseData: Record<string, CourseItem> = {
     test: {
       img: imgTest,
       title: "Professional Starter: Software Testing (Java)",
@@ -128,7 +136,7 @@ const AttendanceCourseDetails: React.FC = () => {
         "SQL",
         "API Testing",
         "Mobile Testing",
-        "AI Testing"
+        "AI Testing",
       ],
     },
     diploma: {
@@ -150,17 +158,12 @@ const AttendanceCourseDetails: React.FC = () => {
       topics: ["Old Curriculum Overview"],
     },
   };
-
-  const selected = courseData[id as keyof typeof courseData];
-
+  const selected = courseData[id ?? "test"];
   const [openTopic, setOpenTopic] = useState<string | null>(null);
-
   return (
     <PageWrapper>
       <ContentWrapper>
         <Title>Attendance</Title>
-
-        {/* MAIN CARD */}
         <CourseCard>
           <HeaderRow>
             <LeftSide>
@@ -173,11 +176,9 @@ const AttendanceCourseDetails: React.FC = () => {
               <Arrow open={true}>⌄</Arrow>
             </RightSide>
           </HeaderRow>
-
-          {/* TOPICS */}
           <TopicsWrapper>
-            {selected.topics.map((topic: string, i: number) => (
-              <div key={i}>
+            {selected.topics.map((topic, index) => (
+              <div key={index}>
                 <TopicRow onClick={() => setOpenTopic(openTopic === topic ? null : topic)}>
                   <TopicLeft>
                     <TopicArrow open={openTopic === topic}>⌄</TopicArrow>
@@ -186,12 +187,11 @@ const AttendanceCourseDetails: React.FC = () => {
 
                   <Percent>89%</Percent>
                 </TopicRow>
-
-                <TopicDropdown open={openTopic === topic}>
-                  <p>Total Classes: 45</p>
-                  <p>Attended: 40</p>
-                  <p>Percentage: 89%</p>
-                </TopicDropdown>
+                {openTopic === topic && (
+                  <SubDetail>
+                    43 &nbsp; <b>of</b> &nbsp; 45
+                  </SubDetail>
+                )}
               </div>
             ))}
           </TopicsWrapper>
