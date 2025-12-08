@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 //import { useParams } from "react-router-dom";
-import bannerImage from "/src/assets/images/image_javasql.svg";
+import bannerImage from "/src/assets/images/image_testinginstructor.svg";
 
 const CourseAttendanceDetail: React.FC = () => {
  // const { courseCode } = useParams();
@@ -13,7 +13,7 @@ const CourseAttendanceDetail: React.FC = () => {
 
   const [search, setSearch] = useState("");
 
-  const filteredStudents = students.filter((s) =>
+  const filteredStudents = students.filter((s) => 
     s.name.toLowerCase().includes(search.toLowerCase())
   );
 
@@ -106,5 +106,4 @@ const CourseAttendanceDetail: React.FC = () => {
     </div>
   );
 };
-
 export default CourseAttendanceDetail;

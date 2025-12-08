@@ -1,15 +1,59 @@
+// File: src/pages/Instructors/InstructorAttend/InstructorAttendance.tsx
+
 import React from "react";
 import { Link } from "react-router-dom";
-import { attendanceData } from "../../../data/data";
+
+import imgTesting from "/src/assets/images/image_java.svg";
+import imgSql from "/src/assets/images/image_SDET.svg";
+
+interface Course {
+  title: string;
+  img: string;
+  date: string;
+  code: string;
+}
+
+// Format: 22 - Aug - 2025
+const getFormattedDate = (date: Date): string => {
+  const options: Intl.DateTimeFormatOptions = {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+  };
+  return date.toLocaleDateString("en-GB", options).replace(/ /g, " - ");
+};
+
+const getDynamicCourses = (): Course[] => {
+  const today = new Date();
+  const yesterday = new Date();
+  yesterday.setDate(today.getDate() - 1);
+
+  return [
+    {
+      title: "JAVA",
+      img: imgTesting,
+      date: getFormattedDate(today),
+      code: "JAVA",
+    },
+    {
+      title: "SQL",
+      img: imgSql,
+      date: getFormattedDate(yesterday),
+      code: "SQL",
+    },
+  ];
+};
 
 const InstructorAttendance: React.FC = () => {
+  const courses = getDynamicCourses();
+
   return (
     <div className="attendance-container" style={{ padding: "25px" }}>
       <h2 className="title" style={{ marginBottom: "20px" }}>
         My Attendance
       </h2>
 
-      {attendanceData.courses.map((course, index) => (
+      {courses.map((course, index) => (
         <div
           key={index}
           className="attendance-card"
@@ -25,7 +69,7 @@ const InstructorAttendance: React.FC = () => {
           }}
         >
           <img
-            src={course.image}
+            src={course.img}
             className="course-img"
             style={{
               width: "260px",
@@ -44,7 +88,7 @@ const InstructorAttendance: React.FC = () => {
                 color: "gray",
               }}
             >
-              <span>{course.code}</span>
+              <span>Course Code</span>
               <span>{course.date}</span>
             </div>
 
