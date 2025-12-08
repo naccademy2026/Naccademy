@@ -1,5 +1,7 @@
 import React, { useState } from "react";
 import { Plus, Copy, Video, MoreVertical } from "lucide-react";
+import ScheduleInterview from "./ScheduleInterview";
+import AddCommentModal from "./AddComment";
 
 interface MockInterviewsProps {
   batchName?: string;
@@ -9,6 +11,7 @@ interface MockInterviewsProps {
 
 const MockInterviews: React.FC<MockInterviewsProps> = () => {
   const [activeTab, setActiveTab] = useState<"Scheduled" | "Completed">("Completed");
+  const [showScheduleModal, setShowScheduleModal] = useState(false);
 
   // Sample data for scheduled interviews
   const scheduledInterviews = [
@@ -59,6 +62,11 @@ const MockInterviews: React.FC<MockInterviewsProps> = () => {
     scheduled: 12,
     taken: 10,
     notTaken: 2
+  };
+  const [openFeedbackModal, setOpenFeedbackModal] = useState(false);
+  const handleScheduleSubmit = (data: any) => {
+    console.log("New interview scheduled:", data);
+    // Add your logic here to save the interview
   };
 
   return (
@@ -382,7 +390,7 @@ const MockInterviews: React.FC<MockInterviewsProps> = () => {
             <h2 className="schedule-title">Schedule Interview</h2>
             <div className="schedule-actions">
               <span className="current-date-badge">Current Date</span>
-              <button className="add-button">
+              <button className="add-button" onClick={() => setShowScheduleModal(true)}>
                 <Plus width="20" height="20" />
               </button>
             </div>
@@ -512,15 +520,35 @@ const MockInterviews: React.FC<MockInterviewsProps> = () => {
         {/* Class Comments Section */}
         <div className="comments-section">
           <h3 className="comments-title">Class Comments</h3>
-          <button className="add-comment-btn">
+          <button 
+            className="add-comment-btn"
+            onClick={() => setOpenFeedbackModal(true)}
+          >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
               <line x1="9" y1="9" x2="15" y2="9"></line>
               <line x1="9" y1="15" x2="15" y2="15"></line>
-            </svg>
-            Add comment
+            </svg><b>
+            Add comment</b>
           </button>
+
+          <AddCommentModal 
+            isOpen={openFeedbackModal}
+            onClose={() => setOpenFeedbackModal(false)}
+            onSave={(data) => {
+                console.log("Saved feedback:", data);
+                setOpenFeedbackModal(false);
+            }}
+        />
         </div>
+
+        {/* Schedule Interview Modal */}
+        {showScheduleModal && (
+          <ScheduleInterview 
+            onClose={() => setShowScheduleModal(false)}
+            onSubmit={handleScheduleSubmit}
+          />
+        )}
       </div>
     </div>
   );

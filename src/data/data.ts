@@ -138,3 +138,58 @@ export const courseAttendanceDetails = {
     ],
   },
 };
+export const feedbackData = [
+  {
+    id: 1,
+    name: "Anil P",
+    date: "1 Nov, 2025",
+    rating: 4,
+    feedback: `
+      The instructor demonstrated excellent subject knowledge and ensured
+      every student understood the material.
+      They provided practical examples that made learning more relatable.
+      A very professional and supportive teaching experience.
+    `,
+  },
+  {
+    id: 2,
+    name: "Prem",
+    date: "26 Nov, 2025",
+    rating: 3,
+    feedback: `
+      The instructor created an interactive and motivating learning environment.
+      Doubt-clearing was handled patiently, and complex topics were simplified well.
+      The overall course experience was smooth and valuable.
+    `,
+  },
+];
+// src/data/data.ts
+
+export interface Material {
+  id: number;
+  title: string;
+  uploadDate: string;
+  icon: string; // not used anymore but kept for compatibility
+}
+
+export const materialsData: Material[] = [
+  {
+    id: 1,
+    title: "JAVA",
+    uploadDate: "12/12/2025",
+    icon: "📘"
+  },
+  {
+    id: 2,
+    title: "Python Basics",
+    uploadDate: "10/12/2025",
+    icon: "📘"
+  },
+  {
+    id: 3,
+    title: "React Notes",
+    uploadDate: "08/12/2025",
+    icon: "📘"
+  }
+];
+
