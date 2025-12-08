@@ -43,54 +43,14 @@
       "students": 127,
       "rating": 4.5,
       "modules": [
-        {
-          "id": 1,
-          "title": "Manual Testing",
-          "batchNo": 1,
-          "timings": "9:00 am - 12:00 pm"
-        },
-        {
-          "id": 2,
-          "title": "Java",
-          "batchNo": 1,
-          "timings": "1:00 pm - 3:00 pm"
-        },
-        {
-          "id": 3,
-          "title": "Selenium",
-          "batchNo": 1,
-          "timings": "3:00 pm - 5:00 pm"
-        },
-        {
-          "id": 4,
-          "title": "Frameworks + CI/CD",
-          "batchNo": 1,
-          "timings": "9:00 am - 11:00 am"
-        },
-        {
-          "id": 5,
-          "title": "SQL",
-          "batchNo": 1,
-          "timings": "11:00 am - 1:00 pm"
-        },
-        {
-          "id": 6,
-          "title": "API Testing",
-          "batchNo": 1,
-          "timings": "2:00 pm - 4:00 pm"
-        },
-        {
-          "id": 7,
-          "title": "Mobile Testing",
-          "batchNo": 1,
-          "timings": "4:00 pm - 6:00 pm"
-        },
-        {
-          "id": 8,
-          "title": "AI Testing",
-          "batchNo": 1,
-          "timings": "10:00 am - 12:00 pm"
-        }
+        {"id": 1, "title": "Manual Testing", "batchNo": 1, "timings": "9:00 am - 12:00 pm"},
+        {"id": 2, "title": "Java", "batchNo": 1, "timings": "1:00 pm - 3:00 pm"},
+        {"id": 3, "title": "Selenium", "batchNo": 1, "timings": "3:00 pm - 5:00 pm"},
+        {"id": 4, "title": "Frameworks + CI/CD", "batchNo": 1, "timings": "9:00 am - 11:00 am"},
+        {"id": 5, "title": "SQL", "batchNo": 1, "timings": "11:00 am - 1:00 pm"},
+        {"id": 6, "title": "API Testing", "batchNo": 1, "timings": "2:00 pm - 4:00 pm"},
+        {"id": 7, "title": "Mobile Testing", "batchNo": 1, "timings": "4:00 pm - 6:00 pm"},
+        {"id": 8, "title": "AI Testing", "batchNo": 1, "timings": "10:00 am - 12:00 pm"}
       ]
     },
     {
@@ -101,24 +61,9 @@
       "students": 98,
       "rating": 4.2,
       "modules": [
-        {
-          "id": 9,
-          "title": "Introduction to Testing",
-          "batchNo": 2,
-          "timings": "10:00 am - 1:00 pm"
-        },
-        {
-          "id": 10,
-          "title": "Test Automation Basics",
-          "batchNo": 2,
-          "timings": "1:00 pm - 3:00 pm"
-        },
-        {
-          "id": 11,
-          "title": "Advanced Testing Strategies",
-          "batchNo": 2,
-          "timings": "3:00 pm - 5:00 pm"
-        }
+        {"id": 9, "title": "Introduction to Testing", "batchNo": 2, "timings": "10:00 am - 1:00 pm"},
+        {"id": 10, "title": "Test Automation Basics", "batchNo": 2, "timings": "1:00 pm - 3:00 pm"},
+        {"id": 11, "title": "Advanced Testing Strategies", "batchNo": 2, "timings": "3:00 pm - 5:00 pm"}
       ]
     },
     {
@@ -129,30 +74,10 @@
       "students": 215,
       "rating": 4.8,
       "modules": [
-        {
-          "id": 12,
-          "title": "Core Java",
-          "batchNo": 1,
-          "timings": "9:00 am - 12:00 pm"
-        },
-        {
-          "id": 13,
-          "title": "Spring Boot",
-          "batchNo": 1,
-          "timings": "1:00 pm - 4:00 pm"
-        },
-        {
-          "id": 14,
-          "title": "React Frontend",
-          "batchNo": 1,
-          "timings": "2:00 pm - 5:00 pm"
-        },
-        {
-          "id": 15,
-          "title": "Database Management",
-          "batchNo": 1,
-          "timings": "9:00 am - 11:00 am"
-        }
+        {"id": 12, "title": "Core Java", "batchNo": 1, "timings": "9:00 am - 12:00 pm"},
+        {"id": 13, "title": "Spring Boot", "batchNo": 1, "timings": "1:00 pm - 4:00 pm"},
+        {"id": 14, "title": "React Frontend", "batchNo": 1, "timings": "2:00 pm - 5:00 pm"},
+        {"id": 15, "title": "Database Management", "batchNo": 1, "timings": "9:00 am - 11:00 am"}
       ]
     }
   ],
@@ -163,44 +88,12 @@
       "startDate": "19 Sept 2025",
       "timings": "9:00 am - 12:00 pm",
       "image": "/images/course4.png",
-      "participants": [
-        "/images/profile.png",
-        "/images/profile.png",
-        "/images/profile.png"
-      ],
+      "participants": ["/images/profile.png", "/images/profile.png", "/images/profile.png"],
       "feed": [
-        {
-          "id": 1,
-          "author": "Sreeraj K A",
-          "action": "posted a new assignment:",
-          "title": "Class Project",
-          "date": "18 Nov 2025",
-          "icon": "/icons/Icon1.svg"
-        },
-        {
-          "id": 2,
-          "author": "Ahaana Das",
-          "action": "has made an announcement:",
-          "title": "Exam Details",
-          "date": "18 Nov 2025",
-          "icon": "/icons/Icon2.svg"
-        },
-        {
-          "id": 3,
-          "author": "Ahaana Das",
-          "action": "posted a new material:",
-          "title": "Java Notes",
-          "date": "18 Nov 2025",
-          "icon": "/icons/Icon3.svg"
-        },
-        {
-          "id": 4,
-          "author": "Aiswarya K A",
-          "action": "posted a new interview:",
-          "title": "Mock Interview 1",
-          "date": "18 Nov 2025",
-          "icon": "/icons/Icon4.svg"
-        }
+        {"id": 1, "author": "Sreeraj K A", "action": "posted a new assignment:", "title": "Class Project", "date": "18 Nov 2025", "icon": "/icons/Icon1.svg"},
+        {"id": 2, "author": "Ahaana Das", "action": "has made an announcement:", "title": "Exam Details", "date": "18 Nov 2025", "icon": "/icons/Icon2.svg"},
+        {"id": 3, "author": "Ahaana Das", "action": "posted a new material:", "title": "Java Notes", "date": "18 Nov 2025", "icon": "/icons/Icon3.svg"},
+        {"id": 4, "author": "Aiswarya K A", "action": "posted a new interview:", "title": "Mock Interview 1", "date": "18 Nov 2025", "icon": "/icons/Icon4.svg"}
       ]
     },
     "2": {
@@ -209,37 +102,11 @@
       "startDate": "25 Sept 2025",
       "timings": "1:00 pm - 3:00 pm",
       "image": "/images/course1.png",
-      "participants": [
-        "/images/profile.png",
-        "/images/profile.png",
-        "/images/profile.png",
-        "/images/profile.png"
-      ],
+      "participants": ["/images/profile.png", "/images/profile.png", "/images/profile.png", "/images/profile.png"],
       "feed": [
-        {
-          "id": 1,
-          "author": "Priya Menon",
-          "action": "posted a new assignment:",
-          "title": "Java Basics Exercise",
-          "date": "20 Nov 2025",
-          "icon": "/icons/Icon1.svg"
-        },
-        {
-          "id": 2,
-          "author": "Amit Verma",
-          "action": "has made an announcement:",
-          "title": "OOP Concepts Session",
-          "date": "19 Nov 2025",
-          "icon": "/icons/Icon2.svg"
-        },
-        {
-          "id": 3,
-          "author": "Karthik R",
-          "action": "posted a new material:",
-          "title": "Collections Framework Guide",
-          "date": "19 Nov 2025",
-          "icon": "/icons/Icon3.svg"
-        }
+        {"id": 1, "author": "Priya Menon", "action": "posted a new assignment:", "title": "Java Basics Exercise", "date": "20 Nov 2025", "icon": "/icons/Icon1.svg"},
+        {"id": 2, "author": "Amit Verma", "action": "has made an announcement:", "title": "OOP Concepts Session", "date": "19 Nov 2025", "icon": "/icons/Icon2.svg"},
+        {"id": 3, "author": "Karthik R", "action": "posted a new material:", "title": "Collections Framework Guide", "date": "19 Nov 2025", "icon": "/icons/Icon3.svg"}
       ]
     },
     "3": {
@@ -248,36 +115,11 @@
       "startDate": "1 Oct 2025",
       "timings": "3:00 pm - 5:00 pm",
       "image": "/images/course2.png",
-      "participants": [
-        "/images/profile.png",
-        "/images/profile.png",
-        "/images/profile.png"
-      ],
+      "participants": ["/images/profile.png", "/images/profile.png", "/images/profile.png"],
       "feed": [
-        {
-          "id": 1,
-          "author": "Rohan Nair",
-          "action": "posted a new assignment:",
-          "title": "WebDriver Automation",
-          "date": "21 Nov 2025",
-          "icon": "/icons/Icon1.svg"
-        },
-        {
-          "id": 2,
-          "author": "Sneha Patel",
-          "action": "posted a new material:",
-          "title": "Selenium WebDriver Commands",
-          "date": "20 Nov 2025",
-          "icon": "/icons/Icon3.svg"
-        },
-        {
-          "id": 3,
-          "author": "Amit Verma",
-          "action": "has made an announcement:",
-          "title": "XPath Tutorial Session",
-          "date": "20 Nov 2025",
-          "icon": "/icons/Icon2.svg"
-        }
+        {"id": 1, "author": "Rohan Nair", "action": "posted a new assignment:", "title": "WebDriver Automation", "date": "21 Nov 2025", "icon": "/icons/Icon1.svg"},
+        {"id": 2, "author": "Sneha Patel", "action": "posted a new material:", "title": "Selenium WebDriver Commands", "date": "20 Nov 2025", "icon": "/icons/Icon3.svg"},
+        {"id": 3, "author": "Amit Verma", "action": "has made an announcement:", "title": "XPath Tutorial Session", "date": "20 Nov 2025", "icon": "/icons/Icon2.svg"}
       ]
     },
     "4": {
@@ -286,37 +128,11 @@
       "startDate": "8 Oct 2025",
       "timings": "9:00 am - 11:00 am",
       "image": "/images/course3.png",
-      "participants": [
-        "/images/profile.png",
-        "/images/profile.png",
-        "/images/profile.png",
-        "/images/profile.png"
-      ],
+      "participants": ["/images/profile.png", "/images/profile.png", "/images/profile.png", "/images/profile.png"],
       "feed": [
-        {
-          "id": 1,
-          "author": "Vijay Kumar",
-          "action": "posted a new assignment:",
-          "title": "Jenkins Pipeline Setup",
-          "date": "22 Nov 2025",
-          "icon": "/icons/Icon1.svg"
-        },
-        {
-          "id": 2,
-          "author": "Ananya S",
-          "action": "posted a new material:",
-          "title": "TestNG Framework Guide",
-          "date": "21 Nov 2025",
-          "icon": "/icons/Icon3.svg"
-        },
-        {
-          "id": 3,
-          "author": "Amit Verma",
-          "action": "has made an announcement:",
-          "title": "Docker Integration Workshop",
-          "date": "21 Nov 2025",
-          "icon": "/icons/Icon2.svg"
-        }
+        {"id": 1, "author": "Vijay Kumar", "action": "posted a new assignment:", "title": "Jenkins Pipeline Setup", "date": "22 Nov 2025", "icon": "/icons/Icon1.svg"},
+        {"id": 2, "author": "Ananya S", "action": "posted a new material:", "title": "TestNG Framework Guide", "date": "21 Nov 2025", "icon": "/icons/Icon3.svg"},
+        {"id": 3, "author": "Amit Verma", "action": "has made an announcement:", "title": "Docker Integration Workshop", "date": "21 Nov 2025", "icon": "/icons/Icon2.svg"}
       ]
     },
     "5": {
@@ -325,36 +141,11 @@
       "startDate": "15 Oct 2025",
       "timings": "11:00 am - 1:00 pm",
       "image": "/images/course4.png",
-      "participants": [
-        "/images/profile.png",
-        "/images/profile.png",
-        "/images/profile.png"
-      ],
+      "participants": ["/images/profile.png", "/images/profile.png", "/images/profile.png"],
       "feed": [
-        {
-          "id": 1,
-          "author": "Divya Reddy",
-          "action": "posted a new assignment:",
-          "title": "Complex Queries Practice",
-          "date": "23 Nov 2025",
-          "icon": "/icons/Icon1.svg"
-        },
-        {
-          "id": 2,
-          "author": "Rajesh M",
-          "action": "posted a new material:",
-          "title": "SQL Joins Explained",
-          "date": "22 Nov 2025",
-          "icon": "/icons/Icon3.svg"
-        },
-        {
-          "id": 3,
-          "author": "Amit Verma",
-          "action": "has made an announcement:",
-          "title": "Database Normalization Quiz",
-          "date": "22 Nov 2025",
-          "icon": "/icons/Icon2.svg"
-        }
+        {"id": 1, "author": "Divya Reddy", "action": "posted a new assignment:", "title": "Complex Queries Practice", "date": "23 Nov 2025", "icon": "/icons/Icon1.svg"},
+        {"id": 2, "author": "Rajesh M", "action": "posted a new material:", "title": "SQL Joins Explained", "date": "22 Nov 2025", "icon": "/icons/Icon3.svg"},
+        {"id": 3, "author": "Amit Verma", "action": "has made an announcement:", "title": "Database Normalization Quiz", "date": "22 Nov 2025", "icon": "/icons/Icon2.svg"}
       ]
     },
     "6": {
@@ -363,37 +154,11 @@
       "startDate": "22 Oct 2025",
       "timings": "2:00 pm - 4:00 pm",
       "image": "/images/course2.png",
-      "participants": [
-        "/images/profile.png",
-        "/images/profile.png",
-        "/images/profile.png",
-        "/images/profile.png"
-      ],
+      "participants": ["/images/profile.png", "/images/profile.png", "/images/profile.png", "/images/profile.png"],
       "feed": [
-        {
-          "id": 1,
-          "author": "Meera Krishnan",
-          "action": "posted a new assignment:",
-          "title": "REST API Testing with Postman",
-          "date": "24 Nov 2025",
-          "icon": "/icons/Icon1.svg"
-        },
-        {
-          "id": 2,
-          "author": "Suresh Babu",
-          "action": "posted a new material:",
-          "title": "API Authentication Methods",
-          "date": "23 Nov 2025",
-          "icon": "/icons/Icon3.svg"
-        },
-        {
-          "id": 3,
-          "author": "Amit Verma",
-          "action": "has made an announcement:",
-          "title": "GraphQL Testing Session",
-          "date": "23 Nov 2025",
-          "icon": "/icons/Icon2.svg"
-        }
+        {"id": 1, "author": "Meera Krishnan", "action": "posted a new assignment:", "title": "REST API Testing with Postman", "date": "24 Nov 2025", "icon": "/icons/Icon1.svg"},
+        {"id": 2, "author": "Suresh Babu", "action": "posted a new material:", "title": "API Authentication Methods", "date": "23 Nov 2025", "icon": "/icons/Icon3.svg"},
+        {"id": 3, "author": "Amit Verma", "action": "has made an announcement:", "title": "GraphQL Testing Session", "date": "23 Nov 2025", "icon": "/icons/Icon2.svg"}
       ]
     },
     "7": {
@@ -402,36 +167,11 @@
       "startDate": "29 Oct 2025",
       "timings": "4:00 pm - 6:00 pm",
       "image": "/images/course1.png",
-      "participants": [
-        "/images/profile.png",
-        "/images/profile.png",
-        "/images/profile.png"
-      ],
+      "participants": ["/images/profile.png", "/images/profile.png", "/images/profile.png"],
       "feed": [
-        {
-          "id": 1,
-          "author": "Lakshmi Iyer",
-          "action": "posted a new assignment:",
-          "title": "Appium Android Automation",
-          "date": "25 Nov 2025",
-          "icon": "/icons/Icon1.svg"
-        },
-        {
-          "id": 2,
-          "author": "Naveen P",
-          "action": "posted a new material:",
-          "title": "Mobile Testing Best Practices",
-          "date": "24 Nov 2025",
-          "icon": "/icons/Icon3.svg"
-        },
-        {
-          "id": 3,
-          "author": "Amit Verma",
-          "action": "has made an announcement:",
-          "title": "iOS Testing Workshop",
-          "date": "24 Nov 2025",
-          "icon": "/icons/Icon2.svg"
-        }
+        {"id": 1, "author": "Lakshmi Iyer", "action": "posted a new assignment:", "title": "Appium Android Automation", "date": "25 Nov 2025", "icon": "/icons/Icon1.svg"},
+        {"id": 2, "author": "Naveen P", "action": "posted a new material:", "title": "Mobile Testing Best Practices", "date": "24 Nov 2025", "icon": "/icons/Icon3.svg"},
+        {"id": 3, "author": "Amit Verma", "action": "has made an announcement:", "title": "iOS Testing Workshop", "date": "24 Nov 2025", "icon": "/icons/Icon2.svg"}
       ]
     },
     "8": {
@@ -440,37 +180,11 @@
       "startDate": "5 Nov 2025",
       "timings": "10:00 am - 12:00 pm",
       "image": "/images/course2.png",
-      "participants": [
-        "/images/profile.png",
-        "/images/profile.png",
-        "/images/profile.png",
-        "/images/profile.png"
-      ],
+      "participants": ["/images/profile.png", "/images/profile.png", "/images/profile.png", "/images/profile.png"],
       "feed": [
-        {
-          "id": 1,
-          "author": "Arjun Menon",
-          "action": "posted a new assignment:",
-          "title": "ML Model Testing Assignment",
-          "date": "26 Nov 2025",
-          "icon": "/icons/Icon1.svg"
-        },
-        {
-          "id": 2,
-          "author": "Priyanka Shah",
-          "action": "posted a new material:",
-          "title": "AI Testing Fundamentals",
-          "date": "25 Nov 2025",
-          "icon": "/icons/Icon3.svg"
-        },
-        {
-          "id": 3,
-          "author": "Amit Verma",
-          "action": "has made an announcement:",
-          "title": "Test Data Generation with AI",
-          "date": "25 Nov 2025",
-          "icon": "/icons/Icon2.svg"
-        }
+        {"id": 1, "author": "Arjun Menon", "action": "posted a new assignment:", "title": "ML Model Testing Assignment", "date": "26 Nov 2025", "icon": "/icons/Icon1.svg"},
+        {"id": 2, "author": "Priyanka Shah", "action": "posted a new material:", "title": "AI Testing Fundamentals", "date": "25 Nov 2025", "icon": "/icons/Icon3.svg"},
+        {"id": 3, "author": "Amit Verma", "action": "has made an announcement:", "title": "Test Data Generation with AI", "date": "25 Nov 2025", "icon": "/icons/Icon2.svg"}
       ]
     },
     "9": {
@@ -479,36 +193,11 @@
       "startDate": "12 Sept 2025",
       "timings": "10:00 am - 1:00 pm",
       "image": "/images/course4.png",
-      "participants": [
-        "/images/profile.png",
-        "/images/profile.png",
-        "/images/profile.png"
-      ],
+      "participants": ["/images/profile.png", "/images/profile.png", "/images/profile.png"],
       "feed": [
-        {
-          "id": 1,
-          "author": "Sneha Rao",
-          "action": "has made an announcement:",
-          "title": "Testing Fundamentals Quiz",
-          "date": "27 Nov 2025",
-          "icon": "/icons/Icon2.svg"
-        },
-        {
-          "id": 2,
-          "author": "Ravi Prakash",
-          "action": "posted a new material:",
-          "title": "SDLC and STLC Notes",
-          "date": "26 Nov 2025",
-          "icon": "/icons/Icon3.svg"
-        },
-        {
-          "id": 3,
-          "author": "Deepa K",
-          "action": "posted a new assignment:",
-          "title": "Test Case Writing Exercise",
-          "date": "26 Nov 2025",
-          "icon": "/icons/Icon1.svg"
-        }
+        {"id": 1, "author": "Sneha Rao", "action": "has made an announcement:", "title": "Testing Fundamentals Quiz", "date": "27 Nov 2025", "icon": "/icons/Icon2.svg"},
+        {"id": 2, "author": "Ravi Prakash", "action": "posted a new material:", "title": "SDLC and STLC Notes", "date": "26 Nov 2025", "icon": "/icons/Icon3.svg"},
+        {"id": 3, "author": "Deepa K", "action": "posted a new assignment:", "title": "Test Case Writing Exercise", "date": "26 Nov 2025", "icon": "/icons/Icon1.svg"}
       ]
     },
     "10": {
@@ -517,37 +206,11 @@
       "startDate": "26 Sept 2025",
       "timings": "1:00 pm - 3:00 pm",
       "image": "/images/course4.png",
-      "participants": [
-        "/images/profile.png",
-        "/images/profile.png",
-        "/images/profile.png",
-        "/images/profile.png"
-      ],
+      "participants": ["/images/profile.png", "/images/profile.png", "/images/profile.png", "/images/profile.png"],
       "feed": [
-        {
-          "id": 1,
-          "author": "Manoj Kumar",
-          "action": "posted a new assignment:",
-          "title": "Automation Framework Design",
-          "date": "28 Nov 2025",
-          "icon": "/icons/Icon1.svg"
-        },
-        {
-          "id": 2,
-          "author": "Sneha Rao",
-          "action": "has made an announcement:",
-          "title": "Selenium Grid Session",
-          "date": "27 Nov 2025",
-          "icon": "/icons/Icon2.svg"
-        },
-        {
-          "id": 3,
-          "author": "Swathi R",
-          "action": "posted a new material:",
-          "title": "Page Object Model Guide",
-          "date": "27 Nov 2025",
-          "icon": "/icons/Icon3.svg"
-        }
+        {"id": 1, "author": "Manoj Kumar", "action": "posted a new assignment:", "title": "Automation Framework Design", "date": "28 Nov 2025", "icon": "/icons/Icon1.svg"},
+        {"id": 2, "author": "Sneha Rao", "action": "has made an announcement:", "title": "Selenium Grid Session", "date": "27 Nov 2025", "icon": "/icons/Icon2.svg"},
+        {"id": 3, "author": "Swathi R", "action": "posted a new material:", "title": "Page Object Model Guide", "date": "27 Nov 2025", "icon": "/icons/Icon3.svg"}
       ]
     },
     "11": {
@@ -556,36 +219,11 @@
       "startDate": "10 Oct 2025",
       "timings": "3:00 pm - 5:00 pm",
       "image": "/images/course1.png",
-      "participants": [
-        "/images/profile.png",
-        "/images/profile.png",
-        "/images/profile.png"
-      ],
+      "participants": ["/images/profile.png", "/images/profile.png", "/images/profile.png"],
       "feed": [
-        {
-          "id": 1,
-          "author": "Aditya Verma",
-          "action": "posted a new assignment:",
-          "title": "Performance Testing Project",
-          "date": "29 Nov 2025",
-          "icon": "/icons/Icon1.svg"
-        },
-        {
-          "id": 2,
-          "author": "Nisha Gupta",
-          "action": "posted a new material:",
-          "title": "Security Testing Checklist",
-          "date": "28 Nov 2025",
-          "icon": "/icons/Icon3.svg"
-        },
-        {
-          "id": 3,
-          "author": "Sneha Rao",
-          "action": "has made an announcement:",
-          "title": "Final Project Guidelines",
-          "date": "28 Nov 2025",
-          "icon": "/icons/Icon2.svg"
-        }
+        {"id": 1, "author": "Aditya Verma", "action": "posted a new assignment:", "title": "Performance Testing Project", "date": "29 Nov 2025", "icon": "/icons/Icon1.svg"},
+        {"id": 2, "author": "Nisha Gupta", "action": "posted a new material:", "title": "Security Testing Checklist", "date": "28 Nov 2025", "icon": "/icons/Icon3.svg"},
+        {"id": 3, "author": "Sneha Rao", "action": "has made an announcement:", "title": "Final Project Guidelines", "date": "28 Nov 2025", "icon": "/icons/Icon2.svg"}
       ]
     },
     "12": {
@@ -594,37 +232,11 @@
       "startDate": "5 Sept 2025",
       "timings": "9:00 am - 12:00 pm",
       "image": "/images/course4.png",
-      "participants": [
-        "/images/profile.png",
-        "/images/profile.png",
-        "/images/profile.png",
-        "/images/profile.png"
-      ],
+      "participants": ["/images/profile.png", "/images/profile.png", "/images/profile.png", "/images/profile.png"],
       "feed": [
-        {
-          "id": 1,
-          "author": "Rahul Sharma",
-          "action": "posted a new assignment:",
-          "title": "Java Collections Project",
-          "date": "30 Nov 2025",
-          "icon": "/icons/Icon1.svg"
-        },
-        {
-          "id": 2,
-          "author": "Kavita Singh",
-          "action": "posted a new material:",
-          "title": "Multithreading in Java",
-          "date": "29 Nov 2025",
-          "icon": "/icons/Icon3.svg"
-        },
-        {
-          "id": 3,
-          "author": "Rahul Sharma",
-          "action": "has made an announcement:",
-          "title": "Stream API Workshop",
-          "date": "29 Nov 2025",
-          "icon": "/icons/Icon2.svg"
-        }
+        {"id": 1, "author": "Rahul Sharma", "action": "posted a new assignment:", "title": "Java Collections Project", "date": "30 Nov 2025", "icon": "/icons/Icon1.svg"},
+        {"id": 2, "author": "Kavita Singh", "action": "posted a new material:", "title": "Multithreading in Java", "date": "29 Nov 2025", "icon": "/icons/Icon3.svg"},
+        {"id": 3, "author": "Rahul Sharma", "action": "has made an announcement:", "title": "Stream API Workshop", "date": "29 Nov 2025", "icon": "/icons/Icon2.svg"}
       ]
     },
     "13": {
@@ -633,36 +245,11 @@
       "startDate": "19 Sept 2025",
       "timings": "1:00 pm - 4:00 pm",
       "image": "/images/course4.png",
-      "participants": [
-        "/images/profile.png",
-        "/images/profile.png",
-        "/images/profile.png"
-      ],
+      "participants": ["/images/profile.png", "/images/profile.png", "/images/profile.png"],
       "feed": [
-        {
-          "id": 1,
-          "author": "Sanjay Reddy",
-          "action": "posted a new assignment:",
-          "title": "REST API Development",
-          "date": "1 Dec 2025",
-          "icon": "/icons/Icon1.svg"
-        },
-        {
-          "id": 2,
-          "author": "Rahul Sharma",
-          "action": "has made an announcement:",
-          "title": "Microservices Architecture Session",
-          "date": "30 Nov 2025",
-          "icon": "/icons/Icon2.svg"
-        },
-        {
-          "id": 3,
-          "author": "Pooja M",
-          "action": "posted a new material:",
-          "title": "Spring Security Guide",
-          "date": "30 Nov 2025",
-          "icon": "/icons/Icon3.svg"
-        }
+        {"id": 1, "author": "Sanjay Reddy", "action": "posted a new assignment:", "title": "REST API Development", "date": "1 Dec 2025", "icon": "/icons/Icon1.svg"},
+        {"id": 2, "author": "Rahul Sharma", "action": "has made an announcement:", "title": "Microservices Architecture Session", "date": "30 Nov 2025", "icon": "/icons/Icon2.svg"},
+        {"id": 3, "author": "Pooja M", "action": "posted a new material:", "title": "Spring Security Guide", "date": "30 Nov 2025", "icon": "/icons/Icon3.svg"}
       ]
     },
     "14": {
@@ -671,37 +258,11 @@
       "startDate": "3 Oct 2025",
       "timings": "2:00 pm - 5:00 pm",
       "image": "/images/course4.png",
-      "participants": [
-        "/images/profile.png",
-        "/images/profile.png",
-        "/images/profile.png",
-        "/images/profile.png"
-      ],
+      "participants": ["/images/profile.png", "/images/profile.png", "/images/profile.png", "/images/profile.png"],
       "feed": [
-        {
-          "id": 1,
-          "author": "Neha Sharma",
-          "action": "posted a new assignment:",
-          "title": "E-commerce Dashboard UI",
-          "date": "2 Dec 2025",
-          "icon": "/icons/Icon1.svg"
-        },
-        {
-          "id": 2,
-          "author": "Arjun Nair",
-          "action": "posted a new material:",
-          "title": "React Hooks Explained",
-          "date": "1 Dec 2025",
-          "icon": "/icons/Icon3.svg"
-        },
-        {
-          "id": 3,
-          "author": "Rahul Sharma",
-          "action": "has made an announcement:",
-          "title": "Redux Toolkit Session",
-          "date": "1 Dec 2025",
-          "icon": "/icons/Icon2.svg"
-        }
+        {"id": 1, "author": "Neha Sharma", "action": "posted a new assignment:", "title": "E-commerce Dashboard UI", "date": "2 Dec 2025", "icon": "/icons/Icon1.svg"},
+        {"id": 2, "author": "Arjun Nair", "action": "posted a new material:", "title": "React Hooks Explained", "date": "1 Dec 2025", "icon": "/icons/Icon3.svg"},
+        {"id": 3, "author": "Rahul Sharma", "action": "has made an announcement:", "title": "Redux Toolkit Session", "date": "1 Dec 2025", "icon": "/icons/Icon2.svg"}
       ]
     },
     "15": {
@@ -710,36 +271,209 @@
       "startDate": "17 Oct 2025",
       "timings": "9:00 am - 11:00 am",
       "image": "/images/course4.png",
-      "participants": [
-        "/images/profile.png",
-        "/images/profile.png",
-        "/images/profile.png"
-      ],
+      "participants": ["/images/profile.png", "/images/profile.png", "/images/profile.png"],
       "feed": [
-        {
-          "id": 1,
-          "author": "Vikram Patel",
-          "action": "posted a new assignment:",
-          "title": "Database Design Project",
-          "date": "3 Dec 2025",
-          "icon": "/icons/Icon1.svg"
-        },
-        {
-          "id": 2,
-          "author": "Anita Desai",
-          "action": "posted a new material:",
-          "title": "MongoDB vs SQL Comparison",
-          "date": "2 Dec 2025",
-          "icon": "/icons/Icon3.svg"
-        },
-        {
-          "id": 3,
-          "author": "Rahul Sharma",
-          "action": "has made an announcement:",
-          "title": "Database Optimization Workshop",
-          "date": "2 Dec 2025",
-          "icon": "/icons/Icon2.svg"
-        }
+        {"id": 1, "author": "Vikram Patel", "action": "posted a new assignment:", "title": "Database Design Project", "date": "3 Dec 2025", "icon": "/icons/Icon1.svg"},
+        {"id": 2, "author": "Anita Desai", "action": "posted a new material:", "title": "MongoDB vs SQL Comparison", "date": "2 Dec 2025", "icon": "/icons/Icon3.svg"},
+        {"id": 3, "author": "Rahul Sharma", "action": "has made an announcement:", "title": "Database Optimization Workshop", "date": "2 Dec 2025", "icon": "/icons/Icon2.svg"}
+      ]
+    }
+  },
+  "peopleBatchData": {
+    "1": {
+      "instructors": [
+        {"id": 1, "name": "Amit Verma", "initials": "AV"},
+        {"id": 2, "name": "Shalini K", "initials": "SK"}
+      ],
+      "classmates": [
+        {"id": 3, "name": "Sreeraj K A", "avatar": "/images/profile.png", "initials": "SK"},
+        {"id": 4, "name": "Ahaana Das", "initials": "AD"},
+        {"id": 5, "name": "Aiswarya K A", "initials": "AK"},
+        {"id": 6, "name": "Rajesh Kumar", "initials": "RK"},
+        {"id": 7, "name": "Priya Singh", "initials": "PS"},
+        {"id": 8, "name": "Maria Reddy", "initials": "MR"}
+      ]
+    },
+    "2": {
+      "instructors": [
+        {"id": 9, "name": "Amit Verma", "initials": "AV"},
+        {"id": 10, "name": "Jane Miller", "initials": "JM"}
+      ],
+      "classmates": [
+        {"id": 11, "name": "Priya Menon", "avatar": "/images/profile.png", "initials": "PM"},
+        {"id": 12, "name": "Karthik R", "initials": "KR"},
+        {"id": 13, "name": "Sneha Patel", "initials": "SP"},
+        {"id": 14, "name": "Arjun Menon", "initials": "AM"},
+        {"id": 15, "name": "Divya Sharma", "initials": "DS"},
+        {"id": 16, "name": "Aleena Jose", "initials": "AJ"}
+      ]
+    },
+    "3": {
+      "instructors": [
+        {"id": 17, "name": "Amit Verma", "initials": "AV"}
+      ],
+      "classmates": [
+        {"id": 18, "name": "Rohan Nair", "avatar": "/images/profile.png", "initials": "RN"},
+        {"id": 19, "name": "Sneha Patel", "initials": "SP"},
+        {"id": 20, "name": "Vikram Singh", "initials": "VS"},
+        {"id": 21, "name": "Ananya Kumar", "initials": "AK"},
+        {"id": 22, "name": "Deepak Reddy", "initials": "DR"},
+        {"id": 23, "name": "Maria Reddy", "initials": "MR"}
+      ]
+    },
+    "4": {
+      "instructors": [
+        {"id": 24, "name": "Amit Verma", "initials": "AV"}
+      ],
+      "classmates": [
+        {"id": 25, "name": "Vijay Kumar", "avatar": "/images/profile.png", "initials": "VK"},
+        {"id": 26, "name": "Ananya S", "initials": "AS"},
+        {"id": 27, "name": "Rajesh Menon", "initials": "RM"},
+        {"id": 28, "name": "Kavita Iyer", "initials": "KI"},
+        {"id": 29, "name": "Suresh Babu", "initials": "SB"},
+        {"id": 30, "name": "Maria Reddy", "initials": "MR"}
+      ]
+    },
+    "5": {
+      "instructors": [
+        {"id": 31, "name": "Amit Verma", "initials": "AV"}
+      ],
+      "classmates": [
+        {"id": 32, "name": "Divya Reddy", "avatar": "/images/profile.png", "initials": "DR"},
+        {"id": 33, "name": "Rajesh M", "initials": "RM"},
+        {"id": 34, "name": "Priya Nair", "initials": "PN"},
+        {"id": 35, "name": "Karthik Sharma", "initials": "KS"},
+        {"id": 36, "name": "Neha Gupta", "initials": "NG"},
+        {"id": 37, "name": "Maria Reddy", "initials": "MR"}
+      ]
+    },
+    "6": {
+      "instructors": [
+        {"id": 38, "name": "Amit Verma", "initials": "AV"}
+      ],
+      "classmates": [
+        {"id": 39, "name": "Meera Krishnan", "avatar": "/images/profile.png", "initials": "MK"},
+        {"id": 40, "name": "Suresh Babu", "initials": "SB"},
+        {"id": 41, "name": "Anjali Reddy", "initials": "AR"},
+        {"id": 42, "name": "Ravi Kumar", "initials": "RK"},
+        {"id": 43, "name": "Pooja Singh", "initials": "PS"},
+        {"id": 44, "name": "Maria Reddy", "initials": "MR"}
+      ]
+    },
+    "7": {
+      "instructors": [
+        {"id": 45, "name": "Amit Verma", "initials": "AV"}
+      ],
+      "classmates": [
+        {"id": 46, "name": "Lakshmi Iyer", "avatar": "/images/profile.png", "initials": "LI"},
+        {"id": 47, "name": "Naveen P", "initials": "NP"},
+        {"id": 48, "name": "Sanjana Rao", "initials": "SR"},
+        {"id": 49, "name": "Kiran Kumar", "initials": "KK"},
+        {"id": 50, "name": "Deepika Menon", "initials": "DM"},
+        {"id": 51, "name": "Maria Reddy", "initials": "MR"}
+      ]
+    },
+    "8": {
+      "instructors": [
+        {"id": 52, "name": "Amit Verma", "initials": "AV"}
+      ],
+      "classmates": [
+        {"id": 53, "name": "Arjun Menon", "avatar": "/images/profile.png", "initials": "AM"},
+        {"id": 54, "name": "Priyanka Shah", "initials": "PS"},
+        {"id": 55, "name": "Rakesh Nair", "initials": "RN"},
+        {"id": 56, "name": "Swathi Reddy", "initials": "SR"},
+        {"id": 57, "name": "Varun Kumar", "initials": "VK"},
+        {"id": 58, "name": "Maria Reddy", "initials": "MR"}
+      ]
+    },
+    "9": {
+      "instructors": [
+        {"id": 59, "name": "Sneha Rao", "initials": "SR"}
+      ],
+      "classmates": [
+        {"id": 60, "name": "Ravi Prakash", "avatar": "/images/profile.png", "initials": "RP"},
+        {"id": 61, "name": "Deepa K", "initials": "DK"},
+        {"id": 62, "name": "Arun Singh", "initials": "AS"},
+        {"id": 63, "name": "Nithya Menon", "initials": "NM"},
+        {"id": 64, "name": "Suraj Kumar", "initials": "SK"},
+        {"id": 65, "name": "Maria Reddy", "initials": "MR"}
+      ]
+    },
+    "10": {
+      "instructors": [
+        {"id": 66, "name": "Sneha Rao", "initials": "SR"}
+      ],
+      "classmates": [
+        {"id": 67, "name": "Manoj Kumar", "avatar": "/images/profile.png", "initials": "MK"},
+        {"id": 68, "name": "Swathi R", "initials": "SR"},
+        {"id": 69, "name": "Anil Reddy", "initials": "AR"},
+        {"id": 70, "name": "Kavya Singh", "initials": "KS"},
+        {"id": 71, "name": "Harish Nair", "initials": "HN"},
+        {"id": 72, "name": "Maria Reddy", "initials": "MR"}
+      ]
+    },
+    "11": {
+      "instructors": [
+        {"id": 73, "name": "Sneha Rao", "initials": "SR"}
+      ],
+      "classmates": [
+        {"id": 74, "name": "Aditya Verma", "avatar": "/images/profile.png", "initials": "AV"},
+        {"id": 75, "name": "Nisha Gupta", "initials": "NG"},
+        {"id": 76, "name": "Sandeep Kumar", "initials": "SK"},
+        {"id": 77, "name": "Meena Iyer", "initials": "MI"},
+        {"id": 78, "name": "Praveen Reddy", "initials": "PR"}
+      ]
+    },
+    "12": {
+      "instructors": [
+        {"id": 79, "name": "Rahul Sharma", "initials": "RS"}
+      ],
+      "classmates": [
+        {"id": 80, "name": "Kavita Singh", "avatar": "/images/profile.png", "initials": "KS"},
+        {"id": 81, "name": "Sanjay Reddy", "initials": "SR"},
+        {"id": 82, "name": "Pooja M", "initials": "PM"},
+        {"id": 83, "name": "Ravi Kumar", "initials": "RK"},
+        {"id": 84, "name": "Anjali Nair", "initials": "AN"},
+        {"id": 85, "name": "Maria Reddy", "initials": "MR"}
+      ]
+    },
+    "13": {
+      "instructors": [
+        {"id": 86, "name": "Rahul Sharma", "initials": "RS"}
+      ],
+      "classmates": [
+        {"id": 87, "name": "Sanjay Reddy", "avatar": "/images/profile.png", "initials": "SR"},
+        {"id": 88, "name": "Pooja M", "initials": "PM"},
+        {"id": 89, "name": "Vikram Iyer", "initials": "VI"},
+        {"id": 90, "name": "Deepa Kumar", "initials": "DK"},
+        {"id": 91, "name": "Anil Singh", "initials": "AS"},
+        {"id": 92, "name": "Maria Reddy", "initials": "MR"}
+      ]
+    },
+    "14": {
+      "instructors": [
+        {"id": 93, "name": "Rahul Sharma", "initials": "RS"}
+      ],
+      "classmates": [
+        {"id": 94, "name": "Neha Sharma", "avatar": "/images/profile.png", "initials": "NS"},
+        {"id": 95, "name": "Arjun Nair", "initials": "AN"},
+        {"id": 96, "name": "Priya Reddy", "initials": "PR"},
+        {"id": 97, "name": "Karthik M", "initials": "KM"},
+        {"id": 98, "name": "Swathi Singh", "initials": "SS"},
+        {"id": 99, "name": "Maria Reddy", "initials": "MR"}
+      ]
+    },
+    "15": {
+      "instructors": [
+        {"id": 100, "name": "Rahul Sharma", "initials": "RS"}
+      ],
+      "classmates": [
+        {"id": 101, "name": "Vikram Patel", "avatar": "/images/profile.png", "initials": "VP"},
+        {"id": 102, "name": "Anita Desai", "initials": "AD"},
+        {"id": 103, "name": "Suresh Kumar", "initials": "SK"},
+        {"id": 104, "name": "Meena Nair", "initials": "MN"},
+        {"id": 105, "name": "Rajesh Singh", "initials": "RS"},
+        {"id": 106, "name": "Maria Reddy", "initials": "MR"}
       ]
     }
   }

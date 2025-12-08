@@ -22,9 +22,10 @@ interface ClassFeedData {
 interface ClassFeedProps {
   moduleId: number;
   onBack?: () => void;
+  onShowPeople?: () => void;
 }
 
-const ClassFeed: React.FC<ClassFeedProps> = ({ moduleId }) => {
+const ClassFeed: React.FC<ClassFeedProps> = ({ moduleId, onBack, onShowPeople }) => {
   const [data, setData] = useState<ClassFeedData | null>(null);
   const [filterType, setFilterType] = useState("All");
 
@@ -33,6 +34,7 @@ const ClassFeed: React.FC<ClassFeedProps> = ({ moduleId }) => {
   }, [moduleId]);
 
   const fetchClassFeed = async () => {
+    // Replace with API call: const response = await fetch(`/api/classrooms/${moduleId}/feed`);
     const response = await fetch("./MyClassrooms.json");
     const json = await response.json();
     setData(json.classFeedData[moduleId.toString()]);
@@ -56,11 +58,13 @@ const ClassFeed: React.FC<ClassFeedProps> = ({ moduleId }) => {
             />
 
             {/* Dark overlay for better text readability */}
-            <div className="absolute inset-0  bg-opacity-30"></div>
+            <div className="absolute inset-0 bg-opacity-30"></div>
 
             {/* Floating Date + Time Box (Top Right) */}
             <div className="absolute top-0 right-0 bg-white/75 bg-opacity-75 shadow-md rounded-lg px-4 py-2 rounded-tr-[10px] rounded-bl-[10px]">
-              <p className="font-mada font-normal text-[14px] leading-[24px]">Start Date: {data.startDate}</p>
+              <p className="font-mada font-normal text-[14px] leading-[24px]">
+                Start Date: {data.startDate}
+              </p>
               <p className="font-mada font-normal text-[14px] leading-[24px]">
                 Timings: {data.timings}
               </p>
@@ -87,16 +91,17 @@ const ClassFeed: React.FC<ClassFeedProps> = ({ moduleId }) => {
                 ))}
               </div>
 
-              <button className="text-sm font-medium text-white hover:underline">
+              <button
+                onClick={onShowPeople}
+                className="text-sm font-medium text-white hover:underline cursor-pointer transition-all"
+              >
                 Show all people
               </button>
             </div>
-
           </div>
-
         </div>
 
-        {/*                    CLASS FEED HEADER                   */}
+        {/* CLASS FEED HEADER */}
         <div className="flex justify-between items-center bg-white py-3 px-8 mb-4 rounded-lg border border-[#E1E1E1]">
           <h1 className="text-[32px] font-bold text-black">Class Feed</h1>
 
@@ -116,12 +121,9 @@ const ClassFeed: React.FC<ClassFeedProps> = ({ moduleId }) => {
           </div>
         </div>
 
-        {/* ====================================================== */}
-        {/*                      FEED LIST                        */}
-        {/* ====================================================== */}
+        {/* FEED LIST */}
         <div className="relative">
           <div className="bg-white px-5 border border-[#E1E1E1]">
-
             {data.feed.map((item) => (
               <div
                 key={item.id}
@@ -148,10 +150,8 @@ const ClassFeed: React.FC<ClassFeedProps> = ({ moduleId }) => {
                 </div>
               </div>
             ))}
-
           </div>
         </div>
-
       </div>
     </div>
   );
