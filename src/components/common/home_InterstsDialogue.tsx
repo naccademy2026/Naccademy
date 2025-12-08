@@ -125,7 +125,7 @@ const InterestsDialogue: React.FC<InterestsDialogueProps> = ({ isOpen, onClose }
                   onClick={() => setSelectedField(field)}
                   className={`py-3 px-4 rounded-lg font-medium transition-all duration-200 ${
                     selectedField === field
-                      ? "bg-[#031D4F] text-black border-2 border-[#031D4F]"
+                      ? "bg-[#031D4F] text-white border-2 border-[#031D4F]"
                       : "bg-white text-gray-700 border-2 border-gray-300 hover:border-[#031D4F] hover:text-[#031D4F]"
                   }`}
                 >

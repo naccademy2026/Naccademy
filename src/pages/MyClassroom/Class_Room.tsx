@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
 
 // Types
 interface Course {
@@ -22,6 +21,13 @@ interface NoCourses {
   cta: string;
 }
 
+interface CourseModule {
+  id: number;
+  title: string;
+  batchNo: number;
+  timings: string;
+}
+
 interface JoinedClass {
   id: number;
   title: string;
@@ -29,6 +35,7 @@ interface JoinedClass {
   instructor: string;
   students: number;
   rating: number;
+  modules: CourseModule[];
 }
 
 interface ClassroomData {
@@ -38,20 +45,19 @@ interface ClassroomData {
   joinedClassrooms: JoinedClass[];
 }
 
-const MyClassrooms: React.FC = () => {
-  const navigate = useNavigate();
+interface MyClassroomsProps {
+  onModuleClick?: (moduleId: number) => void;
+}
 
+const MyClassrooms: React.FC<MyClassroomsProps> = ({ onModuleClick }) => {
   const [data, setData] = useState<ClassroomData | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
-
-  // Controls switching UI after join
   const [joined, setJoined] = useState<boolean>(false);
-
-  // MODAL STATES
   const [showModal, setShowModal] = useState(false);
   const [pin, setPin] = useState("");
   const [link, setLink] = useState("");
+  const [expandedClassrooms, setExpandedClassrooms] = useState<Set<number>>(new Set());
 
   useEffect(() => {
     fetchData();
@@ -60,11 +66,10 @@ const MyClassrooms: React.FC = () => {
   const fetchData = async () => {
     try {
       setLoading(true);
-
       const response = await fetch("./MyClassrooms.json");
-
+      
       if (!response.ok) throw new Error("Failed to fetch data");
-
+      
       const jsonData: ClassroomData = await response.json();
       setData(jsonData);
       setError(null);
@@ -77,12 +82,10 @@ const MyClassrooms: React.FC = () => {
   };
 
   const handleJoinClass = () => {
-    // OPEN THE MODAL
     setShowModal(true);
   };
 
   const handleJoinSubmit = () => {
-    // SWITCH TO MY CLASSROOMS VIEW
     setJoined(true);
     setShowModal(false);
     setPin("");
@@ -90,7 +93,26 @@ const MyClassrooms: React.FC = () => {
   };
 
   const handleCourseClick = (courseId: number) => {
-    navigate(`/course/${courseId}`);
+    console.log(`Navigate to course ${courseId}`);
+    // Add navigation logic here
+  };
+
+  const toggleClassroom = (classroomId: number) => {
+    setExpandedClassrooms(prev => {
+      const newSet = new Set(prev);
+      if (newSet.has(classroomId)) {
+        newSet.delete(classroomId);
+      } else {
+        newSet.add(classroomId);
+      }
+      return newSet;
+    });
+  };
+
+  const handleModuleClick = (moduleId: number) => {
+    if (onModuleClick) {
+      onModuleClick(moduleId);
+    }
   };
 
   if (loading) {
@@ -124,8 +146,8 @@ const MyClassrooms: React.FC = () => {
   }
 
   return (
-    <div className="flex flex-col items-start bg-white p-6 relative">
-      <div className="flex flex-col w-full max-w-[900px] gap-7">
+    <div className="flex flex-col items-start bg-white p-6 relative ml-6">
+      <div className="flex flex-col w-full max-w-[880px] gap-7 mr-1">
 
         {/* INITIAL VIEW - BEFORE JOINING */}
         {!joined && (
@@ -140,14 +162,13 @@ const MyClassrooms: React.FC = () => {
                 className="w-[400px] h-80 object-contain"
                 alt="Classroom"
               />
-            <button
-              type="button"
-              className="w-auto bg-[#031D4F] text-white border border-[#031D4F] text-lg font-semibold py-[15px] px-[66px] rounded-full shadow-md hover:bg-[#052a6e] active:bg-[#021a3d] transition-colors cursor-pointer"
-              style={{ backgroundColor: '#031D4F', color: '#FFFFFF', border: '1px solid #031D4F' }}
-              onClick={handleJoinClass}
-            >
-              {data.classroom.buttonText}
-            </button>
+              <button
+                type="button"
+                className="w-auto bg-[#031D4F] text-white border border-[#031D4F] text-lg font-semibold py-[15px] px-[66px] rounded-full shadow-md hover:bg-[#052a6e] active:bg-[#021a3d] transition-colors cursor-pointer"
+                onClick={handleJoinClass}
+              >
+                {data.classroom.buttonText}
+              </button>
             </div>
           </div>
         )}
@@ -156,7 +177,7 @@ const MyClassrooms: React.FC = () => {
         {joined && (
           <div className="w-full bg-white border border-[#E1E1E1] rounded-xl p-8 shadow-sm space-y-6">
             <div className="flex justify-between items-center border-b border-[#E1E1E1] pb-4 mb-4">
-              <h2 className="text-[28px] font-bold text-[#031D4F]">
+              <h2 className="font-semibold text-2xl text-[#031D4F]">
                 My Classrooms
               </h2>
 
@@ -169,40 +190,85 @@ const MyClassrooms: React.FC = () => {
             </div>
 
             <div className="flex flex-col gap-6">
-              {data.joinedClassrooms.map((cls) => (
-                <div
-                  key={cls.id}
-                  className="flex items-center justify-between p-4 border border-[#E1E1E1] rounded-xl shadow-sm cursor-pointer hover:shadow-md transition"
-                >
-                  <div className="flex items-center gap-5">
-                    <img
-                      src={cls.image}
-                      className="w-[140px] h-[90px] object-cover rounded-lg"
-                      alt={cls.title}
-                    />
-                    <div className="flex flex-col">
-                      <h3 className="text-[18px] font-semibold text-[#031D4F]">
-                        {cls.title}
-                      </h3>
-                      <p className="text-sm text-gray-500">
-                        Instructor: {cls.instructor}
-                      </p>
-                    </div>
-                  </div>
+              {data.joinedClassrooms.map((cls) => {
+                const isExpanded = expandedClassrooms.has(cls.id);
+                
+                return (
+                  <div
+                    key={cls.id}
+                    className="border border-[#E1E1E1] rounded-lg overflow-hidden"
+                  >
+                    {/* Classroom Header */}
+                    <div
+                      className="flex items-center justify-between cursor-pointer hover:bg-gray-50 transition"
+                      onClick={() => toggleClassroom(cls.id)}
+                    >
+                      <div className="flex items-center flex-1">
+                        <img
+                          src={cls.image}
+                          className="w-[170px] h-[115px] object-cover"
+                          alt={cls.title}
+                        />
+                        <div className="flex flex-col flex-1 ml-5">
+                          <h3 className="text-xl font-normal text-black">
+                            {cls.title}
+                          </h3>
+                        </div>
+                      </div>
 
-                  <button className="w-6 h-6 border border-gray-300 rounded-full flex items-center justify-center text-gray-600">
-                    ▾
-                  </button>
-                </div>
-              ))}
+                      <button 
+                        className="w-8 h-8 flex items-center justify-center text-gray-600 transition-transform mr-4"
+                        style={{ transform: isExpanded ? 'rotate(180deg)' : 'rotate(0deg)' }}
+                      >
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                          <path d="M6 9L12 15L18 9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                        </svg>
+                      </button>
+                    </div>
+
+                    {/* Expanded Modules Section */}
+                    {isExpanded && (
+                      <div className="bg-white" style={{ marginLeft: '190px' }}>
+                        {cls.modules.map((module, index) => (
+                          <div
+                            key={module.id}
+                            onClick={() => handleModuleClick(module.id)}
+                            className={`flex items-center justify-between py-5 pr-6 hover:bg-gray-50 transition cursor-pointer ${
+                              index !== cls.modules.length - 1 ? 'border-b border-[#E5E5E5]' : ''
+                            }`}
+                          >
+                            <div className="flex-1">
+                              <h4 className="text-xl font-normal text-black mb-1">
+                                {module.title}
+                              </h4>
+                              <p className="text-sm text-gray-500">
+                                Batch No. {module.batchNo}
+                              </p>
+                              <p className="text-sm text-gray-500">
+                                Timings: {module.timings}
+                              </p>
+                            </div>
+                            
+                            <button className="text-gray-400 hover:text-gray-600">
+                              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M7 4L13 10L7 16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                              </svg>
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
             </div>
           </div>
         )}
 
         {/* COURSES SECTION - ONLY SHOW BEFORE JOINING */}
         {!joined && (
-          <div className="flex-1 self-stretch bg-white px-6 py-6 rounded-lg border border-[#E1E1E1]">
-            <div className="flex justify-between items-center mt-10">
+          <div className="flex-1 self-stretch bg-white px-4 py-4 rounded-lg border border-[#E1E1E1]">
+            <div className="flex justify-between items-center mt-0">
               <h2 className="text-black text-2xl font-bold">
                 {data.noCourses.title}
               </h2>
@@ -212,7 +278,7 @@ const MyClassrooms: React.FC = () => {
               </span>
             </div>
 
-            <div className="flex items-start gap-6 overflow-x-auto pb-4 mt-12">
+            <div className="flex items-start gap-6 overflow-x-auto pb-4 mt-4">
               {data.courses.map((course) => (
                 <div
                   key={course.id}
@@ -255,7 +321,6 @@ const MyClassrooms: React.FC = () => {
                       <button
                         type="button"
                         className="w-full bg-[#031D4F] text-white border border-[#031D4F] text-base font-semibold py-3 px-6 rounded-xl shadow-md hover:bg-[#052a6e] active:bg-[#021a3d] transition-colors"
-                        style={{ background: '#031D4F', color: '#FFFFFF', border: '1px solid #031D4F' }}
                         onClick={(e) => {
                           e.stopPropagation();
                           handleCourseClick(course.id);
@@ -263,7 +328,6 @@ const MyClassrooms: React.FC = () => {
                       >
                         Enroll now
                       </button>
-
                     </div>
                   </div>
                 </div>
@@ -276,86 +340,77 @@ const MyClassrooms: React.FC = () => {
 
       {/* JOIN CLASS MODAL */}
       {showModal && (
-  <div className="fixed inset-0 bg-black/10 flex items-center justify-center z-50">
-    <div
-      className="bg-white rounded-[24px] shadow-xl w-[469px] max-w-[92%] flex flex-col"
-      style={{ padding: "32px 36px", boxShadow: "1px 4px 8px 2px #0000001A" }}
-    >
-      {/* Header */}
-      <div className="flex justify-between items-start">
-        <h2 className="text-2xl font-bold text-black">Join Class</h2>
-        <button
-          type="button"
-          className="text-2xl text-gray-500 font-normal leading-none hover:text-gray-700"
-          onClick={() => setShowModal(false)}
-        >
-          ×
-        </button>
-      </div>
+        <div className="fixed inset-0 bg-black/10 flex items-center justify-center z-50">
+          <div className="bg-white rounded-3xl shadow-xl w-[469px] max-w-[92%] p-8">
+            <div className="flex justify-between items-start">
+              <h2 className="text-2xl font-bold text-black">Join Class</h2>
+              <button
+                type="button"
+                className="text-2xl text-gray-500 font-normal leading-none hover:text-gray-700"
+                onClick={() => setShowModal(false)}
+              >
+                ×
+              </button>
+            </div>
 
-      {/* Body */}
-      <div className="flex-1 overflow-auto mt-4 mb-4">
-        <div className="flex flex-col gap-4">
-          <div>
-            <label className="text-sm font-semibold text-black block mb-1">
-              Class Pin
-            </label>
-            <p className="text-xs text-gray-500 mb-2">
-              Please ask instructor for the class pin, then enter it here.
-            </p>
-            <input
-              type="text"
-              value={pin}
-              onChange={(e) => setPin(e.target.value)}
-              placeholder="Class Pin"
-              className="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-[#031D4F] placeholder:text-gray-400"
-            />
-          </div>
+            <div className="mt-4 mb-4">
+              <div className="flex flex-col gap-4">
+                <div>
+                  <label className="text-sm font-semibold text-black block mb-1">
+                    Class Pin
+                  </label>
+                  <p className="text-xs text-gray-500 mb-2">
+                    Please ask instructor for the class pin, then enter it here.
+                  </p>
+                  <input
+                    type="text"
+                    value={pin}
+                    onChange={(e) => setPin(e.target.value)}
+                    placeholder="Class Pin"
+                    className="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-[#031D4F]"
+                  />
+                </div>
 
-          <div className="text-center text-gray-400 text-sm">or</div>
+                <div className="text-center text-gray-400 text-sm">or</div>
 
-          <div>
-            <label className="text-sm font-semibold text-black block mb-1">
-              Class Link
-            </label>
-            <p className="text-xs text-gray-500 mb-2">
-              Please ask instructor for the class link, then enter it here.
-            </p>
-            <input
-              type="text"
-              value={link}
-              onChange={(e) => setLink(e.target.value)}
-              placeholder="Class Link"
-              className="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-[#031D4F] placeholder:text-gray-400"
-            />
+                <div>
+                  <label className="text-sm font-semibold text-black block mb-1">
+                    Class Link
+                  </label>
+                  <p className="text-xs text-gray-500 mb-2">
+                    Please ask instructor for the class link, then enter it here.
+                  </p>
+                  <input
+                    type="text"
+                    value={link}
+                    onChange={(e) => setLink(e.target.value)}
+                    placeholder="Class Link"
+                    className="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-[#031D4F]"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div className="flex justify-end">
+              <button
+                type="button"
+                disabled={pin.trim() === "" && link.trim() === ""}
+                onClick={handleJoinSubmit}
+                className={`px-8 py-2.5 rounded-full text-sm font-semibold transition-all ${
+                  pin.trim() || link.trim() ? "hover:bg-[#052a6e] cursor-pointer" : "cursor-not-allowed"
+                }`}
+                style={{
+                  backgroundColor: pin.trim() || link.trim() ? "#031D4F" : "#A3A3A3",
+                  color: "#FFFFFF"
+                }}
+              >
+                Join
+              </button>
+            </div>
           </div>
         </div>
-      </div>
+      )}
 
-      {/* Footer */}
-      <div className="flex justify-end">
-<div className="flex justify-end">
-  <button
-    type="button"
-    disabled={pin.trim() === "" && link.trim() === ""}
-    onClick={handleJoinSubmit}
-    className={`px-8 py-2.5 rounded-full text-sm font-semibold transition-all ${
-      pin.trim() || link.trim() ? "hover:bg-[#052a6e] cursor-pointer" : "cursor-not-allowed"
-    }`}
-    style={{
-      backgroundColor: pin.trim() || link.trim() ? "#031D4F" : "#A3A3A3", // enabled vs disabled
-      color: pin.trim() || link.trim() ? "#FFFFFF" : "#FFFFFF",
-      boxShadow: pin.trim() || link.trim() ? "1px 4px 8px 2px #0000001A" : undefined,
-    }}
-  >
-    Join
-  </button>
-</div>
-
-      </div>
-    </div>
-  </div>
-)}
     </div>
   );
 };

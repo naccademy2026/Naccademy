@@ -3,7 +3,7 @@
 /* *::before,
 *::after {
   box-sizing: border-box;
-  margin: 0;
+  margin: 0; 
   padding: 50;
 } */
 
@@ -156,3 +156,7 @@ body {
     margin: 2cm;
   }
 } */
+
+:root {
+  --font-mada: 'Mada', sans-serif;
+}

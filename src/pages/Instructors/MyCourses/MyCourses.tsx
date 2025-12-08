@@ -1,11 +1,13 @@
 // MyCourses.tsx
-
 import React, { useState } from "react";
 import { Edit2, Trash2, ChevronRight, Plus, Copy, Filter } from "lucide-react";
 import { coursesData } from "../../../data/data";
 import CreateBatchModal from "./CreateBatchModal";
+import CreateAssignmentModal from "./CreateAssignmentModal";
+import AssignmentReview from "./AssignmentReview";
+import MockInterviews from "./Mockinterview";
 
-interface Batch {
+interface Batch { 
   batchCode: string;
   batchName: string;
   sessionDate: string;
@@ -31,6 +33,7 @@ interface MyCoursesProps {
 
 const MyCourses: React.FC<MyCoursesProps> = ({ onViewMore }) => {
   const [selectedCourse, setSelectedCourse] = useState<Course | null>(null);
+  const [openCreateAssignment, setOpenCreateAssignment] = useState(false);
 
   const handleViewMore = (course: Course) => {
     setSelectedCourse(course);
@@ -43,7 +46,14 @@ const MyCourses: React.FC<MyCoursesProps> = ({ onViewMore }) => {
 
   // If a course is selected, show course details
   if (selectedCourse) {
-    return <CourseDetailsView course={selectedCourse} onBack={handleBack} />;
+    return (
+      <CourseDetailsView 
+        course={selectedCourse} 
+        onBack={handleBack}
+        openCreateAssignment={openCreateAssignment}
+        setOpenCreateAssignment={setOpenCreateAssignment}
+      />
+    );
   }
 
   // Otherwise show courses list
@@ -200,6 +210,23 @@ const MyCourses: React.FC<MyCoursesProps> = ({ onViewMore }) => {
           margin-bottom: 8px;
           font-family: 'Mada', sans-serif;
         }
+
+        .plus-button {
+          background: none;
+          border: none;
+          cursor: pointer;
+          padding: 0;
+          color: #000000;
+          font-size: 24px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          transition: color 0.2s;
+        }
+
+        .plus-button:hover {
+          color: #1e3a8a;
+        }
       `}</style>
 
       <div className="my-courses-wrapper">
@@ -269,9 +296,16 @@ const MyCourses: React.FC<MyCoursesProps> = ({ onViewMore }) => {
 interface CourseDetailsViewProps {
   course: Course;
   onBack: () => void;
+  openCreateAssignment: boolean;
+  setOpenCreateAssignment: (value: boolean) => void;
 }
 
-const CourseDetailsView: React.FC<CourseDetailsViewProps> = ({ course, onBack }) => {
+const CourseDetailsView: React.FC<CourseDetailsViewProps> = ({ 
+  course, 
+  onBack,
+  openCreateAssignment,
+  setOpenCreateAssignment 
+}) => {
   const [showPeopleModal, setShowPeopleModal] = useState(false);
   const [showCreateBatchModal, setShowCreateBatchModal] = useState(false);
   const [batches, setBatches] = useState(course.batches || []);
@@ -298,7 +332,15 @@ const CourseDetailsView: React.FC<CourseDetailsViewProps> = ({ course, onBack })
 
   // If a batch is selected, show batch details
   if (selectedBatch) {
-    return <BatchDetailsView batch={selectedBatch} course={course} onBack={() => setSelectedBatch(null)} />;
+    return (
+      <BatchDetailsView 
+        batch={selectedBatch} 
+        course={course} 
+        onBack={() => setSelectedBatch(null)}
+        openCreateAssignment={openCreateAssignment}
+        setOpenCreateAssignment={setOpenCreateAssignment}
+      />
+    );
   }
 
   return (
@@ -994,23 +1036,32 @@ interface BatchDetailsViewProps {
   batch: Batch;
   course: Course;
   onBack: () => void;
+  openCreateAssignment: boolean;
+  setOpenCreateAssignment: (value: boolean) => void;
 }
 
-const BatchDetailsView: React.FC<BatchDetailsViewProps> = ({ batch, course, onBack }) => {
+const BatchDetailsView: React.FC<BatchDetailsViewProps> = ({ 
+  batch, 
+  course, 
+  onBack,
+  openCreateAssignment,
+  setOpenCreateAssignment 
+}) => {
   const [activeTab, setActiveTab] = useState("Assignments");
   const [selectedAssignment, setSelectedAssignment] = useState<number | null>(null);
 
   // If an assignment is selected, show review details
-  if (selectedAssignment !== null) {
-    return (
-      <AssignmentReviewView 
-        assignmentId={selectedAssignment} 
-        course={course}
-        batch={batch}
-        onBack={() => setSelectedAssignment(null)} 
-      />
-    );
-  }
+  // If an assignment is selected, show review details
+if (selectedAssignment !== null) {
+  return (
+    <AssignmentReview 
+      assignmentId={selectedAssignment} 
+      course={course}
+      batch={batch}
+      onBack={() => setSelectedAssignment(null)} 
+    />
+  );
+}
 
   return (
     <div style={{ padding: "40px", backgroundColor: "#f9fafb", minHeight: "100vh" }}>
@@ -1190,7 +1241,7 @@ const BatchDetailsView: React.FC<BatchDetailsViewProps> = ({ batch, course, onBa
           text-decoration: none;
           font-size: 14px;
           font-weight: 500;
-          cursor: pointer;
+          cursor: "pointer";
           margin-bottom: 24px;
           font-family: 'Mada', sans-serif;
           background: none;
@@ -1352,6 +1403,104 @@ const BatchDetailsView: React.FC<BatchDetailsViewProps> = ({ batch, course, onBa
           transform: translateX(4px);
         }
       `}</style>
+      {/* Batch Details Container */}
+<div className="batch-details-container">
+  <div className="tabs-section">
+    <button 
+      className={`tab-button ${activeTab === "Assignments" ? "active" : ""}`}
+      onClick={() => setActiveTab("Assignments")}
+    >
+      Assignments
+    </button>
+    <button 
+      className={`tab-button ${activeTab === "Mock Interviews" ? "active" : ""}`}
+      onClick={() => setActiveTab("Mock Interviews")}
+    >
+      Mock Interviews
+    </button>
+    <button 
+      className={`tab-button ${activeTab === "Materials" ? "active" : ""}`}
+      onClick={() => setActiveTab("Materials")}
+    >
+      Materials
+    </button>
+    <button 
+      className={`tab-button ${activeTab === "Feedback" ? "active" : ""}`}
+      onClick={() => setActiveTab("Feedback")}
+    >
+      Feedback
+    </button>
+  </div>
+
+  {/* Conditional Rendering Based on Active Tab */}
+  {activeTab === "Mock Interviews" ? (
+    <MockInterviews 
+      batchName={batch.batchName}
+      batchCode={batch.batchCode}
+      sessionDate={batch.sessionDate}
+    />
+  ) : activeTab === "Assignments" ? (
+    <>
+      {/* Header with Column Titles and Action Buttons */}
+      <div className="assignment-header-section">
+        <div className="assignment-header-titles">
+          <span className="assignment-header-title">Assignment</span>
+          <span className="assignment-header-title">Created Date</span>
+          <span className="assignment-header-title">Due Date</span>
+        </div>
+        <div className="assignment-actions">
+          <button 
+            type="button" 
+            className="action-icon-btn"
+            onClick={() => setOpenCreateAssignment(true)}
+            title="Add assignment"
+          >
+            <Plus width="20" height="20" />
+          </button>
+
+          <button className="action-icon-btn" title="Delete">
+            <Trash2 width="18" height="18" />
+          </button>
+        </div>
+      </div>
+
+      {/* Assignments Table */}
+      <table className="assignment-table">
+        <thead>
+          <tr>
+            <th style={{ width: "30%" }}>Sl No.</th>
+            <th style={{ width: "30%" }}></th>
+            <th style={{ width: "20%" }}></th>
+            <th style={{ width: "20%" }}></th> 
+          </tr>
+        </thead>
+        <tbody>
+          {[1, 2, 3, 4, 5, 6].map((num) => (
+            <tr key={num}>
+              <td>{num}</td>
+              <td>SI.No</td>
+              <td>Assignment Title {num}</td>
+              <td>dd/mm/yyyy</td>
+              <td style={{ textAlign: "right" }}>
+                <span 
+                  className="review-arrow"
+                  onClick={() => setSelectedAssignment(num)}
+                  title="Click to view review"
+                >
+                  →
+                </span>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </>
+  ) : (
+    <div style={{ padding: "40px", textAlign: "center", color: "#6b7280" }}>
+      {activeTab} content coming soon...
+    </div>
+  )}
+</div>
 
       <div className="course-details-wrapper">
         <button className="back-link" onClick={onBack}>
@@ -1437,9 +1586,15 @@ const BatchDetailsView: React.FC<BatchDetailsViewProps> = ({ batch, course, onBa
               <span className="assignment-header-title">Due Date</span>
             </div>
             <div className="assignment-actions">
-              <button className="action-icon-btn" title="Add">
-                +
+              <button 
+                type="button" 
+                className="action-icon-btn"
+                onClick={() => setOpenCreateAssignment(true)}
+                title="Add assignment"
+              >
+                <Plus width="20" height="20" />
               </button>
+
               <button className="action-icon-btn" title="Delete">
                 <Trash2 width="18" height="18" />
               </button>
@@ -1453,322 +1608,38 @@ const BatchDetailsView: React.FC<BatchDetailsViewProps> = ({ batch, course, onBa
                 <th style={{ width: "30%" }}>Sl No.</th>
                 <th style={{ width: "30%" }}></th>
                 <th style={{ width: "20%" }}></th>
-                <th style={{ width: "20%" }}></th>
+                <th style={{ width: "20%" }}></th> 
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td>1</td>
-                <td>Title</td>
-                <td>dd/mm/yyyy</td>
-                <td style={{ textAlign: "right" }}>
-                  <span 
-                    className="review-arrow"
-                    onClick={() => setSelectedAssignment(1)}
-                    title="Click to view review"
-                  >
-                    →
-                  </span>
-                </td>
-              </tr>
-              <tr>
-                <td>2</td>
-                <td>Title</td>
-                <td>dd/mm/yyyy</td>
-                <td style={{ textAlign: "right" }}>
-                  <span 
-                    className="review-arrow"
-                    onClick={() => setSelectedAssignment(2)}
-                    title="Click to view review"
-                  >
-                    →
-                  </span>
-                </td>
-              </tr>
-              <tr>
-                <td>3</td>
-                <td>Title</td>
-                <td>dd/mm/yyyy</td>
-                <td style={{ textAlign: "right" }}>
-                  <span 
-                    className="review-arrow"
-                    onClick={() => setSelectedAssignment(3)}
-                    title="Click to view review"
-                  >
-                    →
-                  </span>
-                </td>
-              </tr>
-              <tr>
-                <td>4</td>
-                <td>Title</td>
-                <td>dd/mm/yyyy</td>
-                <td style={{ textAlign: "right" }}>
-                  <span 
-                    className="review-arrow"
-                    onClick={() => setSelectedAssignment(4)}
-                    title="Click to view review"
-                  >
-                    →
-                  </span>
-                </td>
-              </tr>
-              <tr>
-                <td>5</td>
-                <td>Title</td>
-                <td>dd/mm/yyyy</td>
-                <td style={{ textAlign: "right" }}>
-                  <span 
-                    className="review-arrow"
-                    onClick={() => setSelectedAssignment(5)}
-                    title="Click to view review"
-                  >
-                    →
-                  </span>
-                </td>
-              </tr>
-              <tr>
-                <td>6</td>
-                <td>Title</td>
-                <td>dd/mm/yyyy</td>
-                <td style={{ textAlign: "right" }}>
-                  <span 
-                    className="review-arrow"
-                    onClick={() => setSelectedAssignment(6)}
-                    title="Click to view review"
-                  >
-                    →
-                  </span>
-                </td>
-              </tr>
+              {[1, 2, 3, 4, 5, 6].map((num) => (
+                <tr key={num}>
+                  <td>{num}</td>
+                  <td>SI.No</td>
+                  <td>Assignment Title {num}</td>
+                  <td>dd/mm/yyyy</td>
+                  <td style={{ textAlign: "right" }}>
+                    <span 
+                      className="review-arrow"
+                      onClick={() => setSelectedAssignment(num)}
+                      title="Click to view review"
+                    >
+                      →
+                    </span>
+                  </td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>
       </div>
+
+      <CreateAssignmentModal
+        open={openCreateAssignment}
+        onClose={() => setOpenCreateAssignment(false)}
+      />
     </div>
   );
-};
-
-// Assignment Review Component
-interface AssignmentReviewViewProps {
-  assignmentId: number;
-  course: Course;
-  batch: Batch;
-  onBack: () => void;
 }
-
-const AssignmentReviewView: React.FC<AssignmentReviewViewProps> = ({ assignmentId, course, batch, onBack }) => {
-  return (
-    <div style={{ padding: "40px", backgroundColor: "#f9fafb", minHeight: "100vh" }}>
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Mada:wght@400;500;600;700&display=swap');
-
-        .review-wrapper {
-          max-width: 1000px;
-          font-family: 'Mada', sans-serif;
-          margin-left: 0;
-        }
-
-        .review-back-link {
-          display: inline-flex;
-          align-items: center;
-          gap: 8px;
-          color: #1e3a8a;
-          text-decoration: none;
-          font-size: 14px;
-          font-weight: 500;
-          cursor: pointer;
-          margin-bottom: 24px;
-          background: none;
-          border: none;
-          padding: 0;
-          transition: color 0.2s;
-        }
-
-        .review-back-link:hover {
-          color: #1e40af;
-        }
-
-        .review-header-section {
-          background-color: #ffffff;
-          border: 1px solid #e5e7eb;
-          border-radius: 12px;
-          padding: 24px;
-          margin-bottom: 24px;
-          width:762px;
-          height:76px;
-        }
-
-        .review-title {
-          font-size: 24px;
-          font-weight: 600;
-          color: #000000;
-          margin: 0 0 16px 0;
-        }
-
-        .review-meta {
-          display: flex;
-          gap: 32px;
-        }
-
-        .review-meta-item {
-          display: flex;
-          flex-direction: column;
-          gap: 4px;
-        }
-
-        .review-meta-label {
-          font-size: 12px;
-          color: #6b7280;
-          font-weight: 500;
-          text-transform: uppercase;
-        }
-
-        .review-meta-value {
-          font-size: 14px;
-          color: #000000;
-          font-weight: 600;
-        }
-
-        .review-submissions-container {
-          background-color: #ffffff;
-          border: 1px solid #e5e7eb;
-          border-radius: 12px;
-          padding: 0;
-          margin-bottom: 24px;
-          overflow: hidden;
-        }
-
-        .review-section-header {
-          display: flex;
-          align-items: center;
-          gap: 12px;
-          padding: 20px 24px;
-          border-bottom: 1px solid #e5e7eb;
-          background-color: #f9fafb;
-        }
-
-        .review-section-title {
-          font-size: 16px;
-          font-weight: 600;
-          color: #000000;
-          margin: 0;
-        }
-
-        .review-table {
-          width: 100%;
-          border-collapse: collapse;
-        }
-
-        .review-table thead {
-          background-color: #f9fafb;
-          border-bottom: 1px solid #e5e7eb;
-        }
-
-        .review-table th {
-          padding: 16px 24px;
-          text-align: left;
-          font-size: 14px;
-          font-weight: 600;
-          color: #000000;
-        }
-
-        .review-table td {
-          padding: 16px 24px;
-          border-bottom: 1px solid #e5e7eb;
-          font-size: 14px;
-          color: #374151;
-        }
-
-        .review-table tr:hover {
-          background-color: #f9fafb;
-        }
-
-        .review-table tbody tr:last-child td {
-          border-bottom: none;
-        }
-      `}</style>
-
-      <div className="review-wrapper">
-        <button className="review-back-link" onClick={onBack}>
-          ← Review
-        </button>
-
-        {/* Assignment Header */}
-        <div className="review-header-section">
-          <h2 className="review-title">Assignment {assignmentId}</h2>
-          <div className="review-meta">
-            <div className="review-meta-item">
-              <span className="review-meta-label">Assignment</span>
-              <span className="review-meta-value">Name</span>
-            </div>
-            <div className="review-meta-item">
-              <span className="review-meta-label">Created Date</span>
-              <span className="review-meta-value">dd/mm/yyyy</span>
-            </div>
-            <div className="review-meta-item">
-              <span className="review-meta-label">Due Date</span>
-              <span className="review-meta-value">dd/mm/yyyy</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Submissions Table */}
-        <div className="review-submissions-container">
-          <div className="review-section-header">
-            <h3 className="review-section-title">← Review</h3>
-          </div>
-
-          <table className="review-table">
-            <thead>
-              <tr>
-                <th>Sl No.</th>
-                <th>Submitted by</th>
-                <th>Assignment</th>
-                <th>Submitted on</th>
-                <th>Review Date</th>
-                <th>Comments</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>1</td>
-                <td>Name</td>
-                <td>Name</td>
-                <td>dd/mm/yyyy</td>
-                <td>dd/mm/yyyy</td>
-                <td>Text</td>
-              </tr>
-              <tr>
-                <td>2</td>
-                <td>Name</td>
-                <td>Name</td>
-                <td>dd/mm/yyyy</td>
-                <td>dd/mm/yyyy</td>
-                <td>Text</td>
-              </tr>
-              <tr>
-                <td>3</td>
-                <td>Name</td>
-                <td>Name</td>
-                <td>dd/mm/yyyy</td>
-                <td>dd/mm/yyyy</td>
-                <td>Text</td>
-              </tr>
-              <tr>
-                <td>4</td>
-                <td>Name</td>
-                <td>Name</td>
-                <td>dd/mm/yyyy</td>
-                <td>dd/mm/yyyy</td>
-                <td>Text</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-  );
-};
 
 export default MyCourses;
