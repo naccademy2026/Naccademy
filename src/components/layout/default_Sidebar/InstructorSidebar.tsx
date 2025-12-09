@@ -88,6 +88,7 @@ const InstructorSidebar: React.FC<InstructorSidebarProps> = ({
 
         .sidebar-wrapper {
           width: 280px;
+          margin-top: 20px;
           height: 100%;
           background: #ffffff;
           border-right: 1px solid #e5e7eb;
@@ -171,8 +172,8 @@ const InstructorSidebar: React.FC<InstructorSidebarProps> = ({
 
       <div className="sidebar-wrapper">
         {/* Back Button */}
-        <button className="back-button" onClick={() => navigate("/instructor/home")}>
-          ← <span>nAcademy (Instructor)</span>
+        <button className="back-button" style={{ fontSize: "30px" }} onClick={() => navigate("/instructor/home")}>
+          ← <span>nAcademy</span>
         </button>
 
         {/* Menu Items */}
