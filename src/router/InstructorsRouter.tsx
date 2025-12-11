@@ -13,17 +13,7 @@ import MyCourses  from "../pages/Instructors/MyCourses/MyCourses";
 import InstructorAttendance from "../pages/Instructors/InstructorAttend/InstructorAttendance";
 import InstructProfilePage from "../pages/Instructors/ProfilePage";
 import MyFeedPage from "../pages/Instructors/MyFeed/Feed";
-// If the real CourseAttendanceDetail module doesn't exist yet, provide a local placeholder
-// Replace this with the real import once the file is created at:
-// ../pages/Instructors/InstructorAttend/CourseAttendanceDetail
-const CourseAttendanceDetail = () => {
-  return (
-    <div className="p-6">
-      <h1 className="text-2xl font-semibold">Course Attendance Detail</h1>
-      <p className="mt-2 text-gray-600">This is a placeholder component — create the real CourseAttendanceDetail page to replace this.</p>
-    </div>
-  );
-};
+import CourseAttendanceDetail from "../pages/Instructors/InstructorAttend/CourseAttendanceDetail";
 export default function InstructorRouter() {
   const [activeSection, setActiveSection] = useState<string>("home");
   return (
