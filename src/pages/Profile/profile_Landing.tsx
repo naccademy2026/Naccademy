@@ -1,6 +1,7 @@
-import React from "react"
+import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import ProfileCoursesViewAll from "./profile_CoursesViewAll";
+import InterestsDialogue from "../../components/common/home_InterstsDialogue";
 
 interface StatCardProps {
   icon: string;
@@ -44,13 +45,20 @@ const StatCard: React.FC<StatCardProps> = ({ icon, iconAlt, count, label, bgColo
 };
 
 const ProfileLanding: React.FC = () => {
-   const navigate = useNavigate();
+  const navigate = useNavigate();
+  const [isInterestsOpen, setIsInterestsOpen] = useState(false);
+
   return (
     <div className="bg-[#F7F7F7] w-full min-h-screen flex flex-col items-start py-6 pl-[5px]">
       {/* Header */}
       <div className="w-[762px] h-[79px] bg-white px-6 py-4 border border-[#E1E1E1] rounded-lg mb-6 flex items-center justify-between">
         <h1 className="text-2xl font-bold">My Nacademy Profile</h1>
-        <button className="text-blue-600 underline text-sm">Edit Interests</button>
+        <button
+          className="text-blue-600 underline text-sm"
+          onClick={() => setIsInterestsOpen(true)}
+        >
+          Edit Interests
+        </button>
       </div>
 
       {/* Courses Section */}
@@ -92,49 +100,66 @@ const ProfileLanding: React.FC = () => {
         <div className="w-full p-6 rounded-lg border border-[#E1E1E1] flex flex-col gap-4 bg-white">
           <div className="flex items-center justify-between mb-4">
             <h3 className="text-black text-xl font-bold">Course Information</h3>
-          <button className="text-black text-base border-b border-black" onClick={() => navigate("/profile/courses")}>
-            View all
-          </button>      
+            <button
+              className="text-black text-base border-b border-black"
+              onClick={() => navigate("/profile/courses")}
+            >
+              View all
+            </button>
           </div>
 
           <div className="space-y-4">
             {/* Course 1 */}
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-5">
-                <span className="text-black text-base w-[250px]">Professional Starter Development: Java Full Stack</span>
+                <span className="text-black text-base w-[250px]">
+                  Professional Starter Development: Java Full Stack
+                </span>
                 <span className="text-black text-sm whitespace-nowrap">2 Feb 2024</span>
                 <div className="bg-[#FAFFD9] py-1 px-3 rounded-lg">
                   <span className="text-[#787E04] text-sm">Ongoing</span>
                 </div>
               </div>
-              <button className="text-black text-base border-b border-black whitespace-nowrap">View receipt</button>
+              <button className="text-black text-base border-b border-black whitespace-nowrap">
+                View receipt
+              </button>
             </div>
 
             {/* Course 2 */}
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-5">
-                <span className="text-black text-base w-[250px]">Professional Starter Development: Playwright</span>
+                <span className="text-black text-base w-[250px]">
+                  Professional Starter Development: Playwright
+                </span>
                 <span className="text-black text-sm whitespace-nowrap">2 Feb 2024</span>
                 <div className="bg-[#FAFFD9] py-1 px-3 rounded-lg">
                   <span className="text-[#787E04] text-sm">Ongoing</span>
                 </div>
               </div>
               <div className="flex items-center gap-3">
-                <button className="bg-[#031D4F] text-white text-sm py-1 px-3 rounded-lg whitespace-nowrap">Pay fees</button>
-                <button className="text-black text-base border-b border-black whitespace-nowrap">View receipt</button>
+                <button className="bg-[#031D4F] text-white text-sm py-1 px-3 rounded-lg whitespace-nowrap">
+                  Pay fees
+                </button>
+                <button className="text-black text-base border-b border-black whitespace-nowrap">
+                  View receipt
+                </button>
               </div>
             </div>
 
             {/* Course 3 */}
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-5">
-                <span className="text-black text-base w-[250px]">Professional Starter Development: Mern Stack</span>
+                <span className="text-black text-base w-[250px]">
+                  Professional Starter Development: Mern Stack
+                </span>
                 <span className="text-black text-sm whitespace-nowrap">2 Feb 2024</span>
                 <div className="bg-[#D5FFE3] py-1 px-3 rounded-lg">
                   <span className="text-[#007B29] text-sm">Completed</span>
                 </div>
               </div>
-              <button className="text-black text-base border-b border-black whitespace-nowrap">View receipt</button>
+              <button className="text-black text-base border-b border-black whitespace-nowrap">
+                View receipt
+              </button>
             </div>
           </div>
         </div>
@@ -234,6 +259,11 @@ const ProfileLanding: React.FC = () => {
           </div>
         </div>
       </div>
+
+      <InterestsDialogue
+        isOpen={isInterestsOpen}
+        onClose={() => setIsInterestsOpen(false)}
+      />
     </div>
   );
 };
