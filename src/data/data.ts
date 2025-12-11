@@ -4,7 +4,7 @@
 export const coursesData = [
   {
     id: 1,
-    courseCode: "JAVA",
+    courseCode: "Course code",
     title: "JAVA",
     date: "22 - Aug - 2025",
     image:
@@ -29,7 +29,7 @@ export const coursesData = [
         batchName: "Java Fundamentals",
         sessionDate: "25-Aug-2025",
         time: "10:00 AM",
-        status: "Active",
+        status: "completed",
         students: 25,
         sessionLink: "https://meet.google.com/abc-defg-hij",
       },
@@ -38,7 +38,7 @@ export const coursesData = [
         batchName: "Advanced Java",
         sessionDate: "26-Aug-2025",
         time: "2:00 PM",
-        status: "Scheduled",
+        status: "In-progress",
         students: 18,
         sessionLink: "https://meet.google.com/xyz-abcd-efg",
       },
@@ -71,7 +71,7 @@ export const coursesData = [
         batchName: "SQL Basics",
         sessionDate: "23-Aug-2025",
         time: "11:00 AM",
-        status: "Active",
+        status: "In-progress",
         students: 30,
         sessionLink: "https://meet.google.com/sql-test-abc",
       },
@@ -192,4 +192,46 @@ export const materialsData: Material[] = [
     icon: "📘"
   }
 ];
+export const peopleData = {
+  instructors: [
+    {
+      id: 1,
+      name: "Shalini K",
+      avatar: null,  // no image → show initial
+    },
+    {
+      id: 2,
+      name: "Jane Miller",
+      avatar: null,
+    },
+  ],
+
+  students: [
+    {
+      id: 1,
+      name: "Aleena Jose",
+      avatar: "https://randomuser.me/api/portraits/women/65.jpg"
+    },
+    {
+      id: 2,
+      name: "Maria Reddy",
+      avatar: null
+    },
+    {
+      id: 3,
+      name: "Maria Reddy",
+      avatar: null
+    },
+    {
+      id: 4,
+      name: "Maria Reddy",
+      avatar: null
+    },
+    {
+      id: 5,
+      name: "Maria Reddy",
+      avatar: null
+    }
+  ]
+};
 
