@@ -11,6 +11,12 @@ import Exam_Details from "../pages/MyClassroom/Exam_Details";
 import Class_Notes from "../pages/MyClassroom/Class_Notes";
 import MockInterviewDetails from "../pages/MyClassroom/Mock_Interview";
 import ClassroomPeople from "../pages/MyClassroom/ClassroomPeople";
+import CourseDetails from "../pages/ExploreCourses/CourseDetails";
+import ClassRoom from "../pages/MyClassroom/Class_Room";
+import Attendance from "../pages/Attendance/Attendance";
+import Placement from "../pages/Placements/Placement";
+import ProfileLanding from "../pages/Profile/profile_Landing";
+
 
 export default function StudentsRouter() {
   const [activeSection, setActiveSection] = useState("home");
@@ -96,6 +102,15 @@ export default function StudentsRouter() {
             />
             <Route path="/classrooms/mock-interview/:id" element={<MockInterviewDetails />} />
             <Route path="*" element={<Navigate to="/home" replace />} />
+            <Route path="/" element={<Home />} />
+            <Route path="/home" element={<Home />} />
+            <Route path="/explore" element={<CourseDetails />} />
+            <Route path="/classrooms" element={<ClassRoom />} />
+            <Route path="/attendance" element={<Attendance />} />
+            <Route path="/placements" element={<Placement />} />
+            <Route path="/profile" element={<ProfileLanding />} />
+            <Route path="*" element={<Navigate to="/home" replace />} />
+
           </Routes>
         </main>
       </div>
