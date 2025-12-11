@@ -1,5 +1,5 @@
+import React, { useState, useEffect } from "react";
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
-import { useEffect, useState } from "react";
 import MergedHeader from "../components/layout/header/header_Navbar";
 import Sidebar from "../components/layout/default_Sidebar/sidebar";
 import Home from "../pages/Home/home_Landing";
@@ -15,7 +15,7 @@ import PersonalDetails from "../pages/Placements/Personal_Details";
 import ProfileLanding from "../pages/Profile/profile_Landing";
 import ProfileCoursesViewAll from "../pages/Profile/profile_CoursesViewAll";
 
-export default function StudentRouter() {
+export default function StudentsRouter() {
   const [activeSection, setActiveSection] = useState("home");
   const [selectedModuleId, setSelectedModuleId] = useState<number | null>(null);
   const [showPeople, setShowPeople] = useState(false);
@@ -62,10 +62,8 @@ export default function StudentRouter() {
   return (
     <div className="min-h-screen bg-white flex flex-col">
       <MergedHeader />
-
       <div className="flex flex-1 overflow-hidden">
         <Sidebar activeSection={activeSection} setActiveSection={setActiveSection} />
-
         <main className="flex-1 overflow-auto" style={{ marginLeft: "280px" }}>
           <Routes>
             <Route path="/" element={<Home />} />

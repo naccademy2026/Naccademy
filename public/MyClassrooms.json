@@ -32,6 +32,14 @@
       "rating": 4.0,
       "students": 2000,
       "image": "/images/course3.png"
+    },
+    {
+      "id": 4,
+      "title": "Professional Starter Development: Java Full Stack",
+      "type": "OFFLINE",
+      "rating": 4.0,
+      "students": 2000,
+      "image": "/images/course2.png"
     }
   ],
   "joinedClassrooms": [
