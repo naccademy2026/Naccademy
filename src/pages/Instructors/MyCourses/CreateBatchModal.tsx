@@ -1,5 +1,6 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { X } from "lucide-react";
+import CalendarIcon from "../../../assets/icons/state_Calendericon.svg";
 
 interface CreateBatchModalProps {
   isOpen: boolean;
@@ -22,7 +23,15 @@ const CreateBatchModal: React.FC<CreateBatchModalProps> = ({ isOpen, onClose, on
   const [currentMonth, setCurrentMonth] = useState(new Date());
 
   const statusOptions = ["Yet to Start", "In-progress", "Completed"];
+  useEffect(() => {
+  // Auto-fill created date (today)
+  const today = new Date();
+  const d = String(today.getDate()).padStart(2, "0");
+  const m = String(today.getMonth() + 1).padStart(2, "0");
+  const y = today.getFullYear();
 
+  setCreatedDate(`${d}/${m}/${y}`);
+}, []);
   const handleSubmit = () => {
     const batchData = {
       batchCode,
@@ -194,7 +203,8 @@ const CreateBatchModal: React.FC<CreateBatchModalProps> = ({ isOpen, onClose, on
         }
 
         .form-input {
-          padding: 12px 16px;
+          padding: 12px ;
+          padding-right: 42px;
           border: 1px solid #e5e7eb;
           border-radius: 8px;
           font-size: 14px;
@@ -202,6 +212,7 @@ const CreateBatchModal: React.FC<CreateBatchModalProps> = ({ isOpen, onClose, on
           color: #374151;
           background-color: #f9fafb;
           transition: all 0.2s;
+          width: 100%;
         }
 
         .form-input:focus {
@@ -216,34 +227,41 @@ const CreateBatchModal: React.FC<CreateBatchModalProps> = ({ isOpen, onClose, on
 
         .input-wrapper {
           position: relative;
+          width: 100%;
         }
 
         .calendar-icon {
-          position: absolute;
-          right: 12px;
-          top: 50%;
-          transform: translateY(-50%);
-          width: 40px;
-          height: 40px;
-          background-color: #1e3a8a;
-          border-radius: 50%;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          cursor: pointer;
-          transition: background-color 0.2s;
-          border: none;
-          padding: 0;
-        }
+  position: absolute;
+  right: 14px;              /* moves inside the right edge */
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  background: none;
+  border: none;
+  padding: 0;
+  z-index: 5;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.calendar-icon svg {
+  width: 18px;
+  height: 18px;
+  stroke: #6B7280; /* Figma grey icon */
+}
 
         .calendar-icon:hover {
-          background-color: #1e40af;
+          background-color: #f3f4f6;
         }
 
         .date-picker-popup {
           position: absolute;
           top: 100%;
-          right: 0;
+          left:20%;
+          transform: translateX(-20%);
           background: white;
           border: 1px solid #e5e7eb;
           border-radius: 8px;
@@ -403,14 +421,15 @@ const CreateBatchModal: React.FC<CreateBatchModalProps> = ({ isOpen, onClose, on
         }
 
         .btn {
-          padding: 12px 50px;
+          padding: 0px;
           border-radius: 32px;
-          font-size: 16px;
+          font-size: 18px;
           font-weight: 500;
           font-family: 'Mada', sans-serif;
           cursor: pointer;
           transition: all 0.2s;
-          min-width: 140px;
+          min-width: 133px;
+          height:40px;
         }
 
         .btn-cancel {
@@ -469,43 +488,7 @@ const CreateBatchModal: React.FC<CreateBatchModalProps> = ({ isOpen, onClose, on
                     onChange={(e) => setCreatedDate(e.target.value)}
                     readOnly
                   />
-                  <button 
-                    className="calendar-icon"
-                    onClick={() => setShowCreatedDatePicker(!showCreatedDatePicker)}
-                    type="button"
-                  >
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2">
-                      <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                      <line x1="16" y1="2" x2="16" y2="6"></line>
-                      <line x1="8" y1="2" x2="8" y2="6"></line>
-                      <line x1="3" y1="10" x2="21" y2="10"></line>
-                    </svg>
-                  </button>
-                  {showCreatedDatePicker && (
-                    <div className="date-picker-popup">
-                      <div className="calendar-header">
-                        <button className="calendar-nav-button" onClick={handlePrevMonth}>
-                          ←
-                        </button>
-                        <div className="calendar-month-year">
-                          {currentMonth.toLocaleDateString("en-US", { month: "long", year: "numeric" })}
-                        </div>
-                        <button className="calendar-nav-button" onClick={handleNextMonth}>
-                          →
-                        </button>
-                      </div>
-                      <div className="calendar-weekdays">
-                        {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((day) => (
-                          <div key={day} className="calendar-weekday">
-                            {day}
-                          </div>
-                        ))}
-                      </div>
-                      <div className="calendar-days">
-                        {renderCalendar("created")}
-                      </div>
-                    </div>
-                  )}
+                  {/* <input type="text" className="form-input" value={createdDate} readOnly /> */}
                 </div>
               </div>
 
@@ -572,13 +555,20 @@ const CreateBatchModal: React.FC<CreateBatchModalProps> = ({ isOpen, onClose, on
                     onChange={(e) => setSessionDate(e.target.value)}
                     readOnly
                   />
-                  <button 
+                  <button
                     className="calendar-icon"
                     onClick={() => setShowSessionDatePicker(!showSessionDatePicker)}
                     type="button"
                   >
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2">
-                      <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <svg 
+                      width="20" 
+                      height="20" 
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="#6B7280"
+                      strokeWidth="2"
+                    >
+                      <rect x="3" y="4" width="18" height="18" rx="2"></rect>
                       <line x1="16" y1="2" x2="16" y2="6"></line>
                       <line x1="8" y1="2" x2="8" y2="6"></line>
                       <line x1="3" y1="10" x2="21" y2="10"></line>
@@ -587,15 +577,11 @@ const CreateBatchModal: React.FC<CreateBatchModalProps> = ({ isOpen, onClose, on
                   {showSessionDatePicker && (
                     <div className="date-picker-popup">
                       <div className="calendar-header">
-                        <button className="calendar-nav-button" onClick={handlePrevMonth}>
-                          ←
-                        </button>
+                        <button className="calendar-nav-button" onClick={handlePrevMonth}>←</button>
                         <div className="calendar-month-year">
                           {currentMonth.toLocaleDateString("en-US", { month: "long", year: "numeric" })}
                         </div>
-                        <button className="calendar-nav-button" onClick={handleNextMonth}>
-                          →
-                        </button>
+                        <button className="calendar-nav-button" onClick={handleNextMonth}>→</button>
                       </div>
                       <div className="calendar-weekdays">
                         {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((day) => (
@@ -611,7 +597,6 @@ const CreateBatchModal: React.FC<CreateBatchModalProps> = ({ isOpen, onClose, on
                   )}
                 </div>
               </div>
-
               {/* Session Time */}
               <div className="form-group">
                 <label className="form-label">Session Time :</label>
