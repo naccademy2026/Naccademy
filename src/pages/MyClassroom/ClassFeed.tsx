@@ -23,8 +23,7 @@ interface ClassFeedProps {
   moduleId: number;
   onBack?: () => void;
   onShowPeople?: () => void;
-
-  // ⭐ Navigation callbacks
+  onProjectClick?: (id: number) => void;  // ⭐ ADD THIS BACK
   onExamClick?: (id: number) => void;
   onNotesClick?: (id: number) => void;
   onMockClick?: (id: number) => void;
@@ -34,6 +33,7 @@ const ClassFeed: React.FC<ClassFeedProps> = ({
   moduleId,
   onBack,
   onShowPeople,
+  onProjectClick,  // ⭐ ADD THIS BACK
   onExamClick,
   onNotesClick,
   onMockClick,
@@ -56,6 +56,15 @@ const ClassFeed: React.FC<ClassFeedProps> = ({
   return (
     <div className="flex flex-col items-start bg-white p-6 ml-6">
       <div className="w-[762px] flex flex-col">
+
+        {onBack && (
+          <button
+            onClick={onBack}
+            className="mb-4 text-[#031D4F] underline font-medium"
+          >
+            ← Back
+          </button>
+        )}
 
         {/* HEADER */}
         <div className="bg-white border border-[#E1E1E1] rounded-2xl overflow-hidden mb-6">
@@ -90,7 +99,7 @@ const ClassFeed: React.FC<ClassFeedProps> = ({
 
               <button
                 onClick={onShowPeople}
-                className="text-sm font-medium text-white hover:underline"
+                className="text-sm font-medium text-white hover:underline cursor-pointer transition-all"
               >
                 Show all people
               </button>
@@ -119,12 +128,13 @@ const ClassFeed: React.FC<ClassFeedProps> = ({
 
         {/* FEED LIST */}
         <div className="relative">
-          <div className="bg-white px-5 border border-[#E1E1E1]">
+          <div className="bg-white px-5 border border-[#E1E1E1] rounded-xl">
 
             {data.feed.map((item) => (
               <div
                 key={item.id}
                 onClick={() => {
+                  // ⭐ CHECK TITLE TO DETERMINE NAVIGATION
                   if (item.title.includes("Mock")) {
                     onMockClick?.(item.id);
                     return;
@@ -137,8 +147,10 @@ const ClassFeed: React.FC<ClassFeedProps> = ({
                     onNotesClick?.(item.id);
                     return;
                   }
+                  // ⭐ DEFAULT TO PROJECT CLICK
+                  onProjectClick?.(item.id);
                 }}
-                className="flex items-center bg-white py-[18px] px-6 mt-5 mb-3 gap-[17px] rounded-lg border border-[#E1E1E1] cursor-pointer hover:bg-gray-50"
+                className="flex items-center bg-white py-[18px] px-6 mt-5 mb-3 gap-[17px] rounded-lg border border-[#E1E1E1] cursor-pointer hover:bg-gray-50 transition"
               >
                 {/* ICON */}
                 <div className="w-[43px] h-11 flex items-center justify-center">

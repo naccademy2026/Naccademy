@@ -287,6 +287,74 @@
       ]
     }
   },
+  "assignments": [
+    {
+      "id": 1,
+      "title": "Class Project",
+      "due_date": "19 Nov 2025",
+      "image": "/images/resource_image.svg",
+      "instructions": ["5 Ray diagrams", "Readings", "Graph", "Results"],
+      "files": [
+        {"name": "Question", "type": "PDF", "image": "/images/resource_image.svg"},
+        {"name": "Reference", "type": "Vid", "image": "/images/resource_image.svg"}
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Exam Details",
+      "due_date": "18 Nov 2025",
+      "image": "/images/resource_image.svg",
+      "instructions": [
+        "Arrive early: Get to the exam hall 15-30 minutes before the scheduled start time.",
+        "Bring necessary documents: Carry your student ID and admit card. You will not be allowed in without them.",
+        "Gather permitted items: Bring only approved stationery like pens, pencils, and a ruler, preferably in a transparent pouch or bag. Check if calculators are allowed.",
+        "Check for unauthorized items: Do not bring unauthorized materials like unauthorized notes, extra paper, or electronic devices. Make sure to leave them outside the exam hall.",
+        "Use the restroom: Use the washroom before the exam starts, as you may not be allowed to leave during the first hour or in the last 15 minutes."
+      ],
+      "files": [
+        {"name": "Question", "type": "PDF", "image": "/images/resource_image.svg"},
+        {"name": "Reference", "type": "Vid", "image": "/images/resource_image.svg"}
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Java Notes",
+      "due_date": "18 Nov 2025",
+      "image": "images/resource_image.svg",
+      "instructions": [
+        "Read OOP Concepts",
+        "Understand Abstraction, Encapsulation, Inheritance, Polymorphism",
+        "Practice with small Java programs"
+      ],
+      "files": [
+        {"name": "Java Notes PDF", "type": "PDF", "image": "images/resource_image.svg"},
+        {"name": "java Notes PDF", "type": "PDF", "image": "images/resource_image.svg"}
+      ]
+    }
+  ],
+  "mockInterviews": [
+    {
+      "id": 4,
+      "title": "Mock Interview 1",
+      "description": [
+        "Arrive early: Get to the exam hall 15-30 minutes before the scheduled start time.",
+        "Bring necessary documents: Carry your student ID and admit card.",
+        "Gather permitted items: Bring only approved stationery like pens, pencils, and a ruler.",
+        "Check for unauthorized items.",
+        "Use the restroom before the exam starts."
+      ],
+      "questionFile": {
+        "name": "Question",
+        "type": "PDF",
+        "image": "/images/resource_image.svg"
+      },
+      "referenceFile": {
+        "name": "Reference",
+        "type": "PDF",
+        "image": "/images/resource_image.svg"
+      }
+    }
+  ],
   "peopleBatchData": {
     "1": {
       "instructors": [
