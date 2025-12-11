@@ -143,6 +143,7 @@ const MyCourses: React.FC<MyCoursesProps> = ({ onViewMore }) => {
 
         .assignment-header-title {
           font-family: 'Mada', sans-serif;
+          text-align:center;
         }
 
         .session-link {
@@ -1373,41 +1374,30 @@ const CourseDetailsView: React.FC<CourseDetailsViewProps> = ({
     </div>
   );
 };
-// Batch Details Component
 interface BatchDetailsViewProps {
   batch: Batch;
   course: Course;
-  onBack: () => void;
   openCreateAssignment: boolean;
   setOpenCreateAssignment: (value: boolean) => void;
 }
 
-const BatchDetailsView: React.FC<BatchDetailsViewProps> = ({ 
-  batch, 
-  course, 
+const BatchDetailsView: React.FC<BatchDetailsViewProps> = ({
+  batch,
+  course,
   openCreateAssignment,
-  setOpenCreateAssignment 
+  setOpenCreateAssignment,
 }) => {
   const [activeTab, setActiveTab] = useState("Assignments");
   const [selectedAssignment, setSelectedAssignment] = useState<number | null>(null);
   const [showPeoplePage, setShowPeoplePage] = useState(false);
-  // If an assignment is selected, show review details
-if (selectedAssignment !== null) {
-  return (
-    <AssignmentReview 
-      assignmentId={selectedAssignment} 
-      course={course}
-      batch={batch}
-      onBack={() => setSelectedAssignment(null)} 
-    />
-  );
-}
-// Show the ShowDetailsPage when clicking "Show all people"
-if (showPeoplePage) {
-  return <ShowPeopleView onBack={() => setShowPeoplePage(false)} />;
-}
 
+  // ⭐ REQUIRED — toggle Assignments <-> Review
+  const [viewMode, setViewMode] = useState<"assignments" | "review">("assignments");
 
+  // ⭐ Show All People view
+  if (showPeoplePage) {
+    return <ShowPeopleView onBack={() => setShowPeoplePage(false)} />;
+  }
   return (
     <div style={{ padding: "40px", backgroundColor: "#f9fafb", minHeight: "100vh" }}>
       <style>{`
@@ -1668,7 +1658,9 @@ if (showPeoplePage) {
 
 .assignment-header-titles {
   display: grid;
-  grid-template-columns: 80px 240px 180px 180px 120px;
+  grid-template-columns: 100px 220px 200px 200px 120px;
+  text-align:center;
+  align-items:center;
   font-weight: 600;
   font-size: 14px;
   color: #000000;
@@ -1717,10 +1709,11 @@ if (showPeoplePage) {
 
         .assignment-table tr {
           display: grid;
-          grid-template-columns: 80px 240px 180px 180px 120px;
+          grid-template-columns: 100px 220px 200px 200px 120px;
           padding: 20px 16px;
           border-bottom: 1px solid #e5e7eb;
           gap: 20px;
+          text-align:center;
           align-items: center;
         }
 
@@ -1733,6 +1726,7 @@ if (showPeoplePage) {
           font-size: 14px;
           color: #374151;
           font-weight: 500;
+          text-align:center;
         }
 
         .assignment-title-cell {
@@ -1756,51 +1750,34 @@ if (showPeoplePage) {
         .review-arrow:hover {
           color: #1e3a8a;
         }
+          .tab-button:nth-child(5) {
+  display: none;
+}
+
             .plain-status {
             font-size: 14px;
             font-weight: 600;
             color: white; /* keep white because background is dark */
           }`}</style>
-
+      {/* ---------- TOP CARD (remains always) ---------- */}
       <div className="course-details-container">
         <div className="course-header-card">
           <div className="course-header-content">
-
-            {/* LEFT SIDE */}
             <div className="course-header-left">
-              <div className="course-header-info">
-                <h1 className="course-header-title">{course.title}</h1>
-
-                <div style={{ marginTop: "12px" }}>
-                  <p style={{ fontSize: "14px", fontWeight: 600 }}>
-                    {batch.batchName}
-                  </p>
-                  <p style={{ fontSize: "14px", fontWeight: 600 }}>
-                   {batch.batchCode}
-                  </p>
-                </div>
-              </div>
+              <h1 className="course-header-title">{course.title}</h1>
+              <p style={{ fontSize: "14px", fontWeight: 600 }}>{batch.batchName}</p>
+              <p style={{ fontSize: "14px", fontWeight: 600 }}>{batch.batchCode}</p>
             </div>
 
-            {/* RIGHT SIDE — FIXED ALIGNMENT */}
             <div className="course-header-right">
-
-              {/* STATUS TEXT (PLAIN) */}
               <span className="plain-status">{batch.status}</span>
 
-              {/* AVATARS + SHOW ALL PEOPLE */}
               <div className="instructors-avatars" style={{ marginTop: "8px" }}>
                 {course.instructors?.map((inst) => (
-                  <img
-                    key={inst.id}
-                    src={inst.avatar}
-                    className="avatar"
-                    alt="Instructor"
-                  />
+                  <img key={inst.id} src={inst.avatar} className="avatar" alt="Instructor" />
                 ))}
               </div>
 
-              {/* SHOW ALL PEOPLE */}
               <a
                 className="show-all-people"
                 onClick={() => setShowPeoplePage(true)}
@@ -1809,140 +1786,111 @@ if (showPeoplePage) {
                 Show all people
               </a>
 
-              {/* SESSION DATE */}
               <div className="created-date-right" style={{ marginTop: "6px" }}>
                 Session Date : {batch.sessionDate}
               </div>
-
             </div>
           </div>
         </div>
       </div>
 
+      {/* ---------- MAIN BODY BOX ---------- */}
+      <div className="batch-details-container">
+        {/* ---------- TABS ---------- */}
+        <div className="tabs-section">
+          {["Assignments", "Mock Interviews", "Materials", "Feedback"].map((tab) => (
+            <button
+              key={tab}
+              className={`tab-button ${activeTab === tab ? "active" : ""}`}
+              onClick={() => {
+                setActiveTab(tab);
+                setViewMode("assignments"); // reset when switching tabs
+              }}
+            >
+              {tab}
+            </button>
+          ))}
+        </div>
+        {viewMode === "review" ? (
+          <AssignmentReview
+            assignmentId={selectedAssignment!}
+            course={course}
+            batch={batch}
+            onBack={() => {
+              setSelectedAssignment(null);
+              setViewMode("assignments");
+            }}
+          />
+        ) : activeTab === "Assignments" ? (
+          <>
+            {/* ICON ROW */}
+            <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: "12px" }}>
+              <button
+                type="button"
+                className="action-icon-btn"
+                onClick={() => setOpenCreateAssignment(true)}
+              >
+                <Plus width="20" height="20" />
+              </button>
 
-    {/* Batch Details Container */}
-    <div className="batch-details-container">
+              <button className="action-icon-btn">
+                <Trash2 width="18" height="18" />
+              </button>
+            </div>
 
-      {/* TABS */}
-      <div className="tabs-section">
-        <button
-          className={`tab-button ${activeTab === "Assignments" ? "active" : ""}`}
-          onClick={() => setActiveTab("Assignments")}
-        >
-          Assignments
-        </button>
+            {/* HEADER ROW */}
+            <div className="assignment-header-row">
+              <div className="assignment-header-titles">
+                <span>Sl No.</span>
+                <span>Assignment</span>
+                <span>Created Date</span>
+                <span>Due Date</span>
+                <span>Review</span>
+              </div>
+            </div>
 
-        <button
-          className={`tab-button ${activeTab === "Mock Interviews" ? "active" : ""}`}
-          onClick={() => setActiveTab("Mock Interviews")}
-        >
-          Mock Interviews
-        </button>
+            {/* TABLE */}
+            <table className="assignment-table">
+              <tbody>
+                {[1, 2, 3, 4, 5].map((num) => (
+                  <tr key={num}>
+                    <td>{num}</td>
 
-        <button
-        className={`tab-button ${activeTab === "Materials" ? "active" : ""}`}
-        onClick={() => setActiveTab("Materials")}
-      >
-        Materials
-      </button>
+                    <td className="assignment-title-cell">
+                      <span className="assignment-title-underline">Title</span>
+                    </td>
 
+                    <td>dd/mm/yyyy</td>
+                    <td>dd/mm/yyyy</td>
 
-        <button
-          className={`tab-button ${activeTab === "Feedback" ? "active" : ""}`}
-          onClick={() => setActiveTab("Feedback")}
-        >
-          Feedback
-        </button>
+                    <td>
+                      <span
+                        className="review-arrow"
+                        onClick={() => {
+                          setSelectedAssignment(num);
+                          setViewMode("review");
+                        }}
+                      >
+                        →
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </>
+        ) : activeTab === "Mock Interviews" ? (
+          <MockInterviews batchName={batch.batchName} batchCode={batch.batchCode} sessionDate={batch.sessionDate} />
+        ) : activeTab === "Materials" ? (
+          <Materials course={course} batch={batch} />
+        ) : (
+          <FeedbackTab course={course} batch={batch} />
+        )}
       </div>
 
-      {/* TAB CONTENT */}
-      {activeTab === "Feedback"? 
-      <FeedbackTab 
-        course={course}
-        batch={batch}
-        onBack={() => setActiveTab("Feedback")}
-        />
-      : null}
-      {activeTab === "Materials" ? (
-        <Materials 
-          course={course}
-          batch={batch}
-          onBack={() => setActiveTab("Materials")}
-        />
-      ) : activeTab === "Mock Interviews" ? (
-        <MockInterviews
-          batchName={batch.batchName}
-          batchCode={batch.batchCode}
-          sessionDate={batch.sessionDate}
-        />
-      ) : activeTab === "Assignments" ? (
-        <>
-          {/* Assignment Header */}
-<div className="assignment-header-row">
-  <div className="assignment-header-titles">
-    <span className="assignment-header-title">Sl No.</span>
-    <span className="assignment-header-title">Assignment</span>
-    <span className="assignment-header-title">Created Date</span>
-    <span className="assignment-header-title">Due Date</span>
-    <span className="assignment-header-title">Review</span>
-  </div>
-  <div className="assignment-actions">
-    <button
-      type="button"
-      className="action-icon-btn"
-      onClick={() => setOpenCreateAssignment(true)}
-    >
-      <Plus width="20" height="20" />
-    </button>
-    <button className="action-icon-btn">
-      <Trash2 width="18" height="18" />
-    </button>
-  </div>
-</div>
-
-{/* Assignment Table */}
-<table className="assignment-table">
-  <tbody>
-    {[1, 2, 3, 4, 5].map((num) => (
-      <tr key={num}>
-        <td>{num}</td>
-
-        <td className="assignment-title-cell">
-          <span className="assignment-title-underline">Title</span>
-        </td>
-
-        <td>dd/mm/yyyy</td>
-        <td>dd/mm/yyyy</td>
-
-        <td>
-          <span
-            className="review-arrow"
-            onClick={() => setSelectedAssignment(num)}
-          >
-            →
-          </span>
-        </td>
-      </tr>
-    ))}
-  </tbody>
-</table>
-
-        </>
-      ) : (
-        <div style={{ padding: "40px", textAlign: "center", color: "#6b7280" }}>
-          {activeTab} content coming soon...
-        </div>
-      )}
+      {/* MODAL */}
+      <CreateAssignmentModal open={openCreateAssignment} onClose={() => setOpenCreateAssignment(false)} />
     </div>
-
-    {/* Modal */}
-    <CreateAssignmentModal
-      open={openCreateAssignment}
-      onClose={() => setOpenCreateAssignment(false)}
-    />
-    
-  </div>
-);
-}
-
+  );
+};
 export default MyCourses;
