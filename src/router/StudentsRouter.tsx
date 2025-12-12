@@ -34,11 +34,10 @@ export default function StudentRouter() {
   };
 
   useEffect(() => {
-    setActiveSection(
-      routeToSectionMap[location.pathname as keyof typeof routeToSectionMap] || "home"
-    );
-    const path = location.pathname.split("/").slice(0, 3).join("/");
-    setActiveSection(routeToSectionMap[path] || "home");
+    const pathname = location.pathname;
+    const path3 = pathname.split("/").slice(0, 3).join("/");
+    const next = routeToSectionMap[pathname] ?? routeToSectionMap[path3] ?? "home";
+    setActiveSection(next);
   }, [location.pathname]);
 
   const handleModuleClick = (id: number) => {

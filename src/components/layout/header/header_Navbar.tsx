@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react';
+import type { FC } from 'react';
 import NQALogo from '../../../assets/images/NQALogo.svg';
 import searchIconSrc from '../../../assets/icons/state_GreySearchIcon.svg';
 import notificationIconSrc from '../../../assets/icons/state_Notification.svg';
@@ -8,20 +8,12 @@ interface HeaderProps {
   profileName?: string;
 }
 
-const MergedHeader: React.FC<HeaderProps> = ({
+const MergedHeader: FC<HeaderProps> = ({
   profileName = "Aleena"
 }) => {
-  const [showSearch, setShowSearch] = useState(false);
-  const inputRef = useRef<HTMLInputElement>(null);
-
-  useEffect(() => {
-    if (showSearch) inputRef.current?.focus();
-  }, [showSearch]);
-
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Escape") setShowSearch(false);
-  };
-
+  
+  
+  
   return (
     <div className="sticky top-0 z-40 bg-white w-full">
       {/* Main Header */}
@@ -106,6 +98,7 @@ const MergedHeader: React.FC<HeaderProps> = ({
 
               <input
                 type="text"
+                aria-label="Search"
                 placeholder="Search"
                 className="
                   h-10 w-[240px] 
