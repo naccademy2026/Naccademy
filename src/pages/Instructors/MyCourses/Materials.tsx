@@ -56,6 +56,10 @@ const Materials: React.FC<MaterialsProps> = () => {
     setMaterials([...materials, newMaterial]);
   };
 
+  function setShowUpload(arg0: boolean) {
+    throw new Error("Function not implemented.");
+  }
+
   return (
     <div style={{ padding: "0px", backgroundColor: "#f9fafb", minHeight: "100vh" }}>
       <style>{`
@@ -168,9 +172,18 @@ const Materials: React.FC<MaterialsProps> = () => {
         {/* Header */}
         <div className="materials-header-container">
           <h2 className="materials-title">Materials</h2>
-          <button className="add-button" onClick={handleAddMaterial}>
-            <Plus width="24" height="24" />
+          <button
+            className="add-button"
+            onClick={() => {
+              setIsUploadModalOpen(true);
+
+              // Let modal render, still inside SAME event loop → allowed by browser
+            }}
+          >
+            <Plus />
           </button>
+
+
         </div>
 
         {/* Content */}
