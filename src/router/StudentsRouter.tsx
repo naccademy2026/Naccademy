@@ -16,7 +16,7 @@ import ClassRoom from "../pages/MyClassroom/Class_Room";
 import Attendance from "../pages/Attendance/Attendance";
 import Placement from "../pages/Placements/Placement";
 import ProfileLanding from "../pages/Profile/profile_Landing";
-
+import ProfileCoursesViewAll from "../pages/Profile/profile_CoursesViewAll";
 
 export default function StudentsRouter() {
   const [activeSection, setActiveSection] = useState("home");
@@ -110,7 +110,8 @@ export default function StudentsRouter() {
             <Route path="/placements" element={<Placement />} />
             <Route path="/profile" element={<ProfileLanding />} />
             <Route path="*" element={<Navigate to="/home" replace />} />
-
+            <Route path="/profile" element={<ProfileLanding />} />
+            <Route path="/profile/courses" element={<ProfileCoursesViewAll />} />
           </Routes>
         </main>
       </div>
