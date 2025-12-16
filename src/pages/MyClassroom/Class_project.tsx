@@ -69,15 +69,13 @@ const Class_Project: React.FC<ClassProjectProps> = ({ assignmentId, onBack }) =>
   };
 
   return (
-    <div className="flex w-full bg-[#F7F7F7] p-8 gap-8 relative">
+    <div className="flex w-full bg-[#F7F7F7] p-8 gap-2 relative">
 
-      
-
-      {/* LEFT CONTENT */}
-      <div className="flex flex-col flex-1 gap-6 mt-10">
+      {/* LEFT CONTENT (auto width) */}
+      <div className="flex flex-col flex-1 gap-4 mt-6">
 
         {/* HEADER */}
-        <div className="bg-white rounded-[8px] border border-[#E1E1E1] p-[24px] shadow-sm w-[714px] h-[82px] mx-auto flex items-center gap-[18px]">
+        <div className="bg-white rounded-[8px] border border-[#E1E1E1] p-[24px] shadow-sm flex gap-4">
           <img src="/icons/Icon1.svg" className="w-[43px] h-[44px]" />
 
           <div>
@@ -89,27 +87,27 @@ const Class_Project: React.FC<ClassProjectProps> = ({ assignmentId, onBack }) =>
         </div>
 
         {/* INSTRUCTIONS */}
-        <div className="bg-white rounded-[8px] border border-[#E1E1E1] p-[24px] shadow-sm w-[714px] mx-auto flex flex-col gap-[8px]">
-          <div className="flex flex-row justify-between h-[26px]">
+        <div className="bg-white rounded-[8px] border border-[#E1E1E1] p-[24px] shadow-sm flex flex-col gap-4">
+          <div className="flex justify-between">
             <span className="text-[16px] font-semibold">Please submit the following</span>
             <span className="text-[16px] font-semibold">Due date: {assignment.due_date}</span>
           </div>
 
-          <ul className="list-disc pl-6 space-y-1 text-[14px] text-gray-700 w-[546px]">
+          <ul className="list-disc pl-6 text-[14px] text-gray-700">
             {assignment.instructions.map((item, i) => (
               <li key={i}>{item}</li>
             ))}
           </ul>
 
-          <div className="flex gap-6 mt-3">
+          <div className="flex gap-4 mt-2 flex-wrap">
             {assignment.files.map((file, idx) => (
-              <div key={idx} className="w-[345px] h-[82px] bg-white border border-[#E1E1E1] rounded-[8px] flex justify-between items-center pl-[20px]">
+              <div key={idx} className="w-[330px] h-[82px] bg-white border border-[#E1E1E1] rounded-[8px] flex justify-between items-center pl-[16px]">
                 <div className="flex flex-col">
                   <p className="text-[14px] font-medium">{file.name}</p>
                   <p className="text-[12px] text-gray-500">{file.type}</p>
                 </div>
 
-                <div className="w-[85.66px] h-[80px] rounded-[8px] overflow-hidden border">
+                <div className="w-[80px] h-[76px] rounded-[8px] overflow-hidden border">
                   <img src={assignment.image} className="w-full h-full object-cover" />
                 </div>
               </div>
@@ -117,12 +115,11 @@ const Class_Project: React.FC<ClassProjectProps> = ({ assignmentId, onBack }) =>
           </div>
         </div>
 
-        {/* -------- CLASS COMMENTS -------- */}
-        <div className="bg-white rounded-[8px] border border-[#E1E1E1] p-[24px] shadow-sm w-[714px] mx-auto flex flex-col gap-[14px]">
+        {/* CLASS COMMENTS */}
+        <div className="bg-white rounded-[8px] border border-[#E1E1E1] p-[24px] shadow-sm flex flex-col gap-4">
 
           <h3 className="text-[16px] font-semibold">Class Comments</h3>
 
-          {/* Add comment row */}
           <div className="w-full border-b border-[#E1E1E1]">
             <div className="flex items-center gap-3 h-[44px]">
               <FiMessageSquare size={18} className="text-gray-600 ml-1" />
@@ -135,9 +132,6 @@ const Class_Project: React.FC<ClassProjectProps> = ({ assignmentId, onBack }) =>
             </div>
           </div>
 
-          
-
-          {/* input */}
           {showCommentInput && (
             <div>
               <textarea
@@ -149,10 +143,7 @@ const Class_Project: React.FC<ClassProjectProps> = ({ assignmentId, onBack }) =>
               />
 
               <div className="flex justify-end mt-3 gap-4">
-                <button
-                  onClick={() => setShowCommentInput(false)}
-                  className="text-sm text-gray-500"
-                >
+                <button onClick={() => setShowCommentInput(false)} className="text-sm text-gray-500">
                   Cancel
                 </button>
 
@@ -168,29 +159,28 @@ const Class_Project: React.FC<ClassProjectProps> = ({ assignmentId, onBack }) =>
         </div>
       </div>
 
-      {/* -------- RIGHT PANEL -------- */}
-      <div className="w-[306px] flex flex-col gap-[16px] mt-10">
+      {/* RIGHT PANEL */}
+      <div className="w-[290px] flex flex-col gap-[16px] mt-6">
 
-        {/* YOUR WORK BOX */}
-        <div className="bg-white rounded-[8px] border border-[#E1E1E1] p-[24px] shadow-sm w-[306px] h-[135px] flex flex-col gap-[16px]">
+        {/* Your Work */}
+        <div className="bg-white rounded-[8px] border border-[#E1E1E1] p-[24px] shadow-sm flex flex-col gap-[16px]">
           <h3 className="text-[20px] font-semibold">Your Work</h3>
 
           <button
             onClick={() => setShowUpload(true)}
-            className="w-[258px] h-[40px] border border-[#031D4F] rounded-full text-[14px] text-[#031D4F] font-medium flex items-center justify-center hover:bg-[#031D4F] hover:text-white"
+            className="w-full h-[40px] border border-[#031D4F] rounded-full text-[14px] text-[#031D4F] font-medium flex items-center justify-center hover:bg-[#031D4F] hover:text-white"
           >
             + Add
           </button>
         </div>
 
         {/* PRIVATE COMMENT */}
-        <div className="bg-white rounded-[8px] border border-[#E1E1E1] p-[24px] shadow-sm w-[306px] flex flex-col gap-[14px]">
+        <div className="bg-white rounded-[8px] border border-[#E1E1E1] p-[24px] shadow-sm flex flex-col gap-[12px]">
 
           <h3 className="text-[20px] font-medium">Private Comment</h3>
 
-          {/* Add comment row */}
           {!showPrivateCommentInput && (
-            <div className="w-[258px] h-[44px] border-b border-[#E1E1E1] flex items-center gap-[14px]">
+            <div className="w-full h-[44px] border-b border-[#E1E1E1] flex items-center gap-[14px]">
               <FiMessageSquare size={19} className="text-black" />
               <button
                 onClick={() => setShowPrivateCommentInput(true)}
@@ -201,9 +191,6 @@ const Class_Project: React.FC<ClassProjectProps> = ({ assignmentId, onBack }) =>
             </div>
           )}
 
-          
-
-          {/* Input area */}
           {showPrivateCommentInput && (
             <div className="w-full mt-2">
               <textarea
@@ -215,10 +202,7 @@ const Class_Project: React.FC<ClassProjectProps> = ({ assignmentId, onBack }) =>
               />
 
               <div className="flex justify-end mt-3 gap-4">
-                <button
-                  onClick={() => setShowPrivateCommentInput(false)}
-                  className="text-sm text-gray-600"
-                >
+                <button onClick={() => setShowPrivateCommentInput(false)} className="text-sm text-gray-600">
                   Cancel
                 </button>
 
@@ -234,7 +218,7 @@ const Class_Project: React.FC<ClassProjectProps> = ({ assignmentId, onBack }) =>
         </div>
       </div>
 
-      {/* -------- UPLOAD MODAL -------- */}
+      {/* UPLOAD MODAL */}
       {showUpload && (
         <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
           <div className="bg-white w-[420px] rounded-2xl p-6 relative shadow-xl">
@@ -249,7 +233,10 @@ const Class_Project: React.FC<ClassProjectProps> = ({ assignmentId, onBack }) =>
 
             <div className="flex justify-center mb-6">
               {assignment.image && (
-                <img src={assignment.image} className="w-48 object-contain bg-gray-200 rounded-md" />
+                <img
+                  src={assignment.image}
+                  className="w-48 object-contain bg-gray-200 rounded-md"
+                />
               )}
             </div>
 

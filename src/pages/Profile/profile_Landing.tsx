@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import nqaLogo from "../../assets/images/NQALogo.svg";
 // import ProfileCoursesViewAll from "./profile_CoursesViewAll";
+import ProfileCoursesViewAll from "./profile_CoursesViewAll";
 import InterestsDialogue from "../../components/common/home_InterstsDialogue";
 
 interface StatCardProps {
