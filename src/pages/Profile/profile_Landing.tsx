@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import nqaLogo from "../../assets/images/NQALogo_png.png";
-import ProfileCoursesViewAll from "./profile_CoursesViewAll";
+import nqaLogo from "../../assets/images/NQALogo.svg";
+// import ProfileCoursesViewAll from "./profile_CoursesViewAll";
 import InterestsDialogue from "../../components/common/home_InterstsDialogue";
 
 interface StatCardProps {
@@ -143,64 +143,9 @@ const ProfileLanding: React.FC = () => {
             </button>
           </div>
 
+      
           <div className="space-y-4">
-            {/* Course 1 */}
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-5">
-                <span className="text-black text-base w-[250px]">
-                  Professional Starter Development: Java Full Stack
-                </span>
-                <span className="text-black text-sm whitespace-nowrap">2 Feb 2024</span>
-                <div className="bg-[#FAFFD9] py-1 px-3 rounded-lg">
-                  <span className="text-[#787E04] text-sm">Ongoing</span>
-                </div>
-              </div>
-              <button className="text-black text-base border-b border-black whitespace-nowrap">
-                View receipt
-              </button>
-            </div>
-
-            {/* Course 2 */}
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-5">
-                <span className="text-black text-base w-[250px]">
-                  Professional Starter Development: Playwright
-                </span>
-                <span className="text-black text-sm whitespace-nowrap">2 Feb 2024</span>
-                <div className="bg-[#FAFFD9] py-1 px-3 rounded-lg">
-                  <span className="text-[#787E04] text-sm">Ongoing</span>
-                </div>
-              </div>
-              <div className="flex items-center gap-3">
-                <button className="bg-[#031D4F] text-white text-sm py-1 px-3 rounded-lg whitespace-nowrap">
-                  Pay fees
-                </button>
-                <button className="text-black text-base border-b border-black whitespace-nowrap">
-                  View receipt
-                </button>
-              </div>
-            </div>
-
-            {/* Course 3 */}
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-5">
-                <span className="text-black text-base w-[250px]">
-                  Professional Starter Development: Mern Stack
-                </span>
-                <span className="text-black text-sm whitespace-nowrap">2 Feb 2024</span>
-                <div className="bg-[#D5FFE3] py-1 px-3 rounded-lg">
-                  <span className="text-[#007B29] text-sm">Completed</span>
-                </div>
-              </div>
-              <button className="text-black text-base border-b border-black whitespace-nowrap">
-                View receipt
-              </button>
-            </div>
-            <button className="text-black text-base border-b border-black" onClick={() => navigate("/profile/courses")}>View all</button>
-          </div>
-
-          <div className="space-y-4">
-            {courses.map((course) => (
+            {courses.slice(0, 3).map((course) => (
               <div key={course.id} className="flex items-center justify-between">
                 <div className="flex items-center gap-5">
                   <span className="text-black text-base w-[250px]">{course.title}</span>
@@ -248,8 +193,12 @@ const ProfileLanding: React.FC = () => {
         <div className="w-full flex justify-between gap-[10px] mt-4">
           <div className="w-[324.5px] h-[101px] p-5 flex flex-col justify-between rounded-lg border border-[#E1E1E1]">
             <h4 className="text-black text-base font-semibold">Placement Details</h4>
-            <button className="text-black text-base flex items-center gap-2 border-b border-black">Edit placement details<span>→</span></button>
-          </div>
+            <button className="text-black text-base inline-flex items-center gap-2 whitespace-nowrap">
+  <span className="underline underline-offset-4">
+    Edit placement details
+  </span>
+      </button>
+            </div>
 
           <div className="w-[324.5px] h-[93px] p-5 flex flex-col justify-between rounded-lg border border-[#E1E1E1]">
             <h4 className="text-black text-base font-semibold">Bowizzy Link</h4>

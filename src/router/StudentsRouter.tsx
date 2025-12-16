@@ -16,6 +16,7 @@ import ClassRoom from "../pages/MyClassroom/Class_Room";
 import Attendance from "../pages/Attendance/Attendance";
 import Placement from "../pages/Placements/Placement";
 import ProfileLanding from "../pages/Profile/profile_Landing";
+import ProfileCoursesViewAll from "../pages/Profile/profile_CoursesViewAll";
 
 
 export default function StudentsRouter() {
@@ -100,6 +101,8 @@ export default function StudentsRouter() {
                 )
               }
             />
+            <Route path="/profile" element={<ProfileLanding />} />
+            <Route path="/profile/courses" element={<ProfileCoursesViewAll />} />
             <Route path="/classrooms/mock-interview/:id" element={<MockInterviewDetails />} />
             <Route path="*" element={<Navigate to="/home" replace />} />
             <Route path="/" element={<Home />} />
