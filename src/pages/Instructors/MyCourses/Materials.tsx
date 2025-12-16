@@ -37,13 +37,10 @@ interface MaterialsProps {
 }
 
 const Materials: React.FC<MaterialsProps> = () => {
-  const [activeTab, setActiveTab] = useState("Materials");
+  const [activeTab] = useState("Materials");
   const [isUploadModalOpen, setIsUploadModalOpen] = useState(false);
   const [materials, setMaterials] = useState<Material[]>(materialsData);
 
-  const handleAddMaterial = () => {
-    setIsUploadModalOpen(true);
-  };
 
   const handleUpload = (file: File) => {
     const newMaterial: Material = {
