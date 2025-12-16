@@ -11,9 +11,17 @@ interface HeaderProps {
 const MergedHeader: FC<HeaderProps> = ({
   profileName = "Aleena"
 }) => {
-  
-  
-  
+  const [showSearch, setShowSearch] = useState(false);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (showSearch) inputRef.current?.focus();
+  }, [showSearch]);
+
+  // const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+  //   if (e.key === "Escape") setShowSearch(false);
+  // };
+
   return (
     <div className="sticky top-0 z-40 bg-white w-full">
       {/* Main Header */}
@@ -30,7 +38,7 @@ const MergedHeader: FC<HeaderProps> = ({
           </div>
 
           {/* RIGHT SIDE — NOTIFICATIONS + PROFILE */}
-          <div className="flex items-center gap-6" style={{ marginRight: "12px" }}>
+          <div className="flex items-center gap-6" style={{ marginRight: "4px" }}>
 
             {/* Notifications */}
             <button

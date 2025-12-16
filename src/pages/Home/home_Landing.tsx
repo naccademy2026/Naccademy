@@ -65,7 +65,7 @@ const Home: React.FC = () => {
               <p className="text-sm text-gray-600 mb-4">Batch Code</p>
               <p className="text-sm text-gray-500 mb-6">00:00 AM/PM</p>
               <button className="w-full bg-[#031D4F] text-white py-3 rounded-lg font-semibold hover:bg-[#042a6b] transition-colors">
-                View More
+                Enroll Now
               </button>
             </div>
           </div>
@@ -82,7 +82,7 @@ const Home: React.FC = () => {
               <p className="text-sm text-gray-600 mb-4">Batch Code</p>
               <p className="text-sm text-gray-500 mb-6">00:00 AM/PM</p>
               <button className="w-full bg-[#031D4F] text-white py-3 rounded-lg font-semibold hover:bg-[#042a6b] transition-colors">
-                View More
+                Enroll Now
               </button>
             </div>
           </div>
@@ -99,7 +99,7 @@ const Home: React.FC = () => {
               <p className="text-sm text-gray-600 mb-4">Batch Code</p>
               <p className="text-sm text-gray-500 mb-6">00:00 AM/PM</p>
               <button className="w-full bg-[#031D4F] text-white py-3 rounded-lg font-semibold hover:bg-[#042a6b] transition-colors">
-                View More
+                Enroll Now
               </button>
             </div>
           </div>

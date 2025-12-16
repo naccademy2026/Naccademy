@@ -1,102 +1,117 @@
+import React, { useState, useEffect } from "react";
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
-import { useEffect, useState } from "react";
 import MergedHeader from "../components/layout/header/header_Navbar";
 import Sidebar from "../components/layout/default_Sidebar/sidebar";
 import Home from "../pages/Home/home_Landing";
 import Enroled_Explore from "../pages/ExploreCourses/Enroled_Explore";
 import MyClassrooms from "../pages/MyClassroom/Class_Room";
 import ClassFeed from "../pages/MyClassroom/ClassFeed";
+import Class_project from "../pages/MyClassroom/Class_project";
+import Exam_Details from "../pages/MyClassroom/Exam_Details";
+import Class_Notes from "../pages/MyClassroom/Class_Notes";
+import MockInterviewDetails from "../pages/MyClassroom/Mock_Interview";
 import ClassroomPeople from "../pages/MyClassroom/ClassroomPeople";
+import CourseDetails from "../pages/ExploreCourses/CourseDetails";
+import ClassRoom from "../pages/MyClassroom/Class_Room";
 import Attendance from "../pages/Attendance/Attendance";
-import AttendanceRolled from "../pages/Attendance/AttendanceRolled";
-import AttendanceCourseDetails from "../pages/Attendance/AttendanceCourseDetails";
 import Placement from "../pages/Placements/Placement";
-import PersonalDetails from "../pages/Placements/Personal_Details";
 import ProfileLanding from "../pages/Profile/profile_Landing";
 import ProfileCoursesViewAll from "../pages/Profile/profile_CoursesViewAll";
 
-export default function StudentRouter() {
+export default function StudentsRouter() {
   const [activeSection, setActiveSection] = useState("home");
-  const [selectedModuleId, setSelectedModuleId] = useState<number | null>(null);
-  const [showPeople, setShowPeople] = useState(false);
+  const [selectedView, setSelectedView] = useState<string | null>(null);
+  const [currentModuleId, setCurrentModuleId] = useState<number | null>(null);
   const location = useLocation();
-  const routeToSectionMap: Record<string, string> = {
-    "/": "home",
-    "/home": "home",
-    "/explore": "explore",
-    "/classrooms": "classrooms",
-    "/attendance": "attendance",
-    "/attendance/rolled": "attendance",
-    "/attendance/rolled/details": "attendance",
-    "/placements": "placements",
-    "/placements/personal_details": "placements",
-    "/profile": "profile",
-  };
 
   useEffect(() => {
-    const pathname = location.pathname;
-    const path3 = pathname.split("/").slice(0, 3).join("/");
-    const next = routeToSectionMap[pathname] ?? routeToSectionMap[path3] ?? "home";
-    setActiveSection(next);
+    const path = location.pathname.split("/")[1];
+    setActiveSection(path || "home");
   }, [location.pathname]);
 
-  const handleModuleClick = (id: number) => {
-    setSelectedModuleId(id);
-    setShowPeople(false);
+  // ⭐ Extract ID safely
+  const extractId = () => {
+    if (!selectedView) return null;
+    if (!isNaN(Number(selectedView))) {
+      return Number(selectedView); // module click
+    }
+    if (selectedView.includes("-")) {
+      return Number(selectedView.split("-")[1]); // project-1 → 1
+    }
+    return null;
   };
 
-  const handleShowPeople = () => {
-    setShowPeople(true);
-  };
-
-  const handleBackToFeed = () => {
-    setShowPeople(false);
-  };
-
-  const handleBackToClassrooms = () => {
-    setSelectedModuleId(null);
-    setShowPeople(false);
-  };
+  const id = extractId();
 
   return (
     <div className="min-h-screen bg-white flex flex-col">
       <MergedHeader />
-
       <div className="flex flex-1 overflow-hidden">
         <Sidebar activeSection={activeSection} setActiveSection={setActiveSection} />
-
         <main className="flex-1 overflow-auto" style={{ marginLeft: "280px" }}>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/home" element={<Home />} />
             <Route path="/explore" element={<Enroled_Explore />} />
+
+            {/* CLASSROOM ROUTES */}
             <Route
               path="/classrooms"
               element={
-                selectedModuleId === null ? (
-                  <MyClassrooms onModuleClick={handleModuleClick} />
-                ) : showPeople ? (
+                selectedView === null ? (
+                  <MyClassrooms
+                    onModuleClick={(moduleId) => {
+                      setSelectedView(String(moduleId));
+                      setCurrentModuleId(moduleId);
+                    }}
+                  />
+                ) : selectedView.startsWith("project-") ? (
+                  <Class_project 
+                    assignmentId={id!} 
+                    onBack={() => setSelectedView(String(currentModuleId))} 
+                  />
+                ) : selectedView.startsWith("exam-") ? (
+                  <Exam_Details 
+                    assignmentId={id!} 
+                    onBack={() => setSelectedView(String(currentModuleId))} 
+                  />
+                ) : selectedView.startsWith("notes-") ? (
+                  <Class_Notes 
+                    assignmentId={id!} 
+                    onBack={() => setSelectedView(String(currentModuleId))} 
+                  />
+                ) : selectedView.startsWith("mock-") ? (
+                  <MockInterviewDetails />
+                ) : selectedView === "people" ? (
                   <ClassroomPeople
-                    moduleId={selectedModuleId}
-                    onBack={handleBackToFeed}
+                    moduleId={currentModuleId!}
+                    onBack={() => setSelectedView(String(currentModuleId))}
                   />
                 ) : (
                   <ClassFeed
-                    moduleId={selectedModuleId}
-                    onBack={handleBackToClassrooms}
-                    onShowPeople={handleShowPeople}
+                    moduleId={id!}
+                    onBack={() => setSelectedView(null)}
+                    onShowPeople={() => setSelectedView("people")}
+                    onProjectClick={(id) => setSelectedView(`project-${id}`)}
+                    onExamClick={(id) => setSelectedView(`exam-${id}`)}
+                    onNotesClick={(id) => setSelectedView(`notes-${id}`)}
+                    onMockClick={(id) => setSelectedView(`mock-${id}`)}
                   />
                 )
               }
             />
+            <Route path="/classrooms/mock-interview/:id" element={<MockInterviewDetails />} />
+            <Route path="*" element={<Navigate to="/home" replace />} />
+            <Route path="/" element={<Home />} />
+            <Route path="/home" element={<Home />} />
+            <Route path="/explore" element={<CourseDetails />} />
+            <Route path="/classrooms" element={<ClassRoom />} />
             <Route path="/attendance" element={<Attendance />} />
-            <Route path="/attendance/rolled" element={<AttendanceRolled />} />
-            <Route path="/attendance/rolled/details/:id" element={<AttendanceCourseDetails />} />
             <Route path="/placements" element={<Placement />} />
-            <Route path="/placements/personal_details" element={<PersonalDetails />} />
+            <Route path="/profile" element={<ProfileLanding />} />
+            <Route path="*" element={<Navigate to="/home" replace />} />
             <Route path="/profile" element={<ProfileLanding />} />
             <Route path="/profile/courses" element={<ProfileCoursesViewAll />} />
-            <Route path="*" element={<Navigate to="/home" replace />} />
           </Routes>
         </main>
       </div>

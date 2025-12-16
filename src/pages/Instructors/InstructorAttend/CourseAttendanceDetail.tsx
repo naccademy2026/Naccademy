@@ -4,7 +4,6 @@ import bannerImage from "/src/assets/images/image_testinginstructor.svg";
 
 const CourseAttendanceDetail: React.FC = () => {
  // const { courseCode } = useParams();
-
   const students = [
     { id: 1, name: "John Doe", email: "john@gmail.com", total: 20, attended: 18 },
     { id: 2, name: "Emma Watson", email: "emma@gmail.com", total: 20, attended: 16 },

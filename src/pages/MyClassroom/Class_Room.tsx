@@ -58,7 +58,7 @@ const MyClassrooms: React.FC<MyClassroomsProps> = ({ onModuleClick }) => {
   const [pin, setPin] = useState("");
   const [link, setLink] = useState("");
   const [expandedClassrooms, setExpandedClassrooms] = useState<Set<number>>(new Set());
-
+  
   useEffect(() => {
     fetchData();
   }, []);
@@ -125,7 +125,7 @@ const MyClassrooms: React.FC<MyClassroomsProps> = ({ onModuleClick }) => {
 
   if (error) {
     return (
-      <div className="flex flex-col items-center justify-center w-full h-screen bg-white gap-4">
+      <div className="flex flex-col items-center justify-center w-full h-screen bg-white gap-3">
         <div className="text-xl text-red-600">Error: {error}</div>
         <button
           onClick={fetchData}
@@ -139,20 +139,20 @@ const MyClassrooms: React.FC<MyClassroomsProps> = ({ onModuleClick }) => {
 
   if (!data) {
     return (
-      <div className="flex items-center justify-center w-full h-screen bg-white">
+      <div className="flex items-center justify-center w-full max-w-[1200px] h-screen bg-white">
         <div className="text-xl text-gray-600">No data available</div>
       </div>
     );
   }
 
   return (
-    <div className="flex flex-col items-start bg-white p-6 relative ml-6">
-      <div className="flex flex-col w-full max-w-[880px] gap-7 mr-1">
+    <div className="flex flex-col items-start bg-white p-6 relative ">
+      <div className="flex flex-col w-full  gap-7 mr-1">
 
         {/* INITIAL VIEW - BEFORE JOINING */}
         {!joined && (
           <div className="flex flex-col items-start self-stretch bg-white py-6 px-6 gap-2 rounded-lg border border-[#E1E1E1]">
-            <h2 className="text-black text-2xl font-bold ml-6">
+            <h2 className="text-black text-2xl font-bold ml-2">
               {data.classroom.title}
             </h2>
 

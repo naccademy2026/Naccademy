@@ -1,4 +1,3 @@
-// MyCourses.tsx
 import React, { useState } from "react";
 import { Edit2, Trash2, ChevronRight, Plus, Copy, Filter } from "lucide-react";
 import { coursesData } from "../../../data/data";
@@ -8,6 +7,11 @@ import AssignmentReview from "./AssignmentReview";
 import MockInterviews from "./Mockinterview";
 import Materials from "./Materials";
 import FeedbackTab from "./FeedBack";
+import FilterIcon from '../../../assets/icons/state_Filter.svg';
+import PlusIcon from '../../../assets/icons/state_Plusicon.svg';
+import CopyIcon from '../../../assets/icons/state_Copyicon.svg';
+import ShowPeopleView from './ShowDetailsPage';
+// import DeleteIcon from '../../../assets/icons/state_Deleteicon.svg';
 
 interface Batch { 
   batchCode: string;
@@ -35,7 +39,6 @@ interface MyCoursesProps {
 const MyCourses: React.FC<MyCoursesProps> = ({ onViewMore }) => {
   const [selectedCourse, setSelectedCourse] = useState<Course | null>(null);
   const [openCreateAssignment, setOpenCreateAssignment] = useState(false);
-
   const handleViewMore = (course: Course) => {
     setSelectedCourse(course);
     onViewMore(course);
@@ -63,8 +66,92 @@ const MyCourses: React.FC<MyCoursesProps> = ({ onViewMore }) => {
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Mada:wght@400;500;600;700&display=swap');
 
+        * {
+          font-family: 'Mada', sans-serif;
+        }
+
+        body {
+          font-family: 'Mada', sans-serif;
+        }
+
         .my-courses-wrapper {
-          width: 762px;
+          font-family: 'Mada', sans-serif;
+        }
+
+        .courses-title {
+          font-family: 'Mada', sans-serif;
+        }
+
+        .course-code-label {
+          font-family: 'Mada', sans-serif;
+        }
+
+        .course-date {
+          font-family: 'Mada', sans-serif;
+        }
+
+        .course-title {
+          font-family: 'Mada', sans-serif;
+        }
+
+        .view-more-link {
+          font-family: 'Mada', sans-serif;
+        }
+
+        .empty-state-title {
+          font-family: 'Mada', sans-serif;
+        }
+
+        .course-details-wrapper {
+          font-family: 'Mada', sans-serif;
+        }
+
+        .back-button {
+          font-family: 'Mada', sans-serif;
+        }
+
+        .course-header-title {
+          font-family: 'Mada', sans-serif;
+        }
+
+        .search-input {
+          font-family: 'Mada', sans-serif;
+        }
+
+        .batch-title {
+          font-family: 'Mada', sans-serif;
+        }
+
+        .table-header th {
+          font-family: 'Mada', sans-serif;
+        }
+
+        .tab-button {
+          font-family: 'Mada', sans-serif;
+        }
+
+        .show-all-people {
+          font-family: 'Mada', sans-serif;
+          background: none;
+          border: none;
+          padding: 0;
+        }
+
+        .filter-dropdown-item {
+          font-family: 'Mada', sans-serif;
+        }
+
+        .assignment-header-title {
+          font-family: 'Mada', sans-serif;
+          text-align:center;
+        }
+
+        .session-link {
+          font-family: 'Mada', sans-serif;
+        }
+
+        .my-courses-wrapper {
+          width: 1047px;
           background-color: #ffffff;
           border: 1px solid #e5e7eb;
           border-radius: 12px;
@@ -312,6 +399,14 @@ const CourseDetailsView: React.FC<CourseDetailsViewProps> = ({
   const [batches, setBatches] = useState(course.batches || []);
   const [editingBatch, setEditingBatch] = useState<number | null>(null);
   const [selectedBatch, setSelectedBatch] = useState<Batch | null>(null);
+  const [showFilterDropdown, setShowFilterDropdown] = useState(false);
+  const [selectedStatusFilter, setSelectedStatusFilter] = useState<string | null>(null);
+  const [showPeoplePage, setShowPeoplePage] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
+  const [batchToDelete, setBatchToDelete] = useState<number | null>(null);
+  const [editFormData, setEditFormData] = useState<Batch | null>(null);
+
 
   const handleCreateBatch = (batchData: any) => {
     const newBatch = {
@@ -330,6 +425,24 @@ const CourseDetailsView: React.FC<CourseDetailsViewProps> = ({
   const handleDeleteBatch = (index: number) => {
     setBatches(batches.filter((_, i) => i !== index));
   };
+
+  const handleSave = (index: number) => {
+    if (editFormData) {
+      const updatedBatches = [...batches];
+      updatedBatches[index] = editFormData;
+      setBatches(updatedBatches);
+      setEditingBatch(null);
+      setEditFormData(null);
+    }
+  };
+
+ if (showPeoplePage) {
+  return (
+    <ShowPeopleView 
+      onBack={() => setShowPeoplePage(false)}
+    />
+  );
+}
 
   // If a batch is selected, show batch details
   if (selectedBatch) {
@@ -356,11 +469,11 @@ const CourseDetailsView: React.FC<CourseDetailsViewProps> = ({
         }
 
         .course-details-container {
-          width: 762px;
+          width: 1047px;
           background-color: #ffffff;
           border: 1px solid #e5e7eb;
           border-radius: 12px;
-          padding: 32px;
+          padding: 24px;
           margin: 0;
           margin-bottom: 24px;
           height: 223px;
@@ -387,7 +500,7 @@ const CourseDetailsView: React.FC<CourseDetailsViewProps> = ({
         .course-header-card {
           background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
           border-radius: 16px;
-          padding: 32px 32px 32px 32px;
+          padding: 32px 32px 27px 32px;
           margin:0;
           color: white;
           width: 100%;
@@ -422,7 +535,9 @@ const CourseDetailsView: React.FC<CourseDetailsViewProps> = ({
           position: relative;
           z-index: 1;
           gap: 40px;
-          width: 100%;
+          width: 613px;
+          height: 151px;
+          padding-bottom: 5px;
         }
 
         .course-header-left {
@@ -442,8 +557,17 @@ const CourseDetailsView: React.FC<CourseDetailsViewProps> = ({
           flex-direction: column;
           justify-content: flex-start;
           flex: 1;
-          gap: 16px;
+          gap: 8px;
           width: 100%;
+        }
+
+        .course-header-title {
+          font-size: 32px;
+          font-weight: 700;
+          margin-bottom: 50px;
+          line-height: 1.2;
+          order: 1;
+          font-family: 'Mada', sans-serif;
         }
 
         .course-code-label {
@@ -454,13 +578,8 @@ const CourseDetailsView: React.FC<CourseDetailsViewProps> = ({
           letter-spacing: 1px;
           margin: 0;
           align-self: flex-start;
-        }
-
-        .course-header-title {
-          font-size: 32px;
-          font-weight: 700;
-          margin: 0;
-          line-height: 1.2;
+          order: 2;
+          font-family: 'Mada', sans-serif;
         }
 
         .course-meta-info {
@@ -492,42 +611,57 @@ const CourseDetailsView: React.FC<CourseDetailsViewProps> = ({
           display: flex;
           flex-direction: column;
           align-items: flex-end;
-          gap: 12px;
-          min-width: 150px;
+          gap: 8px;
+          min-width: auto;
+          margin-right:-290px;
           justify-content: flex-start;
+        }
+
+        .avatars-and-link {
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+          align-items: flex-end;
+          width: 100%;
         }
 
         .instructors-avatars {
           display: flex;
-          gap: -10px;
+          gap: 4px;
           justify-content: flex-end;
+          align-items: center;
+          width: 103px;
+          height: 31.57px;
         }
 
         .avatar {
-          width: 40px;
-          height: 40px;
+          width: 31.57px;
+          height: 31.57px;
           border-radius: 50%;
-          border: 3px solid rgba(255, 255, 255, 0.3);
+          border: none;
           object-fit: cover;
-          margin-left: -10px;
+          cursor: pointer;
+          transition: transform 0.2s;
         }
 
-        .avatar:first-child {
-          margin-left: 0;
+        .avatar:hover {
+          transform: scale(1.1);
         }
 
-        .show-all-link {
+        .show-all-people {
           font-size: 12px;
           color: white;
-          text-decoration: none;
+          text-decoration: underline;
           cursor: pointer;
-          opacity: 0.95;
+          opacity: 0.9;
           transition: opacity 0.2s;
           font-weight: 500;
           white-space: nowrap;
+          margin-top: 8px;
+          font-family: 'Mada', sans-serif;
         }
 
-        .show-all-link:hover {
+        .show-all-people:hover {
           opacity: 1;
         }
 
@@ -543,9 +677,9 @@ const CourseDetailsView: React.FC<CourseDetailsViewProps> = ({
           background-color: #ffffff;
           border: 1px solid #e5e7eb;
           border-radius: 12px;
-          padding: 20px 32px;
+          padding: 12px 20px 12px 20px;
           margin-bottom: 24px;
-          width: 762px;
+          width: 1047px;
           margin-left: 0;
           box-sizing: border-box;
           height:67px;
@@ -569,7 +703,7 @@ const CourseDetailsView: React.FC<CourseDetailsViewProps> = ({
           border-radius: 8px;
           font-family: 'Mada', sans-serif;
           font-size: 14px;
-          color: #6b7280;
+          color: #000000;
           background-color: #f9fafb;
           height:37px;
         }
@@ -584,6 +718,7 @@ const CourseDetailsView: React.FC<CourseDetailsViewProps> = ({
           top: 50%;
           transform: translateY(-50%);
           color: #9ca3af;
+          align-items:center;
         }
 
         .batch-section {
@@ -591,7 +726,7 @@ const CourseDetailsView: React.FC<CourseDetailsViewProps> = ({
           border: 1px solid #e5e7eb;
           border-radius: 12px;
           padding: 32px;
-          width: 762px;
+          width: 1047px;
           margin-left: 0;
           overflow: hidden;
           box-sizing: border-box;
@@ -609,6 +744,7 @@ const CourseDetailsView: React.FC<CourseDetailsViewProps> = ({
           font-weight: 600;
           color: #000000;
           margin: 0;
+          font-family: 'Mada', sans-serif;
         }
 
         .batch-actions {
@@ -679,7 +815,6 @@ const CourseDetailsView: React.FC<CourseDetailsViewProps> = ({
 
         .table-header th {
           padding: 16px;
-          text-align: left;
           font-size: 14px;
           font-weight: 600;
           color: #000000;
@@ -694,6 +829,11 @@ const CourseDetailsView: React.FC<CourseDetailsViewProps> = ({
           color: #374151;
           white-space: nowrap;
         }
+          .table-header th,
+        .table-body td {
+          text-align: center !important;
+        }
+
 
         .table-body tr:hover {
           background-color: #f9fafb;
@@ -726,6 +866,20 @@ const CourseDetailsView: React.FC<CourseDetailsViewProps> = ({
           text-align: center;
           padding: 40px;
           color: #6b7280;
+        }
+        .action-icon-btn {
+          background: none;
+          border: none;
+          cursor: pointer;
+          padding: 4px;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          border-radius: 6px;
+        }
+
+        .action-icon-btn:hover {
+          background-color: #f3f4f6;
         }
 
         .action-icons-wrapper {
@@ -791,93 +945,34 @@ const CourseDetailsView: React.FC<CourseDetailsViewProps> = ({
           <div className="course-header-card">
             <div className="course-header-content">
               <div className="course-header-left">
-                {/* Course Info - Left Side */}
                 <div className="course-header-info">
                   <div>
-                    <p className="course-code-label">Course Code</p>
                     <h1 className="course-header-title">{course.title}</h1>
-                  </div>
-                  <div className="course-meta-info">
-                    <div className="course-meta-item">
-                      <span className="meta-label">Course Code</span>
-                      <span className="meta-value">{course.courseCode}</span>
-                    </div>
+                    <p className="course-code-label">{course.courseCode}</p>
                   </div>
                 </div>
               </div>
 
-              {/* Instructors Section - Right Side */}
               <div className="course-header-right">
-                <div className="instructors-avatars">
-                  {course.instructors && course.instructors.length > 0
-                    ? course.instructors.map((instructor) => (
-                        <img
-                          key={instructor.id}
-                          src={instructor.avatar}
-                          alt="Instructor"
-                          className="avatar"
-                        />
-                      ))
-                    : null}
+                <div className="avatars-and-link">
+                  <div className="instructors-avatars">
+                    {course.instructors && course.instructors.length > 0
+                      ? course.instructors.map((instructor) => (
+                          <img
+                            key={instructor.id}
+                            src={instructor.avatar}
+                            alt="Instructor"
+                            className="avatar"
+                            title="Instructor"
+                          />
+                        ))
+                      : null}
+                  </div>
+                  <a className="show-all-people"onClick={() => setShowPeoplePage(true)}>Show all people</a>
                 </div>
-                <a className="show-all-link" onClick={() => setShowPeopleModal(true)}>
-                  Show all people
-                </a>
                 <div className="created-date-right">
                   Created Date : {course.date}
                 </div>
-                {showPeopleModal && (
-                  <div
-                    style={{
-                      position: "fixed",
-                      top: 0,
-                      left: 0,
-                      right: 0,
-                      bottom: 0,
-                      background: "rgba(0,0,0,0.5)",
-                      display: "flex",
-                      justifyContent: "center",
-                      alignItems: "center",
-                      zIndex: 999,
-                    }}
-                  >
-                    <div
-                      style={{
-                        background: "white",
-                        padding: "24px",
-                        borderRadius: "12px",
-                        width: "400px",
-                      }}
-                    >
-                      <h3 style={{ marginBottom: "16px" }}>All People</h3>
-
-                      {course.instructors?.map((inst) => (
-                        <div key={inst.id} style={{ display: "flex", gap: "12px", marginBottom: "12px" }}>
-                          <img
-                            src={inst.avatar}
-                            style={{ width: "48px", height: "48px", borderRadius: "50%" }}
-                          />
-                          <span>Instructor #{inst.id}</span>
-                        </div>
-                      ))}
-
-                      <button
-                        onClick={() => setShowPeopleModal(false)}
-                        style={{
-                          marginTop: "20px",
-                          padding: "10px 16px",
-                          background: "#1e3a8a",
-                          color: "white",
-                          border: "none",
-                          borderRadius: "8px",
-                          cursor: "pointer",
-                        }}
-                      >
-                        Close
-                      </button>
-                    </div>
-                  </div>
-                )}
               </div>
             </div>
           </div>
@@ -900,10 +995,7 @@ const CourseDetailsView: React.FC<CourseDetailsViewProps> = ({
                 <path d="m21 21-4.35-4.35"></path>
               </svg>
               <input
-                type="text"
-                className="search-input"
-                placeholder="Search batch"
-              />
+              type="text" className="search-input" placeholder="Search batch" value={searchQuery}onChange={(e) => setSearchQuery(e.target.value)}/>
             </div>
             <div className="batch-actions">
               <button 
@@ -911,25 +1003,43 @@ const CourseDetailsView: React.FC<CourseDetailsViewProps> = ({
                 title="Add batch"
                 onClick={() => setShowCreateBatchModal(true)}
               >
-                <Plus width="20" height="20" color="#000000" />
+                <img src={PlusIcon} alt="Add batch" width="20" height="20" />
               </button>
               <button className="action-button" title="Copy">
-                <Copy width="20" height="20" color="#000000" />
+                <img src={CopyIcon} alt="Copy" width="20" height="20" />
               </button>
-              <button className="action-button" title="Filter">
-                <Filter width="20" height="20" color="#000000" />
-              </button>
-              <button className="action-button" title="Delete">
-                <Trash2 width="20" height="20" color="#000000" />
-              </button>
+              <div style={{ position: "relative" }}>
+  <button
+    className="action-button"
+    title="Filter"
+    onClick={() => setShowFilterDropdown(prev => !prev)}
+  >
+    <img src={FilterIcon} alt="Filter" width="20" height="20" />
+  </button>
+    </div>
+
             </div>
           </div>
         </div>
-
         {/* Batch Section - Separate Container */}
         <div className="batch-section">
           <div className="batch-header">
             <h2 className="batch-title">Batches</h2>
+            {selectedStatusFilter && (
+            <span
+              style={{
+                background: "#e0e7ff",
+                color: "#1e3a8a",
+                padding: "4px 10px",
+                borderRadius: "6px",
+                fontSize: "12px",
+                marginLeft: "10px",
+              }}
+            >
+              Filter: {selectedStatusFilter}
+            </span>
+          )}
+
           </div>
 
           {/* Scrollable Table Wrapper */}
@@ -942,74 +1052,235 @@ const CourseDetailsView: React.FC<CourseDetailsViewProps> = ({
                     <th>Batch Name</th>
                     <th>Session Date</th>
                     <th>Time</th>
-                    <th>Status</th>
+                    <th id="status-header-cell" style={{ position: "relative" }}>Status {showFilterDropdown && (
+                    <div
+                      style={{
+                        position: "absolute",
+                        top: "-0%",     // top of the status header cell
+                        left: "0",
+                        background: "white",
+                        border: "1px solid #e5e7eb",
+                        borderRadius: "8px",
+                        width: "180px",
+                        boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
+                        zIndex: 9999
+                      }}
+                    >
+                      <div
+                        className="hover:bg-gray-100 cursor-pointer px-4 py-2"
+                        onClick={() => {
+                          setSelectedStatusFilter("Completed");
+                          setShowFilterDropdown(false);
+                        }}
+                      >
+                        Completed
+                      </div>
+
+                      <div
+                        className="hover:bg-gray-100 cursor-pointer px-4 py-2"
+                        onClick={() => {
+                          setSelectedStatusFilter("In-progress");
+                          setShowFilterDropdown(false);
+                        }}
+                      >
+                        In-progress
+                      </div>
+
+                      <div
+                        className="hover:bg-gray-100 cursor-pointer px-4 py-2"
+                        onClick={() => {
+                          setSelectedStatusFilter("Yet to Start");
+                          setShowFilterDropdown(false);
+                        }}
+                      >
+                        Yet to Start
+                      </div>
+
+                      <div
+                        className="hover:bg-gray-100 cursor-pointer px-4 py-2 text-red-500"
+                        onClick={() => {
+                          setSelectedStatusFilter(null);
+                          setShowFilterDropdown(false);
+                        }}
+                      >
+                        Reset
+                      </div>
+                    </div>
+                  )}
+                  </th>
                     <th>No. of Students</th>
                     <th>Session Link</th>
                     <th>Action</th>
                   </tr>
                 </thead>
                 <tbody className="table-body">
-                  {batches.map((batch, index) => (
+                  {batches
+                  .filter(batch => {
+                    // STATUS FILTER
+                    if (selectedStatusFilter && batch.status.toLowerCase() !== selectedStatusFilter.toLowerCase()) {
+                      return false;
+                    }
+                    // SEARCH FILTER
+                    if (searchQuery.trim() !== "") {
+                      return batch.batchName.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                            batch.batchCode.toLowerCase().includes(searchQuery.toLowerCase());
+                    }
+
+                    return true;
+                  })
+
+                  .map((batch, index) => (
                     <tr key={index}>
-                      <td 
-                        style={{ 
-                          cursor: 'pointer', 
-                          color: '#1e3a8a', 
-                          fontWeight: 500,
-                          textDecoration: 'underline'
-                        }} 
-                        onClick={() => setSelectedBatch(batch)}
-                      >
-                        {batch.batchCode}
-                      </td>
-                      <td>{batch.batchName}</td>
-                      <td>{batch.sessionDate}</td>
-                      <td>{batch.time}</td>
-                      <td>
-                        <span
-                          className={`status-badge ${
-                            batch.status === "Active"
-                              ? "status-active"
-                              : batch.status === "Scheduled"
-                              ? "status-scheduled"
-                              : batch.status === "In-progress"
-                              ? "status-active"
-                              : "status-inactive"
-                          }`}
-                        >
-                          {batch.status}
-                        </span>
-                      </td>
-                      <td>{batch.students}</td>
-                      <td>
-                        <a
-                          href={batch.sessionLink}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="session-link"
-                        >
-                          Link
-                        </a>
-                      </td>
-                      <td>
-                        <div className="action-icons-wrapper">
-                          <button
-                            className="edit-icon-btn"
-                            title="Edit batch"
-                            onClick={() => setEditingBatch(index)}
-                          >
-                            <Edit2 width="18" height="18" />
-                          </button>
-                          <button
-                            className="delete-icon-btn"
-                            title="Delete batch"
-                            onClick={() => handleDeleteBatch(index)}
-                          >
-                            <Trash2 width="18" height="18" />
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
+  {/* Batch Code */}
+  <td>
+    {editingBatch === index ? (
+      <input
+        value={editFormData?.batchCode || ""}
+        onChange={(e) =>
+          setEditFormData({ ...editFormData!, batchCode: e.target.value })
+        }
+        className="edit-input"
+      />
+    ) : (
+      <span
+        style={{
+          cursor: "pointer",
+          color: "#1e3a8a",
+          fontWeight: 500,
+          textDecoration: "underline",
+        }}
+        onClick={() => setSelectedBatch(batch)}
+      >
+        {batch.batchCode}
+      </span>
+    )}
+  </td>
+  
+  {/* Batch Name */}
+  <td>
+    {editingBatch === index ? (
+      <input
+        value={editFormData?.batchName || ""}
+        onChange={(e) =>
+          setEditFormData({ ...editFormData!, batchName: e.target.value })
+        }
+        className="edit-input"
+      />
+    ) : (
+      batch.batchName
+    )}
+  </td>
+
+  {/* Session Date */}
+  <td>
+    {editingBatch === index ? (
+      <input
+        type="date"
+        value={editFormData?.sessionDate || ""}
+        onChange={(e) =>
+          setEditFormData({ ...editFormData!, sessionDate: e.target.value })
+        }
+        className="edit-input"
+      />
+    ) : (
+      batch.sessionDate
+    )}
+  </td>
+
+  {/* Time */}
+  <td>
+    {editingBatch === index ? (
+      <input
+        type="time"
+        value={editFormData?.time || ""}
+        onChange={(e) =>
+          setEditFormData({ ...editFormData!, time: e.target.value })
+        }
+        className="edit-input"
+      />
+    ) : (
+      batch.time
+    )}
+  </td>
+
+  {/* Status */}
+  <td>
+    {editingBatch === index ? (
+      <select
+        value={editFormData?.status || ""}
+        onChange={(e) =>
+          setEditFormData({ ...editFormData!, status: e.target.value })
+        }
+        className="edit-input"
+      >
+        <option>Completed</option>
+        <option>In-progress</option>
+        <option>Yet to Start</option>
+      </select>
+    ) : (
+      <span className="status-badge">{batch.status}</span>
+    )}
+  </td>
+
+  {/* Students count */}
+  <td>{batch.students}</td>
+
+  {/* Session Link */}
+  <td>
+    {editingBatch === index ? (
+      <input
+        value={editFormData?.sessionLink || ""}
+        onChange={(e) =>
+          setEditFormData({ ...editFormData!, sessionLink: e.target.value })
+        }
+        className="edit-input"
+      />
+    ) : (
+      <a href={batch.sessionLink} className="session-link" target="_blank">
+        Link
+      </a>
+    )}
+  </td>
+
+  {/* Action Buttons */}
+  <td>
+    {editingBatch === index ? (
+      <div style={{ display: "flex", gap: "10px" }}>
+        <button className="save-btn" onClick={() => handleSave(index)}>
+          Save
+        </button>
+        <button className="cancel-btn" onClick={() => setEditingBatch(null)}>
+          Cancel
+        </button>
+      </div>
+    ) : (
+      <div className="action-icons-wrapper">
+        <button
+          className="edit-icon-btn"
+          title="Edit batch"
+          onClick={() => {
+            setEditingBatch(index);
+            setEditFormData({ ...batch });
+          }}
+        >
+          <Edit2 width="18" height="18" />
+        </button>
+
+        <button
+          className="delete-icon-btn"
+          title="Delete batch"
+          onClick={() => {
+            setBatchToDelete(index);
+            setShowDeleteConfirm(true);
+          }}
+        >
+          <Trash2 width="18" height="18" />
+        </button>
+      </div>
+    )}
+  </td>
+</tr>
+
                   ))}
                 </tbody>
               </table>
@@ -1020,6 +1291,78 @@ const CourseDetailsView: React.FC<CourseDetailsViewProps> = ({
             </div>
           )}
         </div>
+        {showDeleteConfirm && (
+  <div
+    style={{
+      position: "fixed",
+      top: 0,
+      left: 0,
+      width: "100vw",
+      height: "100vh",
+      background: "rgba(0,0,0,0.3)",
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      zIndex: 99999,
+    }}
+  >
+    <div
+      style={{
+        width: "360px",
+        background: "white",
+        padding: "24px",
+        borderRadius: "12px",
+        boxShadow: "0 4px 20px rgba(0,0,0,0.2)",
+        textAlign: "center",
+        fontFamily: "Mada, sans-serif",
+      }}
+    >
+      <h3 style={{ fontSize: "18px", fontWeight: 600, marginBottom: "16px" }}>
+        Are you sure you want to delete this batch?
+      </h3>
+
+      <div style={{ display: "flex", justifyContent: "space-between", marginTop: "20px" }}>
+        <button
+          onClick={() => {
+            if (batchToDelete !== null) {
+              handleDeleteBatch(batchToDelete);
+            }
+            setShowDeleteConfirm(false);
+          }}
+          style={{
+            width: "45%",
+            padding: "10px 0",
+            background: "#031D4F",
+            color: "white",
+            border: "none",
+            borderRadius: "8px",
+            cursor: "pointer",
+            fontWeight: 600,
+          }}
+        >
+          Yes
+        </button>
+
+        <button
+          onClick={() => setShowDeleteConfirm(false)}
+          style={{
+            width: "45%",
+            padding: "10px 0",
+            background: "#e5e7eb",
+            color: "#000",
+            border: "none",
+            borderRadius: "8px",
+            cursor: "pointer",
+            fontWeight: 600,
+          }}
+        >
+          No
+        </button>
+      </div>
+    </div>
+  </div>
+)}
+
       </div>
 
       {/* Create Batch Modal */}
@@ -1031,38 +1374,30 @@ const CourseDetailsView: React.FC<CourseDetailsViewProps> = ({
     </div>
   );
 };
-
-// Batch Details Component
 interface BatchDetailsViewProps {
   batch: Batch;
   course: Course;
-  onBack: () => void;
   openCreateAssignment: boolean;
   setOpenCreateAssignment: (value: boolean) => void;
 }
 
-const BatchDetailsView: React.FC<BatchDetailsViewProps> = ({ 
-  batch, 
-  course, 
-  onBack,
+const BatchDetailsView: React.FC<BatchDetailsViewProps> = ({
+  batch,
+  course,
   openCreateAssignment,
-  setOpenCreateAssignment 
+  setOpenCreateAssignment,
 }) => {
   const [activeTab, setActiveTab] = useState("Assignments");
   const [selectedAssignment, setSelectedAssignment] = useState<number | null>(null);
+  const [showPeoplePage, setShowPeoplePage] = useState(false);
 
-  // If an assignment is selected, show review details
-if (selectedAssignment !== null) {
-  return (
-    <AssignmentReview 
-      assignmentId={selectedAssignment} 
-      course={course}
-      batch={batch}
-      onBack={() => setSelectedAssignment(null)} 
-    />
-  );
-}
+  // ⭐ REQUIRED — toggle Assignments <-> Review
+  const [viewMode, setViewMode] = useState<"assignments" | "review">("assignments");
 
+  // ⭐ Show All People view
+  if (showPeoplePage) {
+    return <ShowPeopleView onBack={() => setShowPeoplePage(false)} />;
+  }
   return (
     <div style={{ padding: "40px", backgroundColor: "#f9fafb", minHeight: "100vh" }}>
       <style>{`
@@ -1075,7 +1410,7 @@ if (selectedAssignment !== null) {
         }
 
         .course-details-container {
-          width: 762px;
+          width: 1047px;
           background-color: #ffffff;
           border: 1px solid #e5e7eb;
           border-radius: 12px;
@@ -1086,7 +1421,7 @@ if (selectedAssignment !== null) {
         .course-header-card {
           background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
           border-radius: 16px;
-          padding: 32px 32px 32px 32px;
+          padding: 0px 32px 0px 32px;
           margin:0;
           color: white;
           width: 100%;
@@ -1186,52 +1521,59 @@ if (selectedAssignment !== null) {
           display: flex;
           flex-direction: column;
           align-items: flex-end;
-          gap: 12px;
-          min-width: 150px;
+          gap: 8 px;
+          min-width: auto;
           justify-content: flex-start;
+        }
+
+        .avatars-and-link {
+          display: flex;
+          gap: 16px;
+          align-items: center;
+          width: 100%;
         }
 
         .instructors-avatars {
           display: flex;
-          gap: -10px;
+          gap: 16px;
           justify-content: flex-end;
+          align-items: center;
         }
 
         .avatar {
-          width: 40px;
-          height: 40px;
+          width: 31.57px !important;
+          height: 31.57px !important;
           border-radius: 50%;
-          border: 3px solid rgba(255, 255, 255, 0.3);
           object-fit: cover;
-          margin-left: -10px;
         }
 
-        .avatar:first-child {
-          margin-left: 0;
+
+        .avatar:hover {
+          transform: scale(1.1);
         }
 
-        .show-all-link {
+        .show-all-people {
           font-size: 12px;
           color: white;
-          text-decoration: none;
+          text-decoration: underline;
           cursor: pointer;
-          opacity: 0.95;
+          opacity: 0.9;
           transition: opacity 0.2s;
           font-weight: 500;
           white-space: nowrap;
+          margin-top: 8px;
         }
 
-        .show-all-link:hover {
+        .show-all-people:hover {
           opacity: 1;
         }
 
         .created-date-right {
+          color: white !important;
           font-size: 13px;
           font-weight: 600;
-          color: white;
-          text-align: right;
-          white-space: nowrap;
         }
+
 
         .back-link {
           display: inline-flex;
@@ -1255,243 +1597,300 @@ if (selectedAssignment !== null) {
         }
 
         .batch-details-container {
-          width: 762px;
+          width: 1047px;
           background-color: #ffffff;
           border: 1px solid #e5e7eb;
           border-radius: 12px;
           padding: 32px;
           margin-bottom: 24px;
         }
-
-        .tabs-section {
+          .tabs-section {
           display: flex;
-          gap: 24px;
+          gap: 200px; /* spacing like figma */
           border-bottom: 1px solid #e5e7eb;
-          margin-bottom: 24px;
           padding-bottom: 0;
+          margin-bottom: 24px;
         }
 
         .tab-button {
           background: none;
           border: none;
-          padding: 12px 0;
-          font-size: 15px;
+          font-size: 16px;
           font-weight: 500;
-          color: #6b7280;
+          padding: 14px 0;
           cursor: pointer;
-          font-family: 'Mada', sans-serif;
-          transition: all 0.2s;
+          color: #6b7280; /* grey like figma */
           position: relative;
+          transition: all 0.2s;
         }
 
         .tab-button.active {
-          color: #000000;
+          color: #000000; /* active tab black */
+          font-weight: 600;
         }
 
         .tab-button.active::after {
-          content: '';
+          content: "";
           position: absolute;
           bottom: -1px;
           left: 0;
-          right: 0;
+          width: 100%; /* underline full width */
           height: 2px;
-          background-color: #1e3a8a;
+          background-color: #1e3a8a; /* figma blue underline */
         }
 
         .assignment-header-section {
           display: flex;
           justify-content: space-between;
           align-items: center;
-          margin-bottom: 24px;
-          gap: 16px;
+          margin-bottom: 16px;
+          margin-top: 24px;
+          padding: 0 8px;
         }
-          .assignment-header-titles {
-            display: grid;
-            grid-template-columns: 60px 200px 140px 140px 80px;
-          }
-
-          .assignment-table td {
-            padding: 18px 0;
-            border-bottom: 1px solid #e5e7eb;
-          }
-
-          .assignment-table tr {
-            display: grid;
-            grid-template-columns: 60px 200px 140px 140px 80px;
-          }
-
-          .assignment-title-cell {
-            color: #1e3a8a;
-            font-weight: 500;
-            cursor: pointer;
-          }
-
-          .assignment-title-underline {
-            text-decoration: underline;
-            cursor: pointer;
-          }
-
-          .assignment-title-underline:hover {
-            color: #1e40af;
-          }
-
-          .review-arrow {
-            color: #1e3a8a;
-            font-size: 18px;
-            cursor: pointer;
-            font-weight: 600;
-          }
-
-
-        .review-arrow:hover {
-          color: #1e40af;
-          transform: translateX(4px);
-        }
-      `}</style>
-      {/* Course Header */}
-    <div className="course-details-container">
-      <div className="course-header-card">
-         <div className="course-header-content">
-          <div className="course-header-info">
-                  <div>
-                    <p className="course-code-label">Course Code</p>
-                    <h1 className="course-header-title">{course.title}</h1>
-                  </div>
-                  <div className="course-meta-info">
-                    <div className="course-meta-item">
-                      <span className="meta-label">Course Code</span>
-                      <span className="meta-value">{course.courseCode}</span>
-                    </div>
-                  </div>
-                </div>
-         </div>
-      </div>
-    </div>
-
-    {/* Batch Details Container */}
-    <div className="batch-details-container">
-
-      {/* TABS */}
-      <div className="tabs-section">
-        <button
-          className={`tab-button ${activeTab === "Assignments" ? "active" : ""}`}
-          onClick={() => setActiveTab("Assignments")}
-        >
-          Assignments
-        </button>
-
-        <button
-          className={`tab-button ${activeTab === "Mock Interviews" ? "active" : ""}`}
-          onClick={() => setActiveTab("Mock Interviews")}
-        >
-          Mock Interviews
-        </button>
-
-        <button
-        className={`tab-button ${activeTab === "Materials" ? "active" : ""}`}
-        onClick={() => setActiveTab("Materials")}
-      >
-        Materials
-      </button>
-
-
-        <button
-          className={`tab-button ${activeTab === "Feedback" ? "active" : ""}`}
-          onClick={() => setActiveTab("Feedback")}
-        >
-          Feedback
-        </button>
-      </div>
-
-      {/* TAB CONTENT */}
-      {activeTab === "Feedback"? 
-      <FeedbackTab 
-        course={course}
-        batch={batch}
-        onBack={() => setActiveTab("Feedback")}
-        />
-      : null}
-      {activeTab === "Materials" ? (
-        <Materials 
-          course={course}
-          batch={batch}
-          onBack={() => setActiveTab("Materials")}
-        />
-      ) : activeTab === "Mock Interviews" ? (
-        <MockInterviews
-          batchName={batch.batchName}
-          batchCode={batch.batchCode}
-          sessionDate={batch.sessionDate}
-        />
-      ) : activeTab === "Assignments" ? (
-        <>
-          {/* Assignment Header */}
-<div className="assignment-header-section">
-  <div className="assignment-header-titles">
-    <span className="assignment-header-title">Sl No.</span>
-    <span className="assignment-header-title">Assignment</span>
-    <span className="assignment-header-title">Created Date</span>
-    <span className="assignment-header-title">Due Date</span>
-    <span className="assignment-header-title">Review</span>
-  </div>
-
-  <div className="assignment-actions">
-    <button
-      type="button"
-      className="action-icon-btn"
-      onClick={() => setOpenCreateAssignment(true)}
-    >
-      <Plus width="20" height="20" />
-    </button>
-    <button className="action-icon-btn">
-      <Trash2 width="18" height="18" />
-    </button>
-  </div>
-</div>
-
-{/* Assignment Table */}
-<table className="assignment-table">
-  <tbody>
-    {[1, 2, 3, 4, 5].map((num) => (
-      <tr key={num}>
-        <td>{num}</td>
-
-        <td className="assignment-title-cell">
-          <span className="assignment-title-underline">Title</span>
-        </td>
-
-        <td>dd/mm/yyyy</td>
-        <td>dd/mm/yyyy</td>
-
-        <td>
-          <span
-            className="review-arrow"
-            onClick={() => setSelectedAssignment(num)}
-          >
-            →
-          </span>
-        </td>
-      </tr>
-    ))}
-  </tbody>
-</table>
-
-        </>
-      ) : (
-        <div style={{ padding: "40px", textAlign: "center", color: "#6b7280" }}>
-          {activeTab} content coming soon...
-        </div>
-      )}
-    </div>
-
-    {/* Modal */}
-    <CreateAssignmentModal
-      open={openCreateAssignment}
-      onClose={() => setOpenCreateAssignment(false)}
-    />
-    
-  </div>
-);
+        .assignment-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 16px 16px 16px;
+  border-bottom: 1px solid #e5e7eb;
+  margin-bottom: 0;
 }
 
+.assignment-header-titles {
+  display: grid;
+  grid-template-columns: 100px 220px 200px 200px 120px;
+  text-align:center;
+  align-items:center;
+  font-weight: 600;
+  font-size: 14px;
+  color: #000000;
+  gap: 20px;
+}
+
+.assignment-actions-icons {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-left: auto;
+}
+
+.assignment-icons {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+
+.action-icon-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.action-icon-btn:hover {
+  background-color: #f3f4f6;
+}
+
+        .assignment-actions {
+          display: flex;
+          gap: 16px;
+          align-items: center;
+        }
+
+        .assignment-table {
+          width: 100%;
+          border-collapse: collapse;
+          margin-top: 0;
+        }
+
+        .assignment-table tr {
+          display: grid;
+          grid-template-columns: 100px 220px 200px 200px 120px;
+          padding: 20px 16px;
+          border-bottom: 1px solid #e5e7eb;
+          gap: 20px;
+          text-align:center;
+          align-items: center;
+        }
+
+        .assignment-table tr:hover {
+          background-color: #f9fafb;
+        }
+
+        .assignment-table td {
+          padding: 0;
+          font-size: 14px;
+          color: #374151;
+          font-weight: 500;
+          text-align:center;
+        }
+
+        .assignment-title-cell {
+          color: #1e3a8a;
+          font-weight: 500;
+        }
+
+        .assignment-title-underline {
+          text-decoration: underline;
+          cursor: pointer;
+        }
+
+        .review-arrow {
+          font-size: 20px;
+          font-weight: 600;
+          color: #000000;
+          cursor: pointer;
+          display: inline-block;
+        }
+
+        .review-arrow:hover {
+          color: #1e3a8a;
+        }
+          .tab-button:nth-child(5) {
+  display: none;
+}
+
+            .plain-status {
+            font-size: 14px;
+            font-weight: 600;
+            color: white; /* keep white because background is dark */
+          }`}</style>
+      {/* ---------- TOP CARD (remains always) ---------- */}
+      <div className="course-details-container">
+        <div className="course-header-card">
+          <div className="course-header-content">
+            <div className="course-header-left">
+              <h1 className="course-header-title">{course.title}</h1>
+              <p style={{ fontSize: "14px", fontWeight: 600 }}>{batch.batchName}</p>
+              <p style={{ fontSize: "14px", fontWeight: 600 }}>{batch.batchCode}</p>
+            </div>
+
+            <div className="course-header-right">
+              <span className="plain-status">{batch.status}</span>
+
+              <div className="instructors-avatars" style={{ marginTop: "8px" }}>
+                {course.instructors?.map((inst) => (
+                  <img key={inst.id} src={inst.avatar} className="avatar" alt="Instructor" />
+                ))}
+              </div>
+
+              <a
+                className="show-all-people"
+                onClick={() => setShowPeoplePage(true)}
+                style={{ marginTop: "6px" }}
+              >
+                Show all people
+              </a>
+
+              <div className="created-date-right" style={{ marginTop: "6px" }}>
+                Session Date : {batch.sessionDate}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* ---------- MAIN BODY BOX ---------- */}
+      <div className="batch-details-container">
+        {/* ---------- TABS ---------- */}
+        <div className="tabs-section">
+          {["Assignments", "Mock Interviews", "Materials", "Feedback"].map((tab) => (
+            <button
+              key={tab}
+              className={`tab-button ${activeTab === tab ? "active" : ""}`}
+              onClick={() => {
+                setActiveTab(tab);
+                setViewMode("assignments"); // reset when switching tabs
+              }}
+            >
+              {tab}
+            </button>
+          ))}
+        </div>
+        {viewMode === "review" ? (
+          <AssignmentReview
+            assignmentId={selectedAssignment!}
+            course={course}
+            batch={batch}
+            onBack={() => {
+              setSelectedAssignment(null);
+              setViewMode("assignments");
+            }}
+          />
+        ) : activeTab === "Assignments" ? (
+          <>
+            {/* ICON ROW */}
+            <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: "12px" }}>
+              <button
+                type="button"
+                className="action-icon-btn"
+                onClick={() => setOpenCreateAssignment(true)}
+              >
+                <Plus width="20" height="20" />
+              </button>
+
+              <button className="action-icon-btn">
+                <Trash2 width="18" height="18" />
+              </button>
+            </div>
+
+            {/* HEADER ROW */}
+            <div className="assignment-header-row">
+              <div className="assignment-header-titles">
+                <span>Sl No.</span>
+                <span>Assignment</span>
+                <span>Created Date</span>
+                <span>Due Date</span>
+                <span>Review</span>
+              </div>
+            </div>
+
+            {/* TABLE */}
+            <table className="assignment-table">
+              <tbody>
+                {[1, 2, 3, 4, 5].map((num) => (
+                  <tr key={num}>
+                    <td>{num}</td>
+
+                    <td className="assignment-title-cell">
+                      <span className="assignment-title-underline">Title</span>
+                    </td>
+
+                    <td>dd/mm/yyyy</td>
+                    <td>dd/mm/yyyy</td>
+
+                    <td>
+                      <span
+                        className="review-arrow"
+                        onClick={() => {
+                          setSelectedAssignment(num);
+                          setViewMode("review");
+                        }}
+                      >
+                        →
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </>
+        ) : activeTab === "Mock Interviews" ? (
+          <MockInterviews batchName={batch.batchName} batchCode={batch.batchCode} sessionDate={batch.sessionDate} />
+        ) : activeTab === "Materials" ? (
+          <Materials course={course} batch={batch} />
+        ) : (
+          <FeedbackTab course={course} batch={batch} />
+        )}
+      </div>
+
+      {/* MODAL */}
+      <CreateAssignmentModal open={openCreateAssignment} onClose={() => setOpenCreateAssignment(false)} />
+    </div>
+  );
+};
 export default MyCourses;
