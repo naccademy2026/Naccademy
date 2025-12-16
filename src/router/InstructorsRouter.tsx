@@ -11,6 +11,7 @@ import InstructorSidebar from "../components/layout/default_Sidebar/InstructorSi
 // Pages
 // =====================
 import InstructorHome from "../pages/Instructors/InstructorHome";
+import MyCourses  from "../pages/Instructors/MyCourses/MyCourses";
 import InstructorAttendance from "../pages/Instructors/InstructorAttend/InstructorAttendance";
 import CourseAttendanceDetail from "../pages/Instructors/InstructorAttend/CourseAttendanceDetail";
 import InstructProfilePage from "../pages/Instructors/ProfilePage";
@@ -61,7 +62,9 @@ const InstructorRouter: React.FC = () => {
               path="attendance"
               element={<InstructorAttendance />}
             />
-
+            <Route path="courses" element={<MyCourses onViewMore={function (): void {
+              throw new Error("Function not implemented.");
+            } }/>} />
             {/* PROFILE */}
             <Route
               path="profile"
