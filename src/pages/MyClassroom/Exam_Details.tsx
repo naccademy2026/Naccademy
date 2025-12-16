@@ -22,7 +22,7 @@ interface ExamDetailsProps {
   onBack?: () => void;
 }
 
-const Exam_Details: React.FC<ExamDetailsProps> = ({ assignmentId, onBack }) => {
+const Exam_Details: React.FC<ExamDetailsProps> = ({ assignmentId}) => {
   const [data, setData] = useState<{ assignments: AssignmentData[] } | null>(
     null
   );

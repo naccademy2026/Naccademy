@@ -17,7 +17,7 @@ interface ClassroomPeopleProps {
   onBack?: () => void;
 }
 
-const ClassroomPeople: React.FC<ClassroomPeopleProps> = ({ moduleId, onBack }) => {
+const ClassroomPeople: React.FC<ClassroomPeopleProps> = ({ moduleId }) => {
   const [peopleData, setPeopleData] = useState<PeopleData | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -39,14 +39,6 @@ const ClassroomPeople: React.FC<ClassroomPeopleProps> = ({ moduleId, onBack }) =
     } catch (error) {
       console.error("Failed to fetch people data:", error);
       setLoading(false);
-    }
-  };
-
-  const handleBack = () => {
-    if (onBack) {
-      onBack();
-    } else {
-      window.history.back();
     }
   };
 

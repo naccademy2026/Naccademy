@@ -31,7 +31,6 @@ interface ClassFeedProps {
 
 const ClassFeed: React.FC<ClassFeedProps> = ({
   moduleId,
-  onBack,
   onShowPeople,
   onProjectClick,
   onExamClick,
