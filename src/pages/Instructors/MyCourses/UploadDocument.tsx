@@ -16,7 +16,7 @@ const UploadDocument: React.FC<UploadDocumentProps> = ({
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [uploadProgress, setUploadProgress] = useState(0);
-  const [isDragging, setIsDragging] = useState(false);
+  const [, setIsDragging] = useState(false);
   useEffect(() => {
   if (isOpen) {
     const timer = setTimeout(() => {
@@ -54,6 +54,7 @@ const UploadDocument: React.FC<UploadDocumentProps> = ({
   };
 
   const handleDragLeave = () => setIsDragging(false);
+
 
   const simulateUploadProgress = () => {
     setUploadProgress(0);

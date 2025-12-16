@@ -7,7 +7,7 @@ const ShowPeopleView: React.FC<{ onBack: () => void }> = ({ onBack }) => {
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Mada:wght@400;500;600;700&display=swap');
         .container {
-          width: 1047px;
+          width: 1165px;
           margin: auto;
           font-family: 'Mada', sans-serif;
           padding-left: -40px;
@@ -15,7 +15,7 @@ const ShowPeopleView: React.FC<{ onBack: () => void }> = ({ onBack }) => {
         }
 
         .section-header {
-          width: 1047px;
+          width: 1165px;
           height: 67px;
           background: white;
           border: 1px solid #e5e7eb;
@@ -30,7 +30,7 @@ const ShowPeopleView: React.FC<{ onBack: () => void }> = ({ onBack }) => {
         }
 
         .list-container {
-          width: 1047px;
+          width: 1165px;
           background: white;
           border: 1px solid #e5e7eb;
           border-radius: 8px;

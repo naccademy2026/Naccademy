@@ -1,5 +1,6 @@
-import React, { useState } from "react";
-import { Edit2, Trash2, ChevronRight, Plus, Copy, Filter } from "lucide-react";
+import React, { useState, useEffect } from "react";
+import { useLocation } from "react-router-dom";
+import { Edit2, Trash2, ChevronRight, Plus } from "lucide-react";
 import { coursesData } from "../../../data/data";
 import CreateBatchModal from "./CreateBatchModal";
 import CreateAssignmentModal from "./CreateAssignmentModal";
@@ -32,13 +33,37 @@ interface Course {
   batches?: Batch[];
   instructors?: Array<{ id: string; avatar: string }>;
 }
+
+interface Assignment {
+  id: number;
+  title: string;
+  description: string;
+  createdDate: string;
+  dueDate: string;
+  attachedFiles: File[];
+}
+
 interface MyCoursesProps {
   onViewMore: (course: Course) => void;
 }
 
 const MyCourses: React.FC<MyCoursesProps> = ({ onViewMore }) => {
+  const location = useLocation();
   const [selectedCourse, setSelectedCourse] = useState<Course | null>(null);
   const [openCreateAssignment, setOpenCreateAssignment] = useState(false);
+  const [initialStatusFilter, setInitialStatusFilter] = useState<string | null>(null);
+
+  // Check if we came from Explore more with a status filter
+  useEffect(() => {
+    if (location.state && (location.state as any).statusFilter) {
+      const statusFilter = (location.state as any).statusFilter;
+      setInitialStatusFilter(statusFilter);
+      // Select the first course to show batch details
+      if (coursesData && coursesData.length > 0) {
+        setSelectedCourse(coursesData[0]);
+      }
+    }
+  }, [location.state]);
   const handleViewMore = (course: Course) => {
     setSelectedCourse(course);
     onViewMore(course);
@@ -56,6 +81,7 @@ const MyCourses: React.FC<MyCoursesProps> = ({ onViewMore }) => {
         onBack={handleBack}
         openCreateAssignment={openCreateAssignment}
         setOpenCreateAssignment={setOpenCreateAssignment}
+        initialStatusFilter={initialStatusFilter}
       />
     );
   }
@@ -151,7 +177,7 @@ const MyCourses: React.FC<MyCoursesProps> = ({ onViewMore }) => {
         }
 
         .my-courses-wrapper {
-          width: 1047px;
+          width: 1165px;
           background-color: #ffffff;
           border: 1px solid #e5e7eb;
           border-radius: 12px;
@@ -386,21 +412,22 @@ interface CourseDetailsViewProps {
   onBack: () => void;
   openCreateAssignment: boolean;
   setOpenCreateAssignment: (value: boolean) => void;
+  initialStatusFilter?: string | null;
 }
 
 const CourseDetailsView: React.FC<CourseDetailsViewProps> = ({ 
   course, 
   onBack,
   openCreateAssignment,
-  setOpenCreateAssignment 
+  setOpenCreateAssignment,
+  initialStatusFilter
 }) => {
-  const [showPeopleModal, setShowPeopleModal] = useState(false);
   const [showCreateBatchModal, setShowCreateBatchModal] = useState(false);
   const [batches, setBatches] = useState(course.batches || []);
   const [editingBatch, setEditingBatch] = useState<number | null>(null);
   const [selectedBatch, setSelectedBatch] = useState<Batch | null>(null);
   const [showFilterDropdown, setShowFilterDropdown] = useState(false);
-  const [selectedStatusFilter, setSelectedStatusFilter] = useState<string | null>(null);
+  const [selectedStatusFilter, setSelectedStatusFilter] = useState<string | null>(initialStatusFilter || null);
   const [showPeoplePage, setShowPeoplePage] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
@@ -450,7 +477,6 @@ const CourseDetailsView: React.FC<CourseDetailsViewProps> = ({
       <BatchDetailsView 
         batch={selectedBatch} 
         course={course} 
-        onBack={() => setSelectedBatch(null)}
         openCreateAssignment={openCreateAssignment}
         setOpenCreateAssignment={setOpenCreateAssignment}
       />
@@ -469,7 +495,7 @@ const CourseDetailsView: React.FC<CourseDetailsViewProps> = ({
         }
 
         .course-details-container {
-          width: 1047px;
+          width: 1165px;
           background-color: #ffffff;
           border: 1px solid #e5e7eb;
           border-radius: 12px;
@@ -613,7 +639,7 @@ const CourseDetailsView: React.FC<CourseDetailsViewProps> = ({
           align-items: flex-end;
           gap: 8px;
           min-width: auto;
-          margin-right:-290px;
+          margin-right:-425px;
           justify-content: flex-start;
         }
 
@@ -679,7 +705,7 @@ const CourseDetailsView: React.FC<CourseDetailsViewProps> = ({
           border-radius: 12px;
           padding: 12px 20px 12px 20px;
           margin-bottom: 24px;
-          width: 1047px;
+          width: 1165px;
           margin-left: 0;
           box-sizing: border-box;
           height:67px;
@@ -726,7 +752,7 @@ const CourseDetailsView: React.FC<CourseDetailsViewProps> = ({
           border: 1px solid #e5e7eb;
           border-radius: 12px;
           padding: 32px;
-          width: 1047px;
+          width: 1165px;
           margin-left: 0;
           overflow: hidden;
           box-sizing: border-box;
@@ -1390,6 +1416,8 @@ const BatchDetailsView: React.FC<BatchDetailsViewProps> = ({
   const [activeTab, setActiveTab] = useState("Assignments");
   const [selectedAssignment, setSelectedAssignment] = useState<number | null>(null);
   const [showPeoplePage, setShowPeoplePage] = useState(false);
+  const [assignments, setAssignments] = useState<Assignment[]>([]);
+  const [selectedAssignmentDetail, setSelectedAssignmentDetail] = useState<Assignment | null>(null);
 
   // ⭐ REQUIRED — toggle Assignments <-> Review
   const [viewMode, setViewMode] = useState<"assignments" | "review">("assignments");
@@ -1410,7 +1438,7 @@ const BatchDetailsView: React.FC<BatchDetailsViewProps> = ({
         }
 
         .course-details-container {
-          width: 1047px;
+          width: 1165px;
           background-color: #ffffff;
           border: 1px solid #e5e7eb;
           border-radius: 12px;
@@ -1597,7 +1625,7 @@ const BatchDetailsView: React.FC<BatchDetailsViewProps> = ({
         }
 
         .batch-details-container {
-          width: 1047px;
+          width: 1165px;
           background-color: #ffffff;
           border: 1px solid #e5e7eb;
           border-radius: 12px;
@@ -1852,44 +1880,290 @@ const BatchDetailsView: React.FC<BatchDetailsViewProps> = ({
             {/* TABLE */}
             <table className="assignment-table">
               <tbody>
-                {[1, 2, 3, 4, 5].map((num) => (
-                  <tr key={num}>
-                    <td>{num}</td>
+                {assignments.length > 0 ? (
+                  assignments.map((assignment, index) => (
+                    <tr key={assignment.id}>
+                      <td>{index + 1}</td>
 
-                    <td className="assignment-title-cell">
-                      <span className="assignment-title-underline">Title</span>
-                    </td>
+                      <td className="assignment-title-cell">
+                        <span 
+                          className="assignment-title-underline"
+                          onClick={() => setSelectedAssignmentDetail(assignment)}
+                          style={{ cursor: "pointer" }}
+                        >
+                          {assignment.title}
+                        </span>
+                      </td>
 
-                    <td>dd/mm/yyyy</td>
-                    <td>dd/mm/yyyy</td>
+                      <td>{assignment.createdDate}</td>
+                      <td>{assignment.dueDate}</td>
 
-                    <td>
-                      <span
-                        className="review-arrow"
-                        onClick={() => {
-                          setSelectedAssignment(num);
-                          setViewMode("review");
-                        }}
-                      >
-                        →
-                      </span>
+                      <td>
+                        <span
+                          className="review-arrow"
+                          onClick={() => {
+                            setSelectedAssignment(assignment.id);
+                            setViewMode("review");
+                          }}
+                        >
+                          →
+                        </span>
+                      </td>
+                    </tr>
+                  ))
+                ) : (
+                  <tr>
+                    <td colSpan={5} style={{ textAlign: "center", padding: "20px", color: "#9ca3af" }}>
+                      No assignments yet. Create one to get started.
                     </td>
                   </tr>
-                ))}
+                )}
               </tbody>
             </table>
           </>
         ) : activeTab === "Mock Interviews" ? (
           <MockInterviews batchName={batch.batchName} batchCode={batch.batchCode} sessionDate={batch.sessionDate} />
         ) : activeTab === "Materials" ? (
-          <Materials course={course} batch={batch} />
+          <Materials course={course} batch={batch} onBack={() => setActiveTab("Assignments")} />
         ) : (
-          <FeedbackTab course={course} batch={batch} />
+          <FeedbackTab />
         )}
       </div>
 
+      {/* ASSIGNMENT DETAIL MODAL */}
+      {selectedAssignmentDetail && (
+        <div
+          style={{
+            position: "fixed",
+            inset: 0,
+            background: "rgba(0,0,0,0.45)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            zIndex: 1200,
+          }}
+          onClick={() => setSelectedAssignmentDetail(null)}
+        >
+          <div
+            style={{
+              width: "700px",
+              maxWidth: "95%",
+              background: "#ffffff",
+              borderRadius: "14px",
+              padding: "28px 32px 24px",
+              boxSizing: "border-box",
+              maxHeight: "90vh",
+              overflowY: "auto",
+              position: "relative",
+            }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Header */}
+            <div style={{ textAlign: "center", marginBottom: "24px" }}>
+              <h2 style={{ fontSize: "24px", fontWeight: "600", color: "#001f5b", margin: 0 }}>
+                Assignment Details
+              </h2>
+            </div>
+
+            {/* Close Button */}
+            <button
+              onClick={() => setSelectedAssignmentDetail(null)}
+              style={{
+                position: "absolute",
+                top: "12px",
+                right: "12px",
+                background: "none",
+                border: "none",
+                fontSize: "24px",
+                cursor: "pointer",
+                color: "#6b7280",
+              }}
+            >
+              ×
+            </button>
+
+            {/* Content */}
+            <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+              {/* Title */}
+              <div>
+                <label style={{ fontSize: "14px", fontWeight: "500", color: "#1f2937", marginBottom: "8px", display: "block" }}>
+                  Title
+                </label>
+                <div
+                  style={{
+                    padding: "10px 12px",
+                    background: "#f9fafb",
+                    border: "1px solid #d3d6e0",
+                    borderRadius: "8px",
+                    fontSize: "14px",
+                    color: "#000000",
+                  }}
+                >
+                  {selectedAssignmentDetail.title}
+                </div>
+              </div>
+
+              {/* Created Date */}
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px" }}>
+                <div>
+                  <label style={{ fontSize: "14px", fontWeight: "500", color: "#1f2937", marginBottom: "8px", display: "block" }}>
+                    Created Date
+                  </label>
+                  <div
+                    style={{
+                      padding: "10px 12px",
+                      background: "#f9fafb",
+                      border: "1px solid #d3d6e0",
+                      borderRadius: "8px",
+                      fontSize: "14px",
+                      color: "#000000",
+                    }}
+                  >
+                    {selectedAssignmentDetail.createdDate}
+                  </div>
+                </div>
+
+                {/* Due Date */}
+                <div>
+                  <label style={{ fontSize: "14px", fontWeight: "500", color: "#1f2937", marginBottom: "8px", display: "block" }}>
+                    Due Date
+                  </label>
+                  <div
+                    style={{
+                      padding: "10px 12px",
+                      background: "#f9fafb",
+                      border: "1px solid #d3d6e0",
+                      borderRadius: "8px",
+                      fontSize: "14px",
+                      color: "#000000",
+                    }}
+                  >
+                    {selectedAssignmentDetail.dueDate}
+                  </div>
+                </div>
+              </div>
+
+              {/* Description */}
+              <div>
+                <label style={{ fontSize: "14px", fontWeight: "500", color: "#1f2937", marginBottom: "8px", display: "block" }}>
+                  Description
+                </label>
+                <div
+                  style={{
+                    minHeight: "120px",
+                    padding: "12px",
+                    background: "#f9fafb",
+                    border: "1px solid #d3d6e0",
+                    borderRadius: "8px",
+                    fontSize: "14px",
+                    color: "#374151",
+                    lineHeight: "1.6",
+                  }}
+                  dangerouslySetInnerHTML={{ __html: selectedAssignmentDetail.description }}
+                />
+              </div>
+
+              {/* Attached Files */}
+              {selectedAssignmentDetail.attachedFiles.length > 0 && (
+                <div
+                  style={{
+                    border: "1px solid #d3d6e0",
+                    borderRadius: "8px",
+                    padding: "12px",
+                    background: "#f9fafb",
+                  }}
+                >
+                  <label style={{ fontSize: "14px", fontWeight: "500", color: "#1f2937", marginBottom: "12px", display: "block" }}>
+                    Attached Files ({selectedAssignmentDetail.attachedFiles.length})
+                  </label>
+                  <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+                    {selectedAssignmentDetail.attachedFiles.map((file, index) => (
+                      <div
+                        key={index}
+                        style={{
+                          display: "flex",
+                          justifyContent: "space-between",
+                          alignItems: "center",
+                          padding: "10px 12px",
+                          background: "#ffffff",
+                          borderRadius: "6px",
+                          border: "1px solid #e5e7eb",
+                        }}
+                      >
+                        <div style={{ flex: 1 }}>
+                          <div style={{ fontSize: "14px", fontWeight: "500", color: "#1f2937" }}>
+                            {file.name}
+                          </div>
+                          <div style={{ fontSize: "12px", color: "#9ca3af", marginTop: "4px" }}>
+                            {(file.size / 1024).toFixed(2)} KB
+                          </div>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const fileURL = URL.createObjectURL(file);
+                            window.open(fileURL, "_blank");
+                          }}
+                          style={{
+                            padding: "6px 12px",
+                            fontSize: "12px",
+                            backgroundColor: "#001f5b",
+                            color: "#ffffff",
+                            border: "none",
+                            borderRadius: "4px",
+                            cursor: "pointer",
+                            fontFamily: "inherit",
+                            whiteSpace: "nowrap",
+                          }}
+                        >
+                          View
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Close Button */}
+              <button
+                onClick={() => setSelectedAssignmentDetail(null)}
+                style={{
+                  width: "100%",
+                  padding: "10px 0",
+                  background: "#001f5b",
+                  color: "#ffffff",
+                  border: "none",
+                  borderRadius: "6px",
+                  fontSize: "14px",
+                  fontWeight: "500",
+                  cursor: "pointer",
+                  fontFamily: "inherit",
+                  marginTop: "8px",
+                }}
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* MODAL */}
-      <CreateAssignmentModal open={openCreateAssignment} onClose={() => setOpenCreateAssignment(false)} />
+      <CreateAssignmentModal 
+        open={openCreateAssignment} 
+        onClose={() => setOpenCreateAssignment(false)}
+        onSubmit={(assignmentData) => {
+          const newAssignment: Assignment = {
+            id: assignments.length + 1,
+            title: assignmentData.title,
+            description: assignmentData.description,
+            createdDate: assignmentData.createdDate,
+            dueDate: assignmentData.dueDate,
+            attachedFiles: assignmentData.attachedFiles,
+          };
+          setAssignments([...assignments, newAssignment]);
+        }}
+      />
     </div>
   );
 };

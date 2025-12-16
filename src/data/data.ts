@@ -315,13 +315,14 @@ export const mockFeedbackData: Record<string | number, { comments: string; score
   },
 };
 // Import LOCAL IMAGES
-import HomeCarouselImg from "../assets/images/image_HomeCarousel.svg";
+import HomeCarouselImg from "../assets/images/image_homepage.png";
 import AttendanceImg from "../assets/images/image_AttendenceInstr.svg";
 
 // ================= SLIDER IMAGES =================
 export const sliderImages = [
   HomeCarouselImg,
   "https://images.pexels.com/photos/1181263/pexels-photo-1181263.jpeg",
+  "https://images.pexels.com/photos/3184632/pexels-photo-3184632.jpeg",
   "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
 ];
 
@@ -330,23 +331,34 @@ export const ongoingBatches = [
   {
     id: 1,
     mode: "ONLINE",
+    batchCode: "JAVA001",
     title: "JAVA",
-    time: "00:00 AM/PM",
+    time: "10:00 AM",
     image: HomeCarouselImg,   // local image
   },
   {
     id: 2,
     mode: "OFFLINE",
+    batchCode: "ST001",
     title: "Software Testing",
-    time: "00:00 AM/PM",
+    time: "02:00 PM",
     image: "https://images.pexels.com/photos/3184632/pexels-photo-3184632.jpeg",
   },
   {
     id: 3,
     mode: "ONLINE",
+    batchCode: "AJ001",
     title: "Automation with Java",
-    time: "00:00 AM/PM",
+    time: "03:00 PM",
     image: "https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg",
+  },
+  {
+    id: 4,
+    mode: "ONLINE",
+    batchCode: "PY001",
+    title: "Python Basics",
+    time: "11:00 AM",
+    image: "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
   },
 ];
 
@@ -355,6 +367,7 @@ export const upcomingBatches = [
   {
     id: 1,
     mode: "OFFLINE",
+    batchCode: "SEL001",
     title: "Selenium",
     date: "12 Dec, 2025",
     image: "https://images.pexels.com/photos/5380664/pexels-photo-5380664.jpeg",
@@ -362,16 +375,26 @@ export const upcomingBatches = [
   {
     id: 2,
     mode: "OFFLINE",
-    title: "Selenium",
-    date: "12 Dec, 2025",
+    batchCode: "SEL002",
+    title: "Selenium Advanced",
+    date: "15 Dec, 2025",
     image: "https://images.pexels.com/photos/3861958/pexels-photo-3861958.jpeg",
   },
   {
     id: 3,
     mode: "ONLINE",
+    batchCode: "PA001",
     title: "Python Automation",
-    date: "12 Dec, 2025",
+    date: "18 Dec, 2025",
     image: "https://images.pexels.com/photos/3184651/pexels-photo-3184651.jpeg",
+  },
+  {
+    id: 4,
+    mode: "ONLINE",
+    batchCode: "REACT001",
+    title: "React.js Masterclass",
+    date: "20 Dec, 2025",
+    image: "https://images.pexels.com/photos/3184664/pexels-photo-3184664.jpeg",
   },
 ];
 

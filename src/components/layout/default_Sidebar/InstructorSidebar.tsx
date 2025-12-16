@@ -115,7 +115,7 @@ const InstructorSidebar: React.FC<InstructorSidebarProps> = ({
         }
 
         .back-button:hover {
-          color: #111827;
+          color: #374151;
         }
 
         .menu-container {
@@ -172,9 +172,7 @@ const InstructorSidebar: React.FC<InstructorSidebarProps> = ({
 
       <div className="sidebar-wrapper">
         {/* Back Button */}
-        <button className="back-button" style={{ fontSize: "30px" }} onClick={() => navigate("/instructor/home")}>
-          ← <span>nAcademy</span>
-        </button>
+        <button className="back-button" style={{ fontSize: "30px" }} onClick={() => navigate(-1)}>← <span>nAcademy</span></button>
 
         {/* Menu Items */}
         <nav className="menu-container">

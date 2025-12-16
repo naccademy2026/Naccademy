@@ -17,7 +17,7 @@ const MockInterviews: React.FC<MockInterviewsProps> = () => {
   const [activeTab, setActiveTab] = useState<"Scheduled" | "Completed">("Scheduled");
   const [showScheduleModal, setShowScheduleModal] = useState(false);
   const [openMenuId, setOpenMenuId] = useState<string | number | null>(null);
-  const [editInterview, setEditInterview] = useState<any>(null);
+  const [, setEditInterview] = useState<any>(null);
   const [openFeedbackModal, setOpenFeedbackModal] = useState(false);
   const [feedbackInterviewId, setFeedbackInterviewId] = useState<string | number | null>(null);
 
@@ -490,7 +490,7 @@ const MockInterviews: React.FC<MockInterviewsProps> = () => {
 
                       <div className="people-wrapper">
                         <img src={Peopleicons} className="people-icon" />
-                        <span>{interview.peopleCount ?? 2}</span>
+                        <span>2</span>
                       </div>
 
                       <div className="interview-mode">Mode: {interview.mode}</div>
@@ -551,7 +551,7 @@ const MockInterviews: React.FC<MockInterviewsProps> = () => {
 
                         <div className="people-wrapper" title="People">
                           <img src={Peopleicons} className="people-icon" />
-                          <span>{interview.peopleCount ?? 2}</span>
+                          <span>2</span>
                         </div>
 
                         <div className="interview-mode">Mode: {interview.mode}</div>
@@ -636,7 +636,7 @@ const MockInterviews: React.FC<MockInterviewsProps> = () => {
           <AddCommentModal
             isOpen={openFeedbackModal}
             onClose={() => setOpenFeedbackModal(false)}
-            interviewId={feedbackInterviewId}
+            interviewId={feedbackInterviewId || undefined}
             isFeedback={feedbackInterviewId !== null}
             onSave={(data) => {
               console.log("Saved feedback for interview:", feedbackInterviewId, data);
@@ -649,7 +649,6 @@ const MockInterviews: React.FC<MockInterviewsProps> = () => {
         {/* Schedule Interview Modal (create / edit) */}
         {showScheduleModal && (
           <ScheduleInterview
-            existingData={editInterview}
             onClose={() => {
               setShowScheduleModal(false);
               setEditInterview(null);
