@@ -1,6 +1,7 @@
 // data.js
 // import instructorProfileImage from '../assets/images/i.jpg';
 
+
 export const coursesData = [
   {
     id: 1,
@@ -233,5 +234,152 @@ export const peopleData = {
       avatar: null
     }
   ]
+};
+export const assignmentBatchCode = "BATCH-101"; 
+export const getTodayDate = () => {
+  const today = new Date();
+  const dd = String(today.getDate()).padStart(2, "0");
+  const mm = String(today.getMonth() + 1).padStart(2, "0");
+  const yyyy = today.getFullYear();
+  return `${dd}/${mm}/${yyyy}`;
+};
+export const scheduledInterviews = [
+    {
+      id: 1,
+      date: "1 Dec, 2025",
+      time: "11 AM",
+      interviewee: "Anil",
+      rating: 2,
+      mode: "Online",
+      link: "https://meet.google.com/abc-defg-hij"
+    },
+    {
+      id: 2,
+      date: "5 Dec, 2025",
+      time: "2 PM",
+      interviewee: "Anil",
+      rating: 3,
+      mode: "Online",
+      link: "https://meet.google.com/abc-defg-hij"
+    }
+  ];
+
+  export const completedInterviews = [
+    {
+      id: 1,
+      date: "1 Dec, 2025",
+      time: "10 AM",
+      interviewee: "Anil",
+      rating: 2,
+      mode: "Online",
+      link: "https://meet.google.com/abc-defg-hij",
+      status: "Attended"
+    },
+    {
+      id: 2,
+      date: "5 Dec, 2025",
+      time: "2 PM",
+      interviewee: "Anil",
+      rating: 3,
+      mode: "Online",
+      link: "https://meet.google.com/abc-defg-hij",
+      status: "Not-Attended"
+    }
+  ];
+
+  export const stats = {
+    scheduled: 12,
+    taken: 10,
+    notTaken: 2
+  };
+export const mockFeedbackData: Record<string | number, { comments: string; score: number }> = {
+  1: {
+    comments: "Clear communication and good confidence.\nNeeds slight improvement in structuring responses.",
+    score: 8,
+  },
+  2: {
+    comments: "Excellent problem-solving skills.\nGood technical knowledge demonstrated.",
+    score: 9,
+  },
+  3: {
+    comments: "Good understanding of concepts.\nNeeds more practice with edge cases.",
+    score: 7,
+  },
+  4: {
+    comments: "Outstanding performance.\nVery confident and articulate.",
+    score: 10,
+  },
+  5: {
+    comments: "Needs improvement in communication.\nTechnical skills are average.",
+    score: 5,
+  },
+};
+// Import LOCAL IMAGES
+import HomeCarouselImg from "../assets/images/image_HomeCarousel.svg";
+import AttendanceImg from "../assets/images/image_AttendenceInstr.svg";
+
+// ================= SLIDER IMAGES =================
+export const sliderImages = [
+  HomeCarouselImg,
+  "https://images.pexels.com/photos/1181263/pexels-photo-1181263.jpeg",
+  "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
+];
+
+// ================= ONGOING BATCHES =================
+export const ongoingBatches = [
+  {
+    id: 1,
+    mode: "ONLINE",
+    title: "JAVA",
+    time: "00:00 AM/PM",
+    image: HomeCarouselImg,   // local image
+  },
+  {
+    id: 2,
+    mode: "OFFLINE",
+    title: "Software Testing",
+    time: "00:00 AM/PM",
+    image: "https://images.pexels.com/photos/3184632/pexels-photo-3184632.jpeg",
+  },
+  {
+    id: 3,
+    mode: "ONLINE",
+    title: "Automation with Java",
+    time: "00:00 AM/PM",
+    image: "https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg",
+  },
+];
+
+// ================= UPCOMING BATCHES =================
+export const upcomingBatches = [
+  {
+    id: 1,
+    mode: "OFFLINE",
+    title: "Selenium",
+    date: "12 Dec, 2025",
+    image: "https://images.pexels.com/photos/5380664/pexels-photo-5380664.jpeg",
+  },
+  {
+    id: 2,
+    mode: "OFFLINE",
+    title: "Selenium",
+    date: "12 Dec, 2025",
+    image: "https://images.pexels.com/photos/3861958/pexels-photo-3861958.jpeg",
+  },
+  {
+    id: 3,
+    mode: "ONLINE",
+    title: "Python Automation",
+    date: "12 Dec, 2025",
+    image: "https://images.pexels.com/photos/3184651/pexels-photo-3184651.jpeg",
+  },
+];
+
+// ================= ATTENDANCE DATA =================
+export const AttendanceData = {
+  title: "Ongoing Batch",
+  batchCode: "Batch Code",
+  date: "5 Dec, 2025 (00:00 AM/PM)",
+  image: AttendanceImg,
 };
 

@@ -1,21 +1,32 @@
-import React, { useState } from "react";
+import React from "react";
 import { X } from "lucide-react";
 import UploadIllustration from "../../../assets/images/image_Upload.svg";
+import {useState, useEffect, useRef } from "react";
 
 interface UploadDocumentProps {
   isOpen: boolean;
   onClose: () => void;
   onUpload: (file: File) => void;
 }
-
 const UploadDocument: React.FC<UploadDocumentProps> = ({
   isOpen,
   onClose,
   onUpload,
 }) => {
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [uploadProgress, setUploadProgress] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
+  useEffect(() => {
+  if (isOpen) {
+    const timer = setTimeout(() => {
+      fileInputRef.current?.click();
+    }, 300);
+
+    return () => clearTimeout(timer);
+  }
+}, [isOpen]);
+
 
   if (!isOpen) return null;
 
@@ -215,9 +226,9 @@ const UploadDocument: React.FC<UploadDocumentProps> = ({
             >
               <img src={UploadIllustration} className="upload-illustration" />
             </div>
-
             <input
-              id="file-input"
+              id="upload-file-input"
+              ref={fileInputRef}
               type="file"
               style={{ display: "none" }}
               onChange={handleFileSelect}
