@@ -1,4 +1,5 @@
 import type { FC } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import NQALogo from '../../../assets/images/NQALogo.svg';
 import searchIconSrc from '../../../assets/icons/state_GreySearchIcon.svg';
 import notificationIconSrc from '../../../assets/icons/state_Notification.svg';
