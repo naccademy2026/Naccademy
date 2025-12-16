@@ -1,54 +1,36 @@
-// File: src/pages/Instructors/InstructorAttend/InstructorAttendance.tsx
-
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
+import { attendanceData } from "../../../data/data";
 
-import imgTesting from "/src/assets/images/image_java.svg";
-import imgSql from "/src/assets/images/image_SDET.svg";
-
+/* -----------------------------------------------------
+   TYPES
+----------------------------------------------------- */
 interface Course {
   title: string;
-  img: string;
+  image: string;
   date: string;
   code: string;
 }
 
-// Format: 22 - Aug - 2025
-const getFormattedDate = (date: Date): string => {
-  const options: Intl.DateTimeFormatOptions = {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-  };
-  return date.toLocaleDateString("en-GB", options).replace(/ /g, " - ");
-};
-
-// ✅ Always present date
-const getDynamicCourses = (): Course[] => {
-  const today = new Date();
-  const formattedToday = getFormattedDate(today);
-
-  return [
-    {
-      title: "JAVA",
-      img: imgTesting,
-      date: formattedToday,
-      code: "JAVA",
-    },
-    {
-      title: "SQL",
-      img: imgSql,
-      date: formattedToday,
-      code: "SQL",
-    },
-  ];
-};
-
+/* -----------------------------------------------------
+   COMPONENT
+----------------------------------------------------- */
 const InstructorAttendance: React.FC = () => {
-  const [courses, setCourses] = useState<Course[]>(getDynamicCourses());
+  const [courses, setCourses] = useState<Course[]>(
+    attendanceData.courses
+  );
 
-  const handleDelete = () => {
-    if (window.confirm("Are you sure you want to delete attendance?")) {
+  /* ✅ CORRECT MOUSE EVENT + DELETE LOGIC */
+  const handleDelete = (
+    event: React.MouseEvent<HTMLButtonElement>
+  ): void => {
+    event.preventDefault();
+
+    const confirmed = window.confirm(
+      "Are you sure you want to delete all attendance?"
+    );
+
+    if (confirmed) {
       setCourses([]);
     }
   };
@@ -80,10 +62,14 @@ const InstructorAttendance: React.FC = () => {
         </button>
       </div>
 
+      {/* EMPTY STATE */}
       {courses.length === 0 && (
-        <p style={{ color: "#6b7280" }}>No attendance available</p>
+        <p style={{ color: "#6b7280" }}>
+          No attendance available
+        </p>
       )}
 
+      {/* COURSES */}
       {courses.map((course, index) => (
         <div
           key={index}
@@ -100,7 +86,8 @@ const InstructorAttendance: React.FC = () => {
           }}
         >
           <img
-            src={course.img}
+            src={course.image}
+            alt={course.title}
             style={{
               width: "180px",
               height: "110px",

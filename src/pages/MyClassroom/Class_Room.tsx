@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
 
 // Types
 interface Course {
@@ -46,24 +45,20 @@ interface ClassroomData {
   joinedClassrooms: JoinedClass[];
 }
 
-const MyClassrooms: React.FC = () => {
-  const navigate = useNavigate();
+interface MyClassroomsProps {
+  onModuleClick?: (moduleId: number) => void;
+}
 
+const MyClassrooms: React.FC<MyClassroomsProps> = ({ onModuleClick }) => {
   const [data, setData] = useState<ClassroomData | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
-
-  // Controls switching UI after join
   const [joined, setJoined] = useState<boolean>(false);
-
-  // MODAL STATES
   const [showModal, setShowModal] = useState(false);
   const [pin, setPin] = useState("");
   const [link, setLink] = useState("");
-
-  // EXPANDED CLASSROOMS STATE
   const [expandedClassrooms, setExpandedClassrooms] = useState<Set<number>>(new Set());
-
+  
   useEffect(() => {
     fetchData();
   }, []);
@@ -71,11 +66,10 @@ const MyClassrooms: React.FC = () => {
   const fetchData = async () => {
     try {
       setLoading(true);
-
       const response = await fetch("./MyClassrooms.json");
-
+      
       if (!response.ok) throw new Error("Failed to fetch data");
-
+      
       const jsonData: ClassroomData = await response.json();
       setData(jsonData);
       setError(null);
@@ -99,7 +93,8 @@ const MyClassrooms: React.FC = () => {
   };
 
   const handleCourseClick = (courseId: number) => {
-    navigate(`/course/${courseId}`);
+    console.log(`Navigate to course ${courseId}`);
+    // Add navigation logic here
   };
 
   const toggleClassroom = (classroomId: number) => {
@@ -114,6 +109,12 @@ const MyClassrooms: React.FC = () => {
     });
   };
 
+  const handleModuleClick = (moduleId: number) => {
+    if (onModuleClick) {
+      onModuleClick(moduleId);
+    }
+  };
+
   if (loading) {
     return (
       <div className="flex items-center justify-center w-full h-screen bg-white">
@@ -124,7 +125,7 @@ const MyClassrooms: React.FC = () => {
 
   if (error) {
     return (
-      <div className="flex flex-col items-center justify-center w-full h-screen bg-white gap-4">
+      <div className="flex flex-col items-center justify-center w-full h-screen bg-white gap-3">
         <div className="text-xl text-red-600">Error: {error}</div>
         <button
           onClick={fetchData}
@@ -138,20 +139,20 @@ const MyClassrooms: React.FC = () => {
 
   if (!data) {
     return (
-      <div className="flex items-center justify-center w-full h-screen bg-white">
+      <div className="flex items-center justify-center w-full max-w-[1200px] h-screen bg-white">
         <div className="text-xl text-gray-600">No data available</div>
       </div>
     );
   }
 
   return (
-    <div className="flex flex-col items-start bg-white p-6 relative ml-6">
-      <div className="flex flex-col w-full max-w-[880px] gap-7 mr-1">
+    <div className="flex flex-col items-start bg-white p-6 relative ">
+      <div className="flex flex-col w-full  gap-7 mr-1">
 
         {/* INITIAL VIEW - BEFORE JOINING */}
         {!joined && (
           <div className="flex flex-col items-start self-stretch bg-white py-6 px-6 gap-2 rounded-lg border border-[#E1E1E1]">
-            <h2 className="text-black text-2xl font-bold ml-6">
+            <h2 className="text-black text-2xl font-bold ml-2">
               {data.classroom.title}
             </h2>
 
@@ -164,7 +165,6 @@ const MyClassrooms: React.FC = () => {
               <button
                 type="button"
                 className="w-auto bg-[#031D4F] text-white border border-[#031D4F] text-lg font-semibold py-[15px] px-[66px] rounded-full shadow-md hover:bg-[#052a6e] active:bg-[#021a3d] transition-colors cursor-pointer"
-                style={{ backgroundColor: '#031D4F', color: '#FFFFFF', border: '1px solid #031D4F' }}
                 onClick={handleJoinClass}
               >
                 {data.classroom.buttonText}
@@ -177,13 +177,13 @@ const MyClassrooms: React.FC = () => {
         {joined && (
           <div className="w-full bg-white border border-[#E1E1E1] rounded-xl p-8 shadow-sm space-y-6">
             <div className="flex justify-between items-center border-b border-[#E1E1E1] pb-4 mb-4">
-              <h2 className="font-mada font-semibold text-2xl leading-none tracking-normal text-[#031D4F] flex-1">
+              <h2 className="font-semibold text-2xl text-[#031D4F]">
                 My Classrooms
               </h2>
 
               <button
                 onClick={() => setShowModal(true)}
-                className="bg-[#031D4F] text-white text-base font-semibold px-6 py-2 rounded-full shadow-sm hover:bg-[#052a6e] transition ml-auto"
+                className="bg-[#031D4F] text-white text-base font-semibold px-6 py-2 rounded-full shadow-sm hover:bg-[#052a6e] transition"
               >
                 + Join
               </button>
@@ -210,7 +210,7 @@ const MyClassrooms: React.FC = () => {
                           alt={cls.title}
                         />
                         <div className="flex flex-col flex-1 ml-5">
-                          <h3 className="text-[20px] font-normal text-black" style={{ fontFamily: 'Mada, sans-serif', lineHeight: '100%' }}>
+                          <h3 className="text-xl font-normal text-black">
                             {cls.title}
                           </h3>
                         </div>
@@ -220,7 +220,7 @@ const MyClassrooms: React.FC = () => {
                         className="w-8 h-8 flex items-center justify-center text-gray-600 transition-transform mr-4"
                         style={{ transform: isExpanded ? 'rotate(180deg)' : 'rotate(0deg)' }}
                       >
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
                           <path d="M6 9L12 15L18 9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                         </svg>
                       </button>
@@ -232,24 +232,25 @@ const MyClassrooms: React.FC = () => {
                         {cls.modules.map((module, index) => (
                           <div
                             key={module.id}
+                            onClick={() => handleModuleClick(module.id)}
                             className={`flex items-center justify-between py-5 pr-6 hover:bg-gray-50 transition cursor-pointer ${
                               index !== cls.modules.length - 1 ? 'border-b border-[#E5E5E5]' : ''
                             }`}
                           >
                             <div className="flex-1">
-                              <h4 className="text-[20px] font-normal text-black mb-1" style={{ fontFamily: 'Mada, sans-serif', lineHeight: '100%' }}>
+                              <h4 className="text-xl font-normal text-black mb-1">
                                 {module.title}
                               </h4>
-                              <p className="text-[14px] text-gray-500" style={{ fontFamily: 'Mada, sans-serif' }}>
+                              <p className="text-sm text-gray-500">
                                 Batch No. {module.batchNo}
                               </p>
-                              <p className="text-[14px] text-gray-500" style={{ fontFamily: 'Mada, sans-serif' }}>
+                              <p className="text-sm text-gray-500">
                                 Timings: {module.timings}
                               </p>
                             </div>
                             
                             <button className="text-gray-400 hover:text-gray-600">
-                              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
                                 <path d="M7 4L13 10L7 16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                               </svg>
                             </button>
@@ -320,7 +321,6 @@ const MyClassrooms: React.FC = () => {
                       <button
                         type="button"
                         className="w-full bg-[#031D4F] text-white border border-[#031D4F] text-base font-semibold py-3 px-6 rounded-xl shadow-md hover:bg-[#052a6e] active:bg-[#021a3d] transition-colors"
-                        style={{ background: '#031D4F', color: '#FFFFFF', border: '1px solid #031D4F' }}
                         onClick={(e) => {
                           e.stopPropagation();
                           handleCourseClick(course.id);
@@ -341,11 +341,7 @@ const MyClassrooms: React.FC = () => {
       {/* JOIN CLASS MODAL */}
       {showModal && (
         <div className="fixed inset-0 bg-black/10 flex items-center justify-center z-50">
-          <div
-            className="bg-white rounded-[24px] shadow-xl w-[469px] max-w-[92%] flex flex-col"
-            style={{ padding: "32px 36px", boxShadow: "1px 4px 8px 2px #0000001A" }}
-          >
-            {/* Header */}
+          <div className="bg-white rounded-3xl shadow-xl w-[469px] max-w-[92%] p-8">
             <div className="flex justify-between items-start">
               <h2 className="text-2xl font-bold text-black">Join Class</h2>
               <button
@@ -357,8 +353,7 @@ const MyClassrooms: React.FC = () => {
               </button>
             </div>
 
-            {/* Body */}
-            <div className="flex-1 overflow-auto mt-4 mb-4">
+            <div className="mt-4 mb-4">
               <div className="flex flex-col gap-4">
                 <div>
                   <label className="text-sm font-semibold text-black block mb-1">
@@ -372,7 +367,7 @@ const MyClassrooms: React.FC = () => {
                     value={pin}
                     onChange={(e) => setPin(e.target.value)}
                     placeholder="Class Pin"
-                    className="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-[#031D4F] placeholder:text-gray-400"
+                    className="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-[#031D4F]"
                   />
                 </div>
 
@@ -390,13 +385,12 @@ const MyClassrooms: React.FC = () => {
                     value={link}
                     onChange={(e) => setLink(e.target.value)}
                     placeholder="Class Link"
-                    className="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-[#031D4F] placeholder:text-gray-400"
+                    className="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-[#031D4F]"
                   />
                 </div>
               </div>
             </div>
 
-            {/* Footer */}
             <div className="flex justify-end">
               <button
                 type="button"
@@ -407,8 +401,7 @@ const MyClassrooms: React.FC = () => {
                 }`}
                 style={{
                   backgroundColor: pin.trim() || link.trim() ? "#031D4F" : "#A3A3A3",
-                  color: "#FFFFFF",
-                  boxShadow: pin.trim() || link.trim() ? "1px 4px 8px 2px #0000001A" : undefined,
+                  color: "#FFFFFF"
                 }}
               >
                 Join

@@ -1,8 +1,40 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { instructorProfileData } from '../../data/data';
-import { Edit2 } from 'lucide-react';
+import { Edit2, X, Check } from 'lucide-react';
 
 export default function InstructProfilePage() {
+  const [isEditMode, setIsEditMode] = useState(false);
+  const [editedData, setEditedData] = useState({
+    description: instructorProfileData.description,
+    subjects: instructorProfileData.subjects,
+  });
+  const [showSuccessOverlay, setShowSuccessOverlay] = useState(false);
+
+  const handleEditClick = () => {
+    setIsEditMode(true);
+  };
+
+  const handleInputChange = (field: 'description' | 'subjects', value: string) => {
+    setEditedData(prev => ({
+      ...prev,
+      [field]: value
+    }));
+  };
+
+  const handleSave = () => {
+    setIsEditMode(false);
+    setShowSuccessOverlay(true);
+    setTimeout(() => setShowSuccessOverlay(false), 3000);
+  };
+
+  const handleCancel = () => {
+    setEditedData({
+      description: instructorProfileData.description,
+      subjects: instructorProfileData.subjects,
+    });
+    setIsEditMode(false);
+  };
+
   return (
     <div className="bg-gray-50 min-h-screen p-8">
       <div style={{ marginLeft: '20px' }}>
@@ -26,11 +58,37 @@ export default function InstructProfilePage() {
           </div>
 
           {/* Inner Container */}
-          <div className="bg-white rounded-lg p-6 border border-gray-300 relative" style={{ width: '714px', height: '242px' }}>
+          <div className="bg-white rounded-lg p-6 border border-gray-300 relative" style={{ width: '714px', height: 'auto' }}>
             {/* Edit Button Top Right */}
-            <button className="absolute bg-blue-900 hover:bg-blue-800 text-white shadow-lg transition-colors" style={{ width: '32px', height: '32px', borderRadius: '6px', display: 'flex', alignItems: 'center', justifyContent: 'center', top: '24px', right: '24px' }}>
-              <Edit2 className="w-4 h-4" />
-            </button>
+            {!isEditMode && (
+              <button 
+                onClick={handleEditClick}
+                className="absolute bg-blue-900 hover:bg-blue-800 text-white shadow-lg transition-colors" 
+                style={{ width: '32px', height: '32px', borderRadius: '6px', display: 'flex', alignItems: 'center', justifyContent: 'center', top: '24px', right: '24px' }}
+              >
+                <Edit2 className="w-4 h-4" />
+              </button>
+            )}
+
+            {/* Save/Cancel Buttons in Edit Mode */}
+            {isEditMode && (
+              <div className="absolute top-24 right-24 flex gap-3">
+                <button 
+                  onClick={handleSave}
+                  className="bg-green-600 hover:bg-green-700 text-white rounded-md px-4 py-2 flex items-center gap-2 transition-colors"
+                >
+                  <Check className="w-4 h-4" />
+                  Save
+                </button>
+                <button 
+                  onClick={handleCancel}
+                  className="bg-gray-500 hover:bg-gray-600 text-white rounded-md px-4 py-2 flex items-center gap-2 transition-colors"
+                >
+                  <X className="w-4 h-4" />
+                  Cancel
+                </button>
+              </div>
+            )}
 
             <div className="flex gap-6 h-full">
               {/* Profile Image Section */}
@@ -50,20 +108,37 @@ export default function InstructProfilePage() {
                 {/* Description */}
                 <div>
                   <h3 className="text-sm font-semibold text-gray-800 mb-2">Description</h3>
-                  <div className="bg-white rounded-lg p-4 border border-gray-300" style={{ width: '457px', height: '62px', overflow: 'hidden' }}>
-                    <p className="text-gray-700 text-sm leading-relaxed">
-                      {instructorProfileData.description}
-                    </p>
+                  <div className={`rounded-lg p-4 border ${isEditMode ? 'border-blue-500 bg-blue-50' : 'border-gray-300 bg-white'}`} style={{ width: '457px', minHeight: '62px' }}>
+                    {isEditMode ? (
+                      <textarea
+                        value={editedData.description}
+                        onChange={(e) => handleInputChange('description', e.target.value)}
+                        className="w-full h-12 p-2 border border-gray-300 rounded text-sm resize-none focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      />
+                    ) : (
+                      <p className="text-gray-700 text-sm leading-relaxed">
+                        {editedData.description}
+                      </p>
+                    )}
                   </div>
                 </div>
 
                 {/* Subjects */}
                 <div>
                   <h3 className="text-sm font-semibold text-gray-800 mb-2">Subjects</h3>
-                  <div className="bg-white rounded-lg p-4 border border-gray-300" style={{ width: '457px', height: '41px', overflow: 'hidden' }}>
-                    <p className="text-gray-700 text-sm">
-                      {instructorProfileData.subjects}
-                    </p>
+                  <div className={`rounded-lg p-4 border ${isEditMode ? 'border-blue-500 bg-blue-50' : 'border-gray-300 bg-white'}`} style={{ width: '457px', minHeight: '41px' }}>
+                    {isEditMode ? (
+                      <input
+                        type="text"
+                        value={editedData.subjects}
+                        onChange={(e) => handleInputChange('subjects', e.target.value)}
+                        className="w-full p-2 border border-gray-300 rounded text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      />
+                    ) : (
+                      <p className="text-gray-700 text-sm">
+                        {editedData.subjects}
+                      </p>
+                    )}
                   </div>
                 </div>
               </div>
@@ -129,6 +204,19 @@ export default function InstructProfilePage() {
           </div>
         </div>
       </div>
+
+      {/* Success Overlay */}
+      {showSuccessOverlay && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+          <div className="bg-white rounded-lg p-8 shadow-2xl flex flex-col items-center gap-4">
+            <div className="bg-green-100 rounded-full p-3">
+              <Check className="w-8 h-8 text-green-600" />
+            </div>
+            <h2 className="text-xl font-semibold text-gray-800">Updated Successfully!</h2>
+            <p className="text-gray-600 text-sm">Your profile details have been updated.</p>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

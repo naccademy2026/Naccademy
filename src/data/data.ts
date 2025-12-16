@@ -1,10 +1,11 @@
 // data.js
 // import instructorProfileImage from '../assets/images/i.jpg';
 
+
 export const coursesData = [
   {
     id: 1,
-    courseCode: "JAVA",
+    courseCode: "Course code",
     title: "JAVA",
     date: "22 - Aug - 2025",
     image:
@@ -29,7 +30,7 @@ export const coursesData = [
         batchName: "Java Fundamentals",
         sessionDate: "25-Aug-2025",
         time: "10:00 AM",
-        status: "Active",
+        status: "completed",
         students: 25,
         sessionLink: "https://meet.google.com/abc-defg-hij",
       },
@@ -38,7 +39,7 @@ export const coursesData = [
         batchName: "Advanced Java",
         sessionDate: "26-Aug-2025",
         time: "2:00 PM",
-        status: "Scheduled",
+        status: "In-progress",
         students: 18,
         sessionLink: "https://meet.google.com/xyz-abcd-efg",
       },
@@ -71,7 +72,7 @@ export const coursesData = [
         batchName: "SQL Basics",
         sessionDate: "23-Aug-2025",
         time: "11:00 AM",
-        status: "Active",
+        status: "In-progress",
         students: 30,
         sessionLink: "https://meet.google.com/sql-test-abc",
       },
@@ -138,3 +139,247 @@ export const courseAttendanceDetails = {
     ],
   },
 };
+export const feedbackData = [
+  {
+    id: 1,
+    name: "Anil P",
+    date: "1 Nov, 2025",
+    rating: 4,
+    feedback: `
+      The instructor demonstrated excellent subject knowledge and ensured
+      every student understood the material.
+      They provided practical examples that made learning more relatable.
+      A very professional and supportive teaching experience.
+    `,
+  },
+  {
+    id: 2,
+    name: "Prem",
+    date: "26 Nov, 2025",
+    rating: 3,
+    feedback: `
+      The instructor created an interactive and motivating learning environment.
+      Doubt-clearing was handled patiently, and complex topics were simplified well.
+      The overall course experience was smooth and valuable.
+    `,
+  },
+];
+// src/data/data.ts
+
+export interface Material {
+  id: number;
+  title: string;
+  uploadDate: string;
+  icon: string; // not used anymore but kept for compatibility
+}
+
+export const materialsData: Material[] = [
+  {
+    id: 1,
+    title: "JAVA",
+    uploadDate: "12/12/2025",
+    icon: "📘"
+  },
+  {
+    id: 2,
+    title: "Python Basics",
+    uploadDate: "10/12/2025",
+    icon: "📘"
+  },
+  {
+    id: 3,
+    title: "React Notes",
+    uploadDate: "08/12/2025",
+    icon: "📘"
+  }
+];
+export const peopleData = {
+  instructors: [
+    {
+      id: 1,
+      name: "Shalini K",
+      avatar: null,  // no image → show initial
+    },
+    {
+      id: 2,
+      name: "Jane Miller",
+      avatar: null,
+    },
+  ],
+
+  students: [
+    {
+      id: 1,
+      name: "Aleena Jose",
+      avatar: "https://randomuser.me/api/portraits/women/65.jpg"
+    },
+    {
+      id: 2,
+      name: "Maria Reddy",
+      avatar: null
+    },
+    {
+      id: 3,
+      name: "Maria Reddy",
+      avatar: null
+    },
+    {
+      id: 4,
+      name: "Maria Reddy",
+      avatar: null
+    },
+    {
+      id: 5,
+      name: "Maria Reddy",
+      avatar: null
+    }
+  ]
+};
+export const assignmentBatchCode = "BATCH-101"; 
+export const getTodayDate = () => {
+  const today = new Date();
+  const dd = String(today.getDate()).padStart(2, "0");
+  const mm = String(today.getMonth() + 1).padStart(2, "0");
+  const yyyy = today.getFullYear();
+  return `${dd}/${mm}/${yyyy}`;
+};
+export const scheduledInterviews = [
+    {
+      id: 1,
+      date: "1 Dec, 2025",
+      time: "11 AM",
+      interviewee: "Anil",
+      rating: 2,
+      mode: "Online",
+      link: "https://meet.google.com/abc-defg-hij"
+    },
+    {
+      id: 2,
+      date: "5 Dec, 2025",
+      time: "2 PM",
+      interviewee: "Anil",
+      rating: 3,
+      mode: "Online",
+      link: "https://meet.google.com/abc-defg-hij"
+    }
+  ];
+
+  export const completedInterviews = [
+    {
+      id: 1,
+      date: "1 Dec, 2025",
+      time: "10 AM",
+      interviewee: "Anil",
+      rating: 2,
+      mode: "Online",
+      link: "https://meet.google.com/abc-defg-hij",
+      status: "Attended"
+    },
+    {
+      id: 2,
+      date: "5 Dec, 2025",
+      time: "2 PM",
+      interviewee: "Anil",
+      rating: 3,
+      mode: "Online",
+      link: "https://meet.google.com/abc-defg-hij",
+      status: "Not-Attended"
+    }
+  ];
+
+  export const stats = {
+    scheduled: 12,
+    taken: 10,
+    notTaken: 2
+  };
+export const mockFeedbackData: Record<string | number, { comments: string; score: number }> = {
+  1: {
+    comments: "Clear communication and good confidence.\nNeeds slight improvement in structuring responses.",
+    score: 8,
+  },
+  2: {
+    comments: "Excellent problem-solving skills.\nGood technical knowledge demonstrated.",
+    score: 9,
+  },
+  3: {
+    comments: "Good understanding of concepts.\nNeeds more practice with edge cases.",
+    score: 7,
+  },
+  4: {
+    comments: "Outstanding performance.\nVery confident and articulate.",
+    score: 10,
+  },
+  5: {
+    comments: "Needs improvement in communication.\nTechnical skills are average.",
+    score: 5,
+  },
+};
+// Import LOCAL IMAGES
+import HomeCarouselImg from "../assets/images/image_HomeCarousel.svg";
+import AttendanceImg from "../assets/images/image_AttendenceInstr.svg";
+
+// ================= SLIDER IMAGES =================
+export const sliderImages = [
+  HomeCarouselImg,
+  "https://images.pexels.com/photos/1181263/pexels-photo-1181263.jpeg",
+  "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
+];
+
+// ================= ONGOING BATCHES =================
+export const ongoingBatches = [
+  {
+    id: 1,
+    mode: "ONLINE",
+    title: "JAVA",
+    time: "00:00 AM/PM",
+    image: HomeCarouselImg,   // local image
+  },
+  {
+    id: 2,
+    mode: "OFFLINE",
+    title: "Software Testing",
+    time: "00:00 AM/PM",
+    image: "https://images.pexels.com/photos/3184632/pexels-photo-3184632.jpeg",
+  },
+  {
+    id: 3,
+    mode: "ONLINE",
+    title: "Automation with Java",
+    time: "00:00 AM/PM",
+    image: "https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg",
+  },
+];
+
+// ================= UPCOMING BATCHES =================
+export const upcomingBatches = [
+  {
+    id: 1,
+    mode: "OFFLINE",
+    title: "Selenium",
+    date: "12 Dec, 2025",
+    image: "https://images.pexels.com/photos/5380664/pexels-photo-5380664.jpeg",
+  },
+  {
+    id: 2,
+    mode: "OFFLINE",
+    title: "Selenium",
+    date: "12 Dec, 2025",
+    image: "https://images.pexels.com/photos/3861958/pexels-photo-3861958.jpeg",
+  },
+  {
+    id: 3,
+    mode: "ONLINE",
+    title: "Python Automation",
+    date: "12 Dec, 2025",
+    image: "https://images.pexels.com/photos/3184651/pexels-photo-3184651.jpeg",
+  },
+];
+
+// ================= ATTENDANCE DATA =================
+export const AttendanceData = {
+  title: "Ongoing Batch",
+  batchCode: "Batch Code",
+  date: "5 Dec, 2025 (00:00 AM/PM)",
+  image: AttendanceImg,
+};
+
