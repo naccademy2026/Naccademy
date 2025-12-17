@@ -1,45 +1,56 @@
 import React from "react";
 import styled from "styled-components";
 import { useNavigate } from "react-router-dom";
-
 import attendanceHero from "../../assets/images/image_attendance.svg";
-import imgCyber from "../../assets/images/image_cs.svg";
-import imgJava from "../../assets/images/image_pj.svg";
-import imgPython from "../../assets/images/image_pp.svg";
-
-
-const PageWrapper = styled.div`
+import imgCyber from "../../assets/images/image_cyber_security.svg";
+import imgJava from "../../assets/images/image_java_fullstack.svg";
+import imgPython from "../../assets/images/image_python_django.svg";
+import imgAnalytics from "../../assets/images/image_data analytics.svg";
+const Container = styled.div`
   padding: 20px 40px;
-  background: #f3f4f6;
+  background: #f2f2f2;
+  font-family: "Mada", sans-serif;
 `;
-const SectionCard = styled.div`
+const TitleCard = styled.div`
   background: #ffffff;
-  border-radius: 12px;
-  padding: 25px 30px;
-  box-shadow: 0px 2px 6px rgba(0,0,0,0.08);
-  margin-bottom: 25px;
+  border-radius: 10px;
+  padding: 14px 20px;
+  margin-bottom: 12px;
+
+  h2 {
+    font-size: 20px;
+    font-weight: 700;
+  }
 `;
-const Title = styled.h2`
-  font-size: 22px;
-  font-weight: 700;
-  margin-bottom: 15px;
-`;
-const Desc = styled.p`
-  font-size: 14px;
-  color: #555;
+const IllustrationCard = styled.div`
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 20px;
   margin-bottom: 20px;
-  max-width: 600px;
-  line-height: 20px;
-`;
-const HeroImageWrapper = styled.div`
+
+  min-height: 380px; /* key for vertical centering */
   display: flex;
+  flex-direction: column;
   justify-content: center;
+  align-items: center;
+
+  p {
+    font-size: 13px;
+    color: #666;
+    max-width: 700px;
+    text-align: center;
+    margin-bottom: 16px;
+  }
 `;
 
 const HeroImage = styled.img`
-  width: 350px;
-  height: auto;
-  margin-top: 10px;
+  width: 360px;
+  max-width: 100%;
+`;
+const CoursesCard = styled.div`
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 20px;
 `;
 const CoursesHeader = styled.div`
   display: flex;
@@ -48,73 +59,77 @@ const CoursesHeader = styled.div`
   margin-bottom: 12px;
 
   h3 {
-    font-size: 18px;
-    font-weight: 700;
+    font-size: 14px;
+    font-weight: 600;
   }
 
   button {
+    font-size: 12px;
+    color: #1a73e8;
     background: none;
     border: none;
-    color: #007bff;
-    font-size: 14px;
     cursor: pointer;
-
-    &:hover {
-      text-decoration: underline;
-    }
   }
 `;
 const CourseList = styled.div`
   display: flex;
-  gap: 25px;
+  gap: 16px;
+  margin-top: 16px;
   flex-wrap: wrap;
 `;
 const CourseCard = styled.div`
-  width: 260px;
-  background: #ffffff;
-  border-radius: 12px;
-  padding: 10px;
+  width: 230px;
+  border-radius: 14px;
   border: 1px solid #eee;
-  box-shadow: 0px 1px 4px rgba(0,0,0,0.1);
+  padding: 12px;
+  background: #ffffff;
 
   img {
     width: 100%;
-    height: 140px;
-    border-radius: 10px;
+    height: 125px;
+    border-radius: 12px;
     object-fit: cover;
   }
 
   h4 {
-    font-size: 15px;
+    font-size: 13px;
+    margin-top: 8px;
     font-weight: 600;
-    margin-top: 12px;
-    line-height: 20px;
+  }
+
+  p {
+    font-size: 12px;
+    color: #555;
+    margin-top: 4px;
   }
 `;
-const Badge = styled.span`
+
+const Badge = styled.span<{ type: "ONLINE" | "OFFLINE" }>`
   display: inline-block;
-  background: #dfffe0;
-  color: #0f8a0c;
-  padding: 4px 12px;
-  font-size: 12px;
-  border-radius: 6px;
-  margin-top: 10px;
+  margin-top: 8px;
+  font-size: 11px;
   font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: ${({ type }) =>
+    type === "ONLINE" ? "#E8F1FF" : "#E9F9EF"};
+  color: ${({ type }) =>
+    type === "ONLINE" ? "#2563EB" : "#0F8A3B"};
 `;
 const EnrollButton = styled.button`
   width: 100%;
-  padding: 10px 0;
-  margin-top: 14px;
-  background: #031D4F;
-  border: none;
-  color: #fff;
-  font-size: 14px;
+  margin-top: 10px;
+  padding: 7px 0;
+  border-radius: 18px;
+  background: #0b2c5d;
+  color: #ffffff;
+  font-size: 12px;
   font-weight: 600;
-  border-radius: 8px;
+  border: none;
   cursor: pointer;
 
   &:hover {
-    background: #021537;
+    background: #081f42;
   }
 `;
 
@@ -122,18 +137,18 @@ const Attendance: React.FC = () => {
   const navigate = useNavigate();
 
   return (
-    <PageWrapper>
-      <SectionCard>
-        <Title>Attendance</Title>
-        <Desc>
-          Vel ridiculus porta eget tristique sit donec. Massa dui vestibulum sed tincidunt consectetur vulputate.
-        </Desc>
-
-        <HeroImageWrapper>
-          <HeroImage src={attendanceHero} alt="Attendance Illustration" />
-        </HeroImageWrapper>
-      </SectionCard>
-      <SectionCard>
+    <Container>
+      <TitleCard>
+        <h2>Attendance</h2>
+      </TitleCard>
+      <IllustrationCard>
+        <p>
+          Vel ridiculus porta eget tristique sit donec. Massa dui vestibulum sed
+          tincidunt consectetur vulputate
+        </p>
+        <HeroImage src={attendanceHero} alt="Attendance Illustration" />
+      </IllustrationCard>
+      <CoursesCard>
         <CoursesHeader>
           <h3>Not joined to any courses?</h3>
           <button onClick={() => navigate("/explore")}>
@@ -143,28 +158,39 @@ const Attendance: React.FC = () => {
 
         <CourseList>
           <CourseCard>
-            <img src={imgCyber} alt="Cyber Security" />
-            <Badge>OFFLINE</Badge>
+            <img src={imgCyber} alt="Cybersecurity" />
+            <Badge type="OFFLINE">OFFLINE</Badge>
             <h4>Cybersecurity and Security Testing</h4>
-            <EnrollButton>Enroll Now</EnrollButton>
+            <p>⭐ 4.0 (2000)</p>
+            <EnrollButton>Enroll now</EnrollButton>
           </CourseCard>
+
           <CourseCard>
-            <img src={imgJava} alt="Java" />
-            <Badge>OFFLINE</Badge>
+            <img src={imgJava} alt="Java Full Stack" />
+            <Badge type="OFFLINE">OFFLINE</Badge>
             <h4>Professional Starter Development: Java Full Stack</h4>
-            <EnrollButton>Enroll Now</EnrollButton>
+            <p>⭐ 4.0 (2000)</p>
+            <EnrollButton>Enroll now</EnrollButton>
           </CourseCard>
+
           <CourseCard>
-            <img src={imgPython} alt="Python" />
-            <Badge>OFFLINE</Badge>
-            <h4>Professional Development with Python</h4>
-            <EnrollButton>Enroll Now</EnrollButton>
+            <img src={imgPython} alt="Python Django" />
+            <Badge type="OFFLINE">OFFLINE</Badge>
+            <h4>Professional Starter Development: Django with Python</h4>
+            <p>⭐ 4.0 (2000)</p>
+            <EnrollButton>Enroll now</EnrollButton>
           </CourseCard>
 
+          <CourseCard>
+            <img src={imgAnalytics} alt="Data Analytics" />
+            <Badge type="ONLINE">ONLINE</Badge>
+            <h4>Professional Advanced: Data Analytics</h4>
+            <p>⭐ 4.0 (2000)</p>
+            <EnrollButton>Enroll now</EnrollButton>
+          </CourseCard>
         </CourseList>
-      </SectionCard>
-
-    </PageWrapper>
+      </CoursesCard>
+    </Container>
   );
 };
 

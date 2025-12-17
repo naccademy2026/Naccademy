@@ -4,103 +4,95 @@ import { useNavigate } from "react-router-dom";
 
 import imgTest from "../../assets/images/image_test.svg";
 import imgDiploma from "../../assets/images/image_diploma.svg";
-import imgJavaFullStack from "../../assets/images/image_javafullstack.svg";
-import imgJavaFull from "../../assets/images/image_javafull.svg";
+import imgJavaFS from "../../assets/images/image_javafullstack.svg";
+import imgJavaOld from "../../assets/images/image_javafull.svg";
 
-const PageWrapper = styled.div`
-  padding: 20px 0;
+type Course = {
+  id: string;
+  img: string;
+  title: string;
+  percent: string;
+};
+
+
+const Page = styled.div`
+  background: #f6f6f6;
+  padding: 24px;
   display: flex;
   justify-content: center;
 `;
 
-const ContentWrapper = styled.div`
-  width: 900px;
+const Card = styled.div`
+  width: 100%;
+  max-width: 980px;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 16px;
 `;
 
 const HeaderRow = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 15px;
+  margin-bottom: 14px;
 `;
 
 const Title = styled.h2`
-  font-size: 22px;
-  font-weight: 700;
+  font-size: 18px;
+  font-weight: 600;
   margin: 0;
 `;
 
-const FilterWrapper = styled.div`
-  position: relative;
-`;
-
-const FilterButton = styled.button`
-  background: #f4f4f4;
-  border: 1px solid #ccc;
-  padding: 6px 18px;
-  border-radius: 8px;
-  font-size: 14px;
-  cursor: pointer;
-`;
-
-const FilterDropdown = styled.div`
-  position: absolute;
-  right: 0;
-  top: 38px;
-  background: #ffffff;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  width: 120px;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.15);
-  z-index: 10;
-`;
-
-const FilterOption = styled.div`
-  padding: 8px 12px;
-  cursor: pointer;
-  
-  &:hover {
-    background: #f0f0f0;
-  }
+const Filter = styled.select`
+  background: #f2f2f2;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
 `;
 
 const SectionTitle = styled.div`
-  font-size: 13px;
-  color: #555;
+  font-size: 12px;
   font-weight: 600;
-  margin: 8px 0;
+  color: #888;
+  margin: 14px 0 8px;
 `;
 
-const CourseCard = styled.div`
-  background: #fff;
-  border: 1px solid #eaeaea;
-  border-radius: 12px;
-  padding: 12px 16px;
-  margin-bottom: 12px;
+const CourseRow = styled.div`
+  border: 1px solid #eeeeee;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   cursor: pointer;
+
+  &:hover {
+    background: #fafafa;
+  }
 `;
 
-const LeftSide = styled.div`
+const Left = styled.div`
   display: flex;
   align-items: center;
   gap: 12px;
 
   img {
-    width: 60px;
+    width: 52px;
+    height: 52px;
     border-radius: 8px;
+    object-fit: cover;
   }
 `;
 
 const CourseName = styled.p`
   font-size: 14px;
+  font-weight: 500;
   margin: 0;
-  font-weight: 600;
 `;
 
-const RightSide = styled.div`
+const Right = styled.div`
   display: flex;
   align-items: center;
   gap: 6px;
@@ -111,135 +103,85 @@ const Percent = styled.span`
   font-weight: 600;
 `;
 
-const Arrow = styled.span<{ open: boolean }>`
-  display: inline-block;
-  transform: rotate(${p => (p.open ? "180deg" : "0deg")});
-  transition: 0.3s ease;
-  font-size: 14px;
-`;
 
-const Dropdown = styled.div<{ open: boolean }>`
-  max-height: ${(p) => (p.open ? "200px" : "0")};
-  overflow: hidden;
-  transition: max-height 0.3s ease;
-  background: #fafafa;
-  border-top: 1px solid #eee;
-  padding: ${(p) => (p.open ? "10px 16px" : "0 16px")};
-  font-size: 13px;
-`;
+const presentCourses: Course[] = [
+  {
+    id: "test",
+    img: imgTest,
+    title: "Professional Starter: Software Testing (Java)",
+    percent: "89%",
+  },
+  {
+    id: "diploma",
+    img: imgDiploma,
+    title: "Diploma in Software Testing",
+    percent: "89%",
+  },
+  {
+    id: "javafs",
+    img: imgJavaFS,
+    title: "Professional Starter Development: Java Full Stack",
+    percent: "89%",
+  },
+];
+
+const previousCourses: Course[] = [
+  {
+    id: "javafs-old",
+    img: imgJavaOld,
+    title: "Professional Starter Development: Java Full Stack",
+    percent: "89%",
+  },
+];
 
 const AttendanceRolled: React.FC = () => {
-  const [openIndex, setOpenIndex] = useState<string | null>(null);
-  const [filterOpen, setFilterOpen] = useState(false);
-  const [filterValue, setFilterValue] = useState("All");
-
+  const [filter, setFilter] = useState("All");
   const navigate = useNavigate();
 
-  const toggleDropdown = (id: string) => {
-    setOpenIndex(openIndex === id ? null : id);
-  };
+  const renderCourse = (c: Course) => (
+    <CourseRow
+      key={c.id}
+      onClick={() => navigate(`/attendance/rolled/details/${c.id}`)}
+    >
+      <Left>
+        <img src={c.img} alt={c.title} />
+        <CourseName>{c.title}</CourseName>
+      </Left>
 
-  const present = [
-    { id: "test", img: imgTest, title: "Professional Starter: Software Testing (Java)", percent: "89%" },
-    { id: "diploma", img: imgDiploma, title: "Diploma in Software Testing", percent: "89%" },
-    { id: "javafs", img: imgJavaFullStack, title: "Professional Starter Development: Java Full Stack", percent: "89%" },
-  ];
-
-  const previous = [
-    { id: "javafs-old", img: imgJavaFull, title: "Professional Starter Development: Java Full Stack", percent: "89%" },
-  ];
+      <Right>
+        <Percent>{c.percent}</Percent>
+        <span>⌄</span>
+      </Right>
+    </CourseRow>
+  );
 
   return (
-    <PageWrapper>
-      <ContentWrapper>
-
-        {/* HEADER */}
+    <Page>
+      <Card>
         <HeaderRow>
           <Title>Attendance</Title>
-
-          <FilterWrapper>
-            <FilterButton onClick={() => setFilterOpen(!filterOpen)}>
-              {filterValue} ⌄
-            </FilterButton>
-
-            {filterOpen && (
-              <FilterDropdown>
-                <FilterOption onClick={() => { setFilterValue("All"); setFilterOpen(false); }}>All</FilterOption>
-                <FilterOption onClick={() => { setFilterValue("Present"); setFilterOpen(false); }}>Present</FilterOption>
-                <FilterOption onClick={() => { setFilterValue("Previous"); setFilterOpen(false); }}>Previous</FilterOption>
-              </FilterDropdown>
-            )}
-          </FilterWrapper>
+          <Filter value={filter} onChange={(e) => setFilter(e.target.value)}>
+            <option>All</option>
+            <option>Present</option>
+            <option>Previous</option>
+          </Filter>
         </HeaderRow>
 
-        {/* PRESENT */}
-        {(filterValue === "All" || filterValue === "Present") && (
+        {(filter === "All" || filter === "Present") && (
           <>
             <SectionTitle>Present</SectionTitle>
-
-            {present.map((c) => (
-              <div key={c.id}>
-                
-                <CourseCard onClick={() => navigate(`/attendance/rolled/details/${c.id}`)}>
-                  
-                  <LeftSide>
-                    <img src={c.img} alt={c.title} />
-                    <CourseName>{c.title}</CourseName>
-                  </LeftSide>
-
-                  <RightSide onClick={(e) => { e.stopPropagation(); toggleDropdown(c.id); }}>
-                    <Percent>{c.percent}</Percent>
-                    <Arrow open={openIndex === c.id}>⌄</Arrow>
-                  </RightSide>
-
-                </CourseCard>
-
-                <Dropdown open={openIndex === c.id}>
-                  <p>Total Classes: 30</p>
-                  <p>Attended: 27</p>
-                  <p>Percentage: {c.percent}</p>
-                </Dropdown>
-
-              </div>
-            ))}
+            {presentCourses.map(renderCourse)}
           </>
         )}
 
-        {/* PREVIOUS */}
-        {(filterValue === "All" || filterValue === "Previous") && (
+        {(filter === "All" || filter === "Previous") && (
           <>
             <SectionTitle>Previous</SectionTitle>
-
-            {previous.map((c) => (
-              <div key={c.id}>
-                
-                <CourseCard onClick={() => navigate(`/attendance/rolled/details/${c.id}`)}>
-                  
-                  <LeftSide>
-                    <img src={c.img} alt={c.title} />
-                    <CourseName>{c.title}</CourseName>
-                  </LeftSide>
-
-                  <RightSide onClick={(e) => { e.stopPropagation(); toggleDropdown(c.id); }}>
-                    <Percent>{c.percent}</Percent>
-                    <Arrow open={openIndex === c.id}>⌄</Arrow>
-                  </RightSide>
-
-                </CourseCard>
-
-                <Dropdown open={openIndex === c.id}>
-                  <p>Total Classes: 45</p>
-                  <p>Attended: 40</p>
-                  <p>Percentage: {c.percent}</p>
-                </Dropdown>
-
-              </div>
-            ))}
+            {previousCourses.map(renderCourse)}
           </>
         )}
-
-      </ContentWrapper>
-    </PageWrapper>
+      </Card>
+    </Page>
   );
 };
 
