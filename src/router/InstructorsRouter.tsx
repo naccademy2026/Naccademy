@@ -43,12 +43,7 @@ const InstructorRouter: React.FC = () => {
           activeSection={activeSection}
           setActiveSection={setActiveSection}
         />
-
-        {/* MAIN CONTENT */}
-        <main
-          className="flex-1 overflow-auto"
-          style={{ marginLeft: "280px" }}
-        >
+        <main className="flex-1 overflow-auto" style={{ marginLeft: "280px", marginTop: 0, marginBottom: 0 }}>
           <Routes>
             {/* HOME */}
             <Route path="home" element={<InstructorHome />} />

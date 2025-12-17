@@ -13,6 +13,13 @@ import CalendarIcon from "../../../assets/icons/state_CalenderIcon.svg";
 type Props = {
   open: boolean;
   onClose: () => void;
+  onSubmit?: (assignmentData: {
+    title: string;
+    description: string;
+    createdDate: string;
+    dueDate: string;
+    attachedFiles: File[];
+  }) => void;
 };
 
 const styles = {
@@ -132,7 +139,7 @@ const styles = {
 
 const HIGHLIGHT_BG = "#E0E7FF"; // Option B: same color for icon highlight
 
-const CreateAssignmentModal: React.FC<Props> = ({ open, onClose }) => {
+const CreateAssignmentModal: React.FC<Props> = ({ open, onClose, onSubmit }) => {
   const editorRef = useRef<HTMLDivElement | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const dateInputRef = useRef<HTMLInputElement | null>(null);
@@ -148,6 +155,9 @@ const CreateAssignmentModal: React.FC<Props> = ({ open, onClose }) => {
   // UI states
   const [showSuccess, setShowSuccess] = useState(false);
   const [showCancelConfirm, setShowCancelConfirm] = useState(false);
+
+  // Attached files state
+  const [attachedFiles, setAttachedFiles] = useState<File[]>([]);
 
   // Icon active states
   const [activeIcons, setActiveIcons] = useState({
@@ -179,6 +189,32 @@ const CreateAssignmentModal: React.FC<Props> = ({ open, onClose }) => {
     setFormData((prev) => ({ ...prev, createdDate: getTodayDate() }));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // Reset form when modal opens
+  useEffect(() => {
+    if (open) {
+      // Reset all form data
+      setFormData({
+        classroom: "JAVA",
+        batch: assignmentBatchCode || "",
+        createdDate: getTodayDate(),
+        dueDate: "",
+        title: "",
+      });
+      setAttachedFiles([]);
+      setActiveIcons({
+        bold: false,
+        italic: false,
+        underline: false,
+        bullet: false,
+        align: false,
+      });
+      setAlignState("left");
+      if (editorRef.current) {
+        editorRef.current.innerHTML = "<br />";
+      }
+    }
+  }, [open]);
   // Generic apply format (bold/italic/underline/list)
   const applyFormat = (type: "bold" | "italic" | "underline" | "bullet") => {
     editorRef.current?.focus();
@@ -219,17 +255,8 @@ const CreateAssignmentModal: React.FC<Props> = ({ open, onClose }) => {
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
-      const fileURL = URL.createObjectURL(file);
-      editorRef.current?.focus();
-      // insert a link to the file at caret
-      const safeName = file.name.replace(/</g, "&lt;").replace(/>/g, "&gt;");
-      document.execCommand(
-        "insertHTML",
-        false,
-        `<a href="${fileURL}" target="_blank" rel="noreferrer">${safeName}</a>`
-      );
-      // optional: mark attach icon active momentarily
-      setActiveIcons((prev) => ({ ...prev, /*no change*/ ...prev }));
+      // Add file to attachedFiles array
+      setAttachedFiles((prev) => [...prev, file]);
     }
     // reset input so same file can be selected again if needed
     if (fileInputRef.current) fileInputRef.current.value = "";
@@ -249,8 +276,21 @@ const CreateAssignmentModal: React.FC<Props> = ({ open, onClose }) => {
     e.preventDefault();
 
     const descriptionHtml = editorRef.current?.innerHTML || "";
+    const assignmentData = {
+      title: formData.title,
+      description: descriptionHtml,
+      createdDate: formData.createdDate,
+      dueDate: formData.dueDate,
+      attachedFiles: attachedFiles,
+    };
+
+    // Call the onSubmit callback if provided
+    if (onSubmit) {
+      onSubmit(assignmentData);
+    }
+
     // Here you'd call your backend; for now we just log
-    console.log("Form Submitted:", { ...formData, description: descriptionHtml });
+    console.log("Form Submitted:", assignmentData);
 
     setShowSuccess(true);
 
@@ -272,6 +312,17 @@ const CreateAssignmentModal: React.FC<Props> = ({ open, onClose }) => {
 
   const cancelCancelConfirm = () => {
     setShowCancelConfirm(false);
+  };
+
+  // Remove attached file
+  const handleRemoveFile = (index: number) => {
+    setAttachedFiles((prev) => prev.filter((_, i) => i !== index));
+  };
+
+  // Download or view file
+  const handleViewFile = (file: File) => {
+    const fileURL = URL.createObjectURL(file);
+    window.open(fileURL, '_blank');
   };
 
   // Hook up toggle UI when selection changes (optional): keep active state in sync with selection
@@ -565,6 +616,89 @@ const CreateAssignmentModal: React.FC<Props> = ({ open, onClose }) => {
               </div>
             </div>
           </div>
+
+          {/* ATTACHED FILES SECTION */}
+          {attachedFiles.length > 0 && (
+            <div style={{
+              ...styles.field,
+              border: "1px solid #d3d6e0",
+              borderRadius: "8px",
+              padding: "12px",
+              background: "#f9fafb",
+            }}>
+              <label style={styles.label}>Attached Files ({attachedFiles.length})</label>
+              <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+                {attachedFiles.map((file, index) => (
+                  <div
+                    key={index}
+                    style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                      padding: "10px 12px",
+                      background: "#ffffff",
+                      borderRadius: "6px",
+                      border: "1px solid #e5e7eb",
+                    }}
+                  >
+                    <div style={{ flex: 1 }}>
+                      <div style={{
+                        fontSize: "14px",
+                        fontWeight: "500",
+                        color: "#1f2937",
+                        wordBreak: "break-word",
+                      }}>
+                        {file.name}
+                      </div>
+                      <div style={{
+                        fontSize: "12px",
+                        color: "#9ca3af",
+                        marginTop: "4px",
+                      }}>
+                        {(file.size / 1024).toFixed(2)} KB
+                      </div>
+                    </div>
+                    <div style={{ display: "flex", gap: "8px", marginLeft: "12px" }}>
+                      <button
+                        type="button"
+                        onClick={() => handleViewFile(file)}
+                        style={{
+                          padding: "6px 12px",
+                          fontSize: "12px",
+                          backgroundColor: "#001f5b",
+                          color: "#ffffff",
+                          border: "none",
+                          borderRadius: "4px",
+                          cursor: "pointer",
+                          fontFamily: "inherit",
+                          whiteSpace: "nowrap",
+                        }}
+                      >
+                        View
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleRemoveFile(index)}
+                        style={{
+                          padding: "6px 12px",
+                          fontSize: "12px",
+                          backgroundColor: "#fee2e2",
+                          color: "#dc2626",
+                          border: "none",
+                          borderRadius: "4px",
+                          cursor: "pointer",
+                          fontFamily: "inherit",
+                          whiteSpace: "nowrap",
+                        }}
+                      >
+                        Remove
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
 
           {/* ACTION BUTTONS */}
           <div style={styles.actions}>
