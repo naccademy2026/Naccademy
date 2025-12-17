@@ -42,13 +42,14 @@ const Sidebar: React.FC<SidebarProps> = ({ activeSection, setActiveSection }) =>
     }
   }, [location.pathname]);
 
-  // const handleMenuClick = (item: MenuItem) => {
-  //   setActiveSection(item.id);
-  //   navigate(item.route);
-  // };
-
+  // ✅ Enhanced back button - goes to previous page in history
   const handleBackClick = () => {
-    navigate("/home");
+    // Check if there's history to go back to
+    if (window.history.length > 1) {
+      navigate(-1); // Go back to previous page
+    } else {
+      navigate("/home"); // Fallback to home if no history
+    }
   };
 
   return (
@@ -90,6 +91,10 @@ const Sidebar: React.FC<SidebarProps> = ({ activeSection, setActiveSection }) =>
 
         .back-button:hover {
           color: #111827;
+        }
+
+        .back-button:active {
+          transform: scale(0.98);
         }
 
         .menu-container {
@@ -145,8 +150,8 @@ const Sidebar: React.FC<SidebarProps> = ({ activeSection, setActiveSection }) =>
       `}</style>
 
       <aside className="sidebar-wrapper">
-        {/* Back Button */}
-        <button className="back-button" onClick={handleBackClick}>
+        {/* Back Button - Now navigates to previous page */}
+        <button className="back-button" onClick={handleBackClick} title="Go back">
           ← <span>nAcademy</span>
         </button>
 

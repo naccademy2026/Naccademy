@@ -1,5 +1,5 @@
-// src/components/Exam_Details.tsx
 import React, { useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
 import { FiMessageSquare } from "react-icons/fi";
 
 interface FileItem {
@@ -17,15 +17,10 @@ interface AssignmentData {
   image?: string;
 }
 
-interface ExamDetailsProps {
-  assignmentId: number;
-  onBack?: () => void;
-}
-
-const Exam_Details: React.FC<ExamDetailsProps> = ({ assignmentId}) => {
-  const [data, setData] = useState<{ assignments: AssignmentData[] } | null>(
-    null
-  );
+const Exam_Details: React.FC = () => {
+  const { assignmentId } = useParams<{ assignmentId: string }>();
+  
+  const [data, setData] = useState<{ assignments: AssignmentData[] } | null>(null);
   const [showCommentBox, setShowCommentBox] = useState(false);
   const [commentText, setCommentText] = useState("");
 
@@ -38,7 +33,7 @@ const Exam_Details: React.FC<ExamDetailsProps> = ({ assignmentId}) => {
 
   if (!data) return <div className="p-10">Loading...</div>;
 
-  const exam = data.assignments.find((a) => a.id === assignmentId);
+  const exam = data.assignments.find((a) => a.id === Number(assignmentId));
   if (!exam) return <div className="p-10">Assignment not found</div>;
 
   const getFileImage = (file: FileItem) => {
