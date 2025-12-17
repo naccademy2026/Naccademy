@@ -184,5 +184,4 @@ const AttendanceRolled: React.FC = () => {
     </Page>
   );
 };
-
 export default AttendanceRolled;

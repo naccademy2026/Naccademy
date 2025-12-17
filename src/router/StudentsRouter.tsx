@@ -33,6 +33,19 @@ export default function StudentsRouter() {
     setActiveSection(path || "home");
   }, [location.pathname]);
 
+  // ⭐ Extract ID safely
+  const extractId = () => {
+    if (!selectedView) return null;
+    if (!isNaN(Number(selectedView))) {
+      return Number(selectedView); 
+    }
+    if (selectedView.includes("-")) {
+      return Number(selectedView.split("-")[1]); 
+    }
+    return null;
+  };
+
+  const id = extractId();
   return (
     <div className="min-h-screen bg-white flex flex-col">
       <MergedHeader />
@@ -60,10 +73,9 @@ export default function StudentsRouter() {
             
             {/* Other Routes */}
             <Route path="/attendance" element={<Attendance />} />
-          
+    
             <Route path="/attendance/rolled" element={<AttendanceRolled />} />
             <Route path="/attendance/rolled/details/:id" element={<AttendanceCourseDetails />}/>
-
             <Route path="/placements" element={<Placement />} />
             
             {/* Profile Routes */}
