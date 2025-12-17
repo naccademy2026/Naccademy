@@ -38,16 +38,15 @@ export default function StudentsRouter() {
   const extractId = () => {
     if (!selectedView) return null;
     if (!isNaN(Number(selectedView))) {
-      return Number(selectedView); // module click
+      return Number(selectedView); 
     }
     if (selectedView.includes("-")) {
-      return Number(selectedView.split("-")[1]); // project-1 → 1
+      return Number(selectedView.split("-")[1]); 
     }
     return null;
   };
 
   const id = extractId();
-
   return (
     <div className="min-h-screen bg-white flex flex-col">
       <MergedHeader />
@@ -114,10 +113,9 @@ export default function StudentsRouter() {
             <Route path="/explore" element={<CourseDetails />} />
             <Route path="/classrooms" element={<ClassRoom />} />
             <Route path="/attendance" element={<Attendance />} />
-          
+    
             <Route path="/attendance/rolled" element={<AttendanceRolled />} />
             <Route path="/attendance/rolled/details/:id" element={<AttendanceCourseDetails />}/>
-
             <Route path="/placements" element={<Placement />} />
             <Route path="/profile" element={<ProfileLanding />} />
             <Route path="*" element={<Navigate to="/home" replace />} />

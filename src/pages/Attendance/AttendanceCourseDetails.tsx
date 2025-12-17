@@ -97,7 +97,6 @@ const TopicLeft = styled.div`
     font-size: 14px;
   }
 `;
-
 const TopicArrow = styled.span<{ open: boolean }>`
   display: inline-block;
   transform: rotate(${p => (p.open ? "180deg" : "0deg")});
