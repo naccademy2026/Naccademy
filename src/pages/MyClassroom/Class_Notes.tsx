@@ -1,16 +1,11 @@
-// src/components/Class_Notes.tsx
 import React, { useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
 import { FiMessageSquare } from "react-icons/fi";
 
 interface NotesFile {
   name: string;
   type: string;
   image: string;
-}
-
-interface ClassNotesProps {
-  assignmentId: number;
-  onBack?: () => void;
 }
 
 const placeholderImage = "/images/profile.png";
@@ -20,7 +15,9 @@ const normalizePath = (p?: string) => {
   return p.startsWith("/") ? p : `/${p}`;
 };
 
-const Class_Notes: React.FC<ClassNotesProps> = ({ assignmentId }) => {
+const Class_Notes: React.FC = () => {
+  const { assignmentId } = useParams<{ assignmentId: string }>();
+  
   const [data, setData] = useState<any>(null);
   const [showCommentInput, setShowCommentInput] = useState(false);
   const [commentText, setCommentText] = useState("");
@@ -30,7 +27,7 @@ const Class_Notes: React.FC<ClassNotesProps> = ({ assignmentId }) => {
     fetch("/MyClassrooms.json")
       .then((res) => res.json())
       .then((json) => {
-        const notes = json.assignments.find((a: any) => a.id === assignmentId);
+        const notes = json.assignments.find((a: any) => a.id === Number(assignmentId));
         setData(notes ?? null);
       })
       .catch(() => setData(null));

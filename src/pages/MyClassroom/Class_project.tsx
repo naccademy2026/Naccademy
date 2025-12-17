@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
 import { FiMessageSquare } from "react-icons/fi";
 
 interface AssignmentFile {
@@ -15,12 +16,9 @@ interface Assignment {
   image?: string;
 }
 
-interface ClassProjectProps {
-  assignmentId: number;
-  onBack: () => void;
-}
-
-const Class_Project: React.FC<ClassProjectProps> = ({ assignmentId, onBack }) => {
+const Class_Project: React.FC = () => {
+  const { assignmentId } = useParams<{ assignmentId: string }>();
+  
   const [assignment, setAssignment] = useState<Assignment | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -39,7 +37,7 @@ const Class_Project: React.FC<ClassProjectProps> = ({ assignmentId, onBack }) =>
       .then((res) => res.json())
       .then((data) => {
         const found = data.assignments.find(
-          (item: Assignment) => item.id === assignmentId
+          (item: Assignment) => item.id === Number(assignmentId)
         );
         setAssignment(found ?? null);
         setLoading(false);
