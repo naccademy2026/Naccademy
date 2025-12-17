@@ -24,7 +24,7 @@ const TitleCard = styled.div`
 `;
 const IllustrationCard = styled.div`
   background: #ffffff;
-  border-radius: 10px;
+  border-radius:10px;
   padding: 20px;
   margin-bottom: 20px;
 
@@ -86,7 +86,7 @@ const CourseCard = styled.div`
 
   img {
     width: 100%;
-    height: 125px;
+    height: 125px;.
     border-radius: 12px;
     object-fit: cover;
   }
