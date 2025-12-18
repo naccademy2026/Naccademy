@@ -154,6 +154,15 @@ const Class_Project: React.FC = () => {
               </div>
             </div>
           )}
+
+          {/* Display Comments */}
+          <div className="flex flex-col gap-3 mt-2">
+            {comments.map((comment, idx) => (
+              <div key={idx} className="bg-gray-50 rounded-lg p-3 border border-gray-200">
+                <p className="text-sm text-gray-700">{comment}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
 
@@ -213,6 +222,15 @@ const Class_Project: React.FC = () => {
               </div>
             </div>
           )}
+
+          {/* Display Private Comments */}
+          <div className="flex flex-col gap-3 mt-2">
+            {privateComments.map((comment, idx) => (
+              <div key={idx} className="bg-gray-50 rounded-lg p-3 border border-gray-200">
+                <p className="text-sm text-gray-700">{comment}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
 
