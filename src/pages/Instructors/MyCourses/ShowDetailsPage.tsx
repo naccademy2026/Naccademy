@@ -79,9 +79,6 @@ const ShowPeopleView: React.FC<{ onBack: () => void }> = ({ onBack }) => {
       `}</style>
 
       <div className="container">
-
-        <button className="back-btn" onClick={onBack}>← Back</button>
-
         {/* Instructors Section */}
         <div className="section-header">Instructors</div>
         <div className="list-container" style={{ height: "132px" }}>
