@@ -2,11 +2,13 @@ import React, { useState } from "react";
 import styled from "styled-components";
 import { useNavigate } from "react-router-dom";
 
+/* ================= IMAGES ================= */
 import imgTest from "../../assets/images/image_test.svg";
 import imgDiploma from "../../assets/images/image_diploma.svg";
 import imgJavaFS from "../../assets/images/image_javafullstack.svg";
 import imgJavaOld from "../../assets/images/image_javafull.svg";
 
+/* ================= TYPES ================= */
 type Course = {
   id: string;
   img: string;
@@ -14,6 +16,7 @@ type Course = {
   percent: string;
 };
 
+/* ================= STYLES ================= */
 
 const Page = styled.div`
   background: #f6f6f6;
@@ -103,6 +106,7 @@ const Percent = styled.span`
   font-weight: 600;
 `;
 
+/* ================= DATA ================= */
 
 const presentCourses: Course[] = [
   {
@@ -134,23 +138,34 @@ const previousCourses: Course[] = [
   },
 ];
 
+/* ================= COMPONENT ================= */
+
 const AttendanceRolled: React.FC = () => {
-  const [filter, setFilter] = useState("All");
+  const [filter, setFilter] = useState<"All" | "Present" | "Previous">("All");
   const navigate = useNavigate();
 
-  const renderCourse = (c: Course) => (
+  const renderCourse = (course: Course) => (
     <CourseRow
-      key={c.id}
-      onClick={() => navigate(`/attendance/rolled/details/${c.id}`)}
+      key={course.id}
+      role="button"
+      tabIndex={0}
+      onClick={() =>
+        navigate(`/attendance/rolled/details/${course.id}`)
+      }
+      onKeyDown={(e) => {
+        if (e.key === "Enter") {
+          navigate(`/attendance/rolled/details/${course.id}`);
+        }
+      }}
     >
       <Left>
-        <img src={c.img} alt={c.title} />
-        <CourseName>{c.title}</CourseName>
+        <img src={course.img} alt={course.title} />
+        <CourseName>{course.title}</CourseName>
       </Left>
 
       <Right>
-        <Percent>{c.percent}</Percent>
-        <span>⌄</span>
+        <Percent>{course.percent}</Percent>
+        <span aria-hidden="true">⌄</span>
       </Right>
     </CourseRow>
   );
@@ -160,10 +175,15 @@ const AttendanceRolled: React.FC = () => {
       <Card>
         <HeaderRow>
           <Title>Attendance</Title>
-          <Filter value={filter} onChange={(e) => setFilter(e.target.value)}>
-            <option>All</option>
-            <option>Present</option>
-            <option>Previous</option>
+          <Filter
+            value={filter}
+            onChange={(e) =>
+              setFilter(e.target.value as "All" | "Present" | "Previous")
+            }
+          >
+            <option value="All">All</option>
+            <option value="Present">Present</option>
+            <option value="Previous">Previous</option>
           </Filter>
         </HeaderRow>
 
@@ -184,4 +204,5 @@ const AttendanceRolled: React.FC = () => {
     </Page>
   );
 };
+
 export default AttendanceRolled;
