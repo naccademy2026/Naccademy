@@ -35,14 +35,11 @@ const CourseDetailsPage: React.FC = () => {
   const [course, setCourse] = useState<Course | null>(null);
   const [showCreateBatchModal, setShowCreateBatchModal] = useState(false);
   const [batches, setBatches] = useState<Batch[]>([]);
-  const [editingBatch, setEditingBatch] = useState<number | null>(null);
   const [showFilterDropdown, setShowFilterDropdown] = useState(false);
   const [selectedStatusFilter, setSelectedStatusFilter] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
   const [batchToDelete, setBatchToDelete] = useState<number | null>(null);
-  const [editFormData, setEditFormData] = useState<Batch | null>(null);
-  const [showEditModal, setShowEditModal] = useState(false);
 
   useEffect(() => {
     // First try to get course from location state
@@ -80,23 +77,6 @@ const CourseDetailsPage: React.FC = () => {
 
   const handleDeleteBatch = (index: number) => {
     setBatches(batches.filter((_, i) => i !== index));
-  };
-
-  const handleSave = (index: number) => {
-    if (editFormData) {
-      const updatedBatches = [...batches];
-      updatedBatches[index] = editFormData;
-      setBatches(updatedBatches);
-      setEditingBatch(null);
-      setEditFormData(null);
-      setShowEditModal(false);
-    }
-  };
-
-  const handleCancel = () => {
-    setEditingBatch(null);
-    setEditFormData(null);
-    setShowEditModal(false);
   };
 
   const handleBatchClick = (batch: Batch) => {
@@ -625,9 +605,6 @@ const CourseDetailsPage: React.FC = () => {
                         <td>
                           <div className="action-icons-wrapper">
                             <button className="edit-icon-btn" onClick={() => { 
-                              setEditingBatch(index); 
-                              setEditFormData({ ...batch }); 
-                              setShowEditModal(true);  // Add this line
                             }}>
                               <Edit2 width="18" height="18" />
                             </button>
