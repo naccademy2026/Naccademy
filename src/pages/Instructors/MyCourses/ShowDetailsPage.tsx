@@ -1,7 +1,7 @@
 import React from "react";
 import { peopleData } from "../../../data/data";
 
-const ShowPeopleView: React.FC<{ onBack: () => void }> = ({ onBack }) => {
+const ShowPeopleView: React.FC<{ onBack: () => void }> = () => {
   return (
     <div style={{ padding: "40px", background: "#f9fafb", minHeight: "100vh" }}>
       <style>{`
