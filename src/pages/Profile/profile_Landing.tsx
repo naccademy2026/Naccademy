@@ -1,8 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import nqaLogo from "../../assets/images/NQALogo.svg";
-// import ProfileCoursesViewAll from "./profile_CoursesViewAll";
-import ProfileCoursesViewAll from "./profile_CoursesViewAll";
 import InterestsDialogue from "../../components/common/home_InterstsDialogue";
 
 interface StatCardProps {
@@ -84,7 +82,7 @@ const ProfileLanding: React.FC = () => {
   const navigate = useNavigate();
   const [isInterestsOpen, setIsInterestsOpen] = useState(false);
   const [isReceiptOpen, setIsReceiptOpen] = React.useState(false);
-  const [selectedCourseId, setSelectedCourseId] = React.useState<number | null>(null);
+  const [, setSelectedCourseId] = React.useState<number | null>(null);
   const query = new URLSearchParams(window.location.search);
   const receiptId = query.get("receipt");
 
