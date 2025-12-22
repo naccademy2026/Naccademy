@@ -72,7 +72,7 @@ const courses: Course[] = [
 
 export const ProfileCoursesViewAll: React.FC = () => {
   const [isReceiptOpen, setIsReceiptOpen] = React.useState(false);
-  const [selectedCourseId, setSelectedCourseId] = React.useState<number | null>(null);
+  const [, setSelectedCourseId] = React.useState<number | null>(null);
   const receiptRef = React.useRef<HTMLDivElement>(null);  // ⭐ add here
 
   const query = new URLSearchParams(window.location.search);
