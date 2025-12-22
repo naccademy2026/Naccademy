@@ -40,6 +40,9 @@ const CourseDetailsPage: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
   const [batchToDelete, setBatchToDelete] = useState<number | null>(null);
+  const [showEditModal, setShowEditModal] = useState(false);
+  const [batchToEdit, setBatchToEdit] = useState<Batch | null>(null);
+  const [editingBatchIndex, setEditingBatchIndex] = useState<number | null>(null);
 
   useEffect(() => {
     // First try to get course from location state
@@ -77,6 +80,37 @@ const CourseDetailsPage: React.FC = () => {
 
   const handleDeleteBatch = (index: number) => {
     setBatches(batches.filter((_, i) => i !== index));
+  };
+
+  const handleEditBatch = (batch: Batch, index: number) => {
+    setBatchToEdit(batch);
+    setEditingBatchIndex(index);
+    setShowEditModal(true);
+  };
+
+  const handleUpdateBatch = (batchData: any) => {
+    if (editingBatchIndex !== null) {
+      const updatedBatches = [...batches];
+      updatedBatches[editingBatchIndex] = {
+        batchCode: batchData.batchCode,
+        batchName: batchData.batchName,
+        sessionDate: batchData.sessionDate,
+        time: batchData.sessionTime,
+        status: batchData.status === "Status" ? "Yet to Start" : batchData.status,
+        students: batchData.students || batches[editingBatchIndex].students,
+        sessionLink: batchData.sessionLink,
+      };
+      setBatches(updatedBatches);
+      setShowEditModal(false);
+      setBatchToEdit(null);
+      setEditingBatchIndex(null);
+    }
+  };
+
+  const handleCancelEdit = () => {
+    setShowEditModal(false);
+    setBatchToEdit(null);
+    setEditingBatchIndex(null);
   };
 
   const handleBatchClick = (batch: Batch) => {
@@ -604,8 +638,7 @@ const CourseDetailsPage: React.FC = () => {
                         <td><a href={batch.sessionLink} className="session-link" target="_blank" rel="noreferrer">Link</a></td>
                         <td>
                           <div className="action-icons-wrapper">
-                            <button className="edit-icon-btn" onClick={() => { 
-                            }}>
+                            <button className="edit-icon-btn" onClick={() => handleEditBatch(batch, index)}>
                               <Edit2 width="18" height="18" />
                             </button>
                             <button className="delete-icon-btn" onClick={() => { setBatchToDelete(index); setShowDeleteConfirm(true); }}>
@@ -642,6 +675,14 @@ const CourseDetailsPage: React.FC = () => {
         isOpen={showCreateBatchModal}
         onClose={() => setShowCreateBatchModal(false)}
         onSubmit={handleCreateBatch}
+      />
+
+      <CreateBatchModal
+        isOpen={showEditModal}
+        onClose={handleCancelEdit}
+        onSubmit={handleUpdateBatch}
+        initialData={batchToEdit}
+        isEditMode={true}
       />
     </div>
   );
