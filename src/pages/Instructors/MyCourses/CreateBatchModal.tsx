@@ -2,13 +2,25 @@ import React, { useEffect, useState } from "react";
 import { X } from "lucide-react";
 import CalendarIcon from "../../../assets/icons/state_Calendericon.svg";
 
+interface Batch {
+  batchCode: string;
+  batchName: string;
+  sessionDate: string;
+  time: string;
+  status: string;
+  students: number;
+  sessionLink: string;
+}
+
 interface CreateBatchModalProps {
   isOpen: boolean;
   onClose: () => void;
   onSubmit: (batchData: any) => void;
+  initialData?: Batch | null;
+  isEditMode?: boolean;
 }
 
-const CreateBatchModal: React.FC<CreateBatchModalProps> = ({ isOpen, onClose, onSubmit }) => {
+const CreateBatchModal: React.FC<CreateBatchModalProps> = ({ isOpen, onClose, onSubmit, initialData, isEditMode = false }) => {
   const [batchCode, setBatchCode] = useState("NQA-202511-01-JAVA");
   const [batchName, setBatchName] = useState("NQA-20251125-JAVA");
   const [createdDate, setCreatedDate] = useState("");
@@ -23,15 +35,34 @@ const CreateBatchModal: React.FC<CreateBatchModalProps> = ({ isOpen, onClose, on
   const [currentMonth, setCurrentMonth] = useState(new Date());
 
   const statusOptions = ["Yet to Start", "In-progress", "Completed"];
+  
   useEffect(() => {
-  // Auto-fill created date (today)
-  const today = new Date();
-  const d = String(today.getDate()).padStart(2, "0");
-  const m = String(today.getMonth() + 1).padStart(2, "0");
-  const y = today.getFullYear();
-
-  setCreatedDate(`${d}/${m}/${y}`);
-}, []);
+    if (isEditMode && initialData) {
+      // Pre-fill form with batch data for editing
+      setBatchCode(initialData.batchCode);
+      setBatchName(initialData.batchName);
+      setSessionDate(initialData.sessionDate);
+      setSessionTime(initialData.time);
+      setStatus(initialData.status);
+      setSessionLink(initialData.sessionLink);
+    } else {
+      // Reset to defaults for creating new batch
+      setBatchCode("NQA-202511-01-JAVA");
+      setBatchName("NQA-20251125-JAVA");
+      setSessionDate("");
+      setSessionTime("00:00 AM/PM");
+      setStatus("Status");
+      setSessionLink("https://meet.google.com/xyz-abcd-efg");
+      setBatchLink("https://chat.whatsapp.com/nAcademy-LearningHub-Invite");
+    }
+    
+    // Auto-fill created date (today)
+    const today = new Date();
+    const d = String(today.getDate()).padStart(2, "0");
+    const m = String(today.getMonth() + 1).padStart(2, "0");
+    const y = today.getFullYear();
+    setCreatedDate(`${d}/${m}/${y}`);
+  }, [isOpen, initialData, isEditMode]);
   const handleSubmit = () => {
     const batchData = {
       batchCode,
@@ -457,7 +488,7 @@ const CreateBatchModal: React.FC<CreateBatchModalProps> = ({ isOpen, onClose, on
       <div className="modal-overlay" onClick={onClose}>
         <div className="modal-content" onClick={(e) => e.stopPropagation()}>
           <div className="modal-header">
-            <h2 className="modal-title">Create Batch</h2>
+            <h2 className="modal-title">{isEditMode ? "Edit Batch" : "Create Batch"}</h2>
             <button className="close-button" onClick={onClose}>
               <X width="24" height="24" />
             </button>
@@ -638,7 +669,7 @@ const CreateBatchModal: React.FC<CreateBatchModalProps> = ({ isOpen, onClose, on
               Cancel
             </button>
             <button className="btn btn-create" onClick={handleSubmit}>
-              Create
+              {isEditMode ? "Save" : "Create"}
             </button>
           </div>
         </div>
