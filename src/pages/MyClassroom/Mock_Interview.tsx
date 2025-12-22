@@ -1,6 +1,5 @@
-// src/components/MockInterviewDetails.tsx
 import React, { useEffect, useState } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams } from "react-router-dom";
 
 /* MESSAGE ICON – SAME AS BEFORE */
 const MessageIcon = () => (
@@ -33,9 +32,8 @@ interface MockInterview {
 }
 
 const MockInterviewDetails: React.FC = () => {
-  const { id } = useParams();
-  const interviewId = Number(id);
-  const navigate = useNavigate();
+  const { interviewId } = useParams<{ interviewId: string }>();
+  const id = Number(interviewId);
 
   const [data, setData] = useState<MockInterview | null>(null);
   const [showCommentBox, setShowCommentBox] = useState(false);
@@ -46,12 +44,12 @@ const MockInterviewDetails: React.FC = () => {
       .then((res) => res.json())
       .then((json) => {
         const found = json.mockInterviews.find(
-          (item: any) => item.id === interviewId
+          (item: any) => item.id === id
         );
         setData(found ?? json.mockInterviews[0]);
       })
       .catch((err) => console.error("Fetch Error:", err));
-  }, [interviewId]);
+  }, [id]);
 
   if (!data) return <div className="p-10 text-lg">Loading...</div>;
 

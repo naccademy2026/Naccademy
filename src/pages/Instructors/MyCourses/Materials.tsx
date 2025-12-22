@@ -53,10 +53,6 @@ const Materials: React.FC<MaterialsProps> = () => {
     setMaterials([...materials, newMaterial]);
   };
 
-  function setShowUpload(arg0: boolean) {
-    throw new Error("Function not implemented.");
-  }
-
   return (
     <div style={{ padding: "0px", backgroundColor: "#f9fafb", minHeight: "100vh" }}>
       <style>{`

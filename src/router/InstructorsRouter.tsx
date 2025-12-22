@@ -11,7 +11,11 @@ import InstructorSidebar from "../components/layout/default_Sidebar/InstructorSi
 // Pages
 // =====================
 import InstructorHome from "../pages/Instructors/InstructorHome";
-import MyCourses  from "../pages/Instructors/MyCourses/MyCourses";
+import MyCoursesPage from "../pages/Instructors/MyCourses/MyCoursesPage";
+import CourseDetailsPage from "../pages/Instructors/MyCourses/CourseDetailsPage";
+import BatchDetailsPage from "../pages/Instructors/MyCourses/BatchDetailsPage";
+import ShowPeopleView from "../pages/Instructors/MyCourses/ShowDetailsPage";
+
 import InstructorAttendance from "../pages/Instructors/InstructorAttend/InstructorAttendance";
 import CourseAttendanceDetail from "../pages/Instructors/InstructorAttend/CourseAttendanceDetail";
 import InstructProfilePage from "../pages/Instructors/ProfilePage";
@@ -43,12 +47,7 @@ const InstructorRouter: React.FC = () => {
           activeSection={activeSection}
           setActiveSection={setActiveSection}
         />
-
-        {/* MAIN CONTENT */}
-        <main
-          className="flex-1 overflow-auto"
-          style={{ marginLeft: "280px" }}
-        >
+        <main className="flex-1 overflow-auto" style={{ marginLeft: "280px", marginTop: 0, marginBottom: 0 }}>
           <Routes>
             {/* HOME */}
             <Route path="home" element={<InstructorHome />} />
@@ -62,9 +61,11 @@ const InstructorRouter: React.FC = () => {
               path="attendance"
               element={<InstructorAttendance />}
             />
-            <Route path="courses" element={<MyCourses onViewMore={function (): void {
-              throw new Error("Function not implemented.");
-            } }/>} />
+            <Route path="/courses" element={<MyCoursesPage />} />
+            <Route path="/course/:courseId" element={<CourseDetailsPage />} />
+            <Route path="/course/:courseId/batch/:batchCode" element={<BatchDetailsPage />} />
+            <Route path="/course/:courseId/people" element={<ShowPeopleView onBack={() => {}} />} />
+            <Route path="/course/:courseId/batch/:batchCode/people" element={<ShowPeopleView onBack={() => {}} />} />
             {/* PROFILE */}
             <Route
               path="profile"

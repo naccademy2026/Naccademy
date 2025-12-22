@@ -1,8 +1,10 @@
 // src/pages/Home/Home.tsx
-import React, { useState, useEffect } from "react";
-import HeroImage from "../../assets/images/image_HomeCarousel.svg";
+import React, { useState } from "react";
+//import HeroImage from "../../assets/images/image_HomeCarousel.svg";
 import InterestsDialogue from "../../components/common/home_InterstsDialogue";
 import PlacementImage from "../../assets/images/home_image_Placement.svg";
+import HeroCarousel from "../../components/home/hero_carousel";
+
 
 const Home: React.FC = () => {
   const [showInterestsDialogue, setShowInterestsDialogue] = useState(true);
@@ -26,8 +28,9 @@ const Home: React.FC = () => {
         isOpen={showInterestsDialogue}
         onClose={handleCloseDialogue}
       />
-      <div className="w-full min-h-screen bg-white" style={{ paddingLeft: "50px", paddingRight: "80px", paddingTop: "10px" }}>
-      {/* Hero Section */}
+      <div className="w-full min-h-screen" style={{ paddingLeft: "50px", paddingRight: "80px", paddingTop: "10px" }}>
+
+      {/* Hero Section
       <section className="relative w-full h-[500px] bg-gradient-to-r from-blue-50 to-indigo-50 flex items-center justify-center overflow-hidden rounded-lg">
         <img src={HeroImage} alt="Hero" className="absolute inset-0 w-full h-full object-cover opacity-50 rounded-lg" />
         <div className="relative z-10 text-center px-6 max-w-4xl">
@@ -41,7 +44,8 @@ const Home: React.FC = () => {
             Explore Courses
           </button>
         </div>
-      </section>
+      </section> */}
+      <HeroCarousel />
 
       {/* Ongoing Batches Section */}
       <section className="py-16">

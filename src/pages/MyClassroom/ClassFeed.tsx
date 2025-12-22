@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { useParams, useNavigate } from "react-router-dom";
 
 interface FeedItem {
   id: number;
@@ -19,35 +20,43 @@ interface ClassFeedData {
   feed: FeedItem[];
 }
 
-interface ClassFeedProps {
-  moduleId: number;
-  onBack?: () => void;
-  onShowPeople?: () => void;
-  onProjectClick?: (id: number) => void;
-  onExamClick?: (id: number) => void;
-  onNotesClick?: (id: number) => void;
-  onMockClick?: (id: number) => void;
-}
-
-const ClassFeed: React.FC<ClassFeedProps> = ({
-  moduleId,
-  onShowPeople,
-  onProjectClick,
-  onExamClick,
-  onNotesClick,
-  onMockClick,
-}) => {
+const ClassFeed: React.FC = () => {
+  const { moduleId } = useParams<{ moduleId: string }>();
+  const navigate = useNavigate();
+  
   const [data, setData] = useState<ClassFeedData | null>(null);
   const [filterType, setFilterType] = useState("All");
 
   useEffect(() => {
-    fetchClassFeed();
+    if (moduleId) {
+      fetchClassFeed();
+    }
   }, [moduleId]);
 
   const fetchClassFeed = async () => {
     const response = await fetch("/MyClassrooms.json");
     const json = await response.json();
-    setData(json.classFeedData[moduleId.toString()]);
+    setData(json.classFeedData[moduleId!]);
+  };
+
+  const handleShowPeople = () => {
+    navigate(`/classrooms/${moduleId}/people`);
+  };
+
+  const handleProjectClick = (id: number) => {
+    navigate(`/classrooms/${moduleId}/project/${id}`);
+  };
+
+  const handleExamClick = (id: number) => {
+    navigate(`/classrooms/${moduleId}/exam/${id}`);
+  };
+
+  const handleNotesClick = (id: number) => {
+    navigate(`/classrooms/${moduleId}/notes/${id}`);
+  };
+
+  const handleMockClick = (id: number) => {
+    navigate(`/classrooms/${moduleId}/mock/${id}`);
   };
 
   if (!data) {
@@ -118,7 +127,7 @@ const ClassFeed: React.FC<ClassFeedProps> = ({
 
                   {/* Show All People Button - Below avatars */}
                   <button
-                    onClick={onShowPeople}
+                    onClick={handleShowPeople}
                     className="font-['Mada'] font-normal text-xs sm:text-[12px] leading-[100%] text-white hover:underline cursor-pointer transition-all whitespace-nowrap"
                   >
                     Show all people
@@ -162,19 +171,19 @@ const ClassFeed: React.FC<ClassFeedProps> = ({
                 onClick={() => {
                   // Route based on title content
                   if (item.title.includes("Mock")) {
-                    onMockClick?.(item.id);
+                    handleMockClick(item.id);
                     return;
                   }
                   if (item.title === "Exam Details") {
-                    onExamClick?.(item.id);
+                    handleExamClick(item.id);
                     return;
                   }
                   if (item.title.includes("Notes")) {
-                    onNotesClick?.(item.id);
+                    handleNotesClick(item.id);
                     return;
                   }
                   // Default to project click
-                  onProjectClick?.(item.id);
+                  handleProjectClick(item.id);
                 }}
                 className={`flex items-start sm:items-center bg-white py-4 sm:py-[18px] px-3 sm:px-4 lg:px-6 gap-3 sm:gap-4 lg:gap-[17px] rounded-lg border border-[#E1E1E1] cursor-pointer hover:bg-gray-50 transition ${
                   index === 0 ? 'mt-2' : 'mt-3 sm:mt-4 lg:mt-5'

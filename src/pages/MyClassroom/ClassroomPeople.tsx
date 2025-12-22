@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { useParams } from "react-router-dom";
 
 interface Person {
   id: number;
@@ -12,17 +13,16 @@ interface PeopleData {
   classmates: Person[];
 }
 
-interface ClassroomPeopleProps {
-  moduleId: number;
-  onBack?: () => void;
-}
-
-const ClassroomPeople: React.FC<ClassroomPeopleProps> = ({ moduleId }) => {
+const ClassroomPeople: React.FC = () => {
+  const { moduleId } = useParams<{ moduleId: string }>();
+  
   const [peopleData, setPeopleData] = useState<PeopleData | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetchPeopleData();
+    if (moduleId) {
+      fetchPeopleData();
+    }
   }, [moduleId]);
 
   const fetchPeopleData = async () => {
@@ -30,7 +30,7 @@ const ClassroomPeople: React.FC<ClassroomPeopleProps> = ({ moduleId }) => {
       const response = await fetch("./MyClassrooms.json");
       const json = await response.json();
       
-      const data = json.peopleBatchData?.[moduleId.toString()];
+      const data = json.peopleBatchData?.[moduleId!];
       
       if (data) {
         setPeopleData(data);

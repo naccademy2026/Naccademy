@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
 import { X } from "lucide-react";
-import CalendarIcon from "../../../assets/icons/state_Calendericon.svg";
 
 interface Batch {
   batchCode: string;
@@ -30,7 +29,7 @@ const CreateBatchModal: React.FC<CreateBatchModalProps> = ({ isOpen, onClose, on
   const [sessionLink, setSessionLink] = useState("https://meet.google.com/xyz-abcd-efg");
   const [batchLink, setBatchLink] = useState("https://chat.whatsapp.com/nAcademy-LearningHub-Invite");
   const [showStatusDropdown, setShowStatusDropdown] = useState(false);
-  const [showCreatedDatePicker, setShowCreatedDatePicker] = useState(false);
+  const [, setShowCreatedDatePicker] = useState(false);
   const [showSessionDatePicker, setShowSessionDatePicker] = useState(false);
   const [currentMonth, setCurrentMonth] = useState(new Date());
 

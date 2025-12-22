@@ -26,9 +26,6 @@ interface AssignmentReviewProps {
 }
 
 const AssignmentReview: React.FC<AssignmentReviewProps> = ({
-  assignmentId,
-  course,
-  batch,
   onBack,
 }) => {
   const reviewData = [
@@ -123,6 +120,7 @@ const AssignmentReview: React.FC<AssignmentReviewProps> = ({
           color: #000000;
           font-weight: 500;
           margin: 0;
+          text-align: center;
         }
 
         /* Review Section */
@@ -179,7 +177,7 @@ const AssignmentReview: React.FC<AssignmentReviewProps> = ({
           font-size: 13px;
           font-weight: 600;
           color: #000000;
-          text-align: left;
+          text-align: center;
           border-bottom: 1px solid #e5e7eb;
         }
 
@@ -188,6 +186,7 @@ const AssignmentReview: React.FC<AssignmentReviewProps> = ({
           font-size: 14px;
           color: #374151;
           border-bottom: 1px solid #e5e7eb;
+          text-align: center;
         }
 
         .review-table tbody tr:hover {

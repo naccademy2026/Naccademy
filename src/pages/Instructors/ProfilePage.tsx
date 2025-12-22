@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { instructorProfileData } from '../../data/data';
 import { Edit2, X, Check } from 'lucide-react';
 
