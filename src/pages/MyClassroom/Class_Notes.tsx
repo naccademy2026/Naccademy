@@ -106,7 +106,13 @@ const Class_Notes: React.FC = () => {
               <FiMessageSquare size={18} />
               <button
                 onClick={() => setShowCommentInput(true)}
-                className="underline text-[16px]"
+                className="text-[14px]
+    text-black
+    border-b-2
+    border-black
+    pb-[2px]
+    font-medium
+  "
               >
                 Add comment
               </button>

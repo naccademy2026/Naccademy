@@ -161,7 +161,7 @@ const MockInterviewDetails: React.FC = () => {
                 <MessageIcon />
                 <button
                   onClick={() => setShowCommentBox(true)}
-                  className="text-[20px] underline text-[#5E5E5E] font-medium"
+                  className="text-[14px] text-black border-b-2 border-black pb-[2px] font-medium"
                 >
                   Add comment
                 </button>
