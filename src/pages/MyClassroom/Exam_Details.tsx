@@ -87,12 +87,12 @@ const Exam_Details: React.FC = () => {
         </div>
 
         {/* ================= BEFORE EXAM ================= */}
-        <div className="bg-white rounded-[8px] p-[24px] shadow-sm flex flex-col gap-4">
-          <h3 className="text-[15px] font-semibold">Before the interview</h3>
+        <div className="bg-white rounded-[8px] p-[24px] shadow-sm flex flex-col gap-3">
+          <h3 className="font-mada text-[20px] font-normal leading-[100%] text-black mb-2">Before the interview</h3>
 
-          <ul className="list-disc pl-6 text-[13px] leading-[20px] text-gray-700">
+          <ul className="list-disc pl-6 font-mada text-[16px] font-normal leading-[150%] text-gray-700 space-y-0">
             {exam.instructions.map((item, idx) => (
-              <li key={idx}>{item}</li>
+              <li key={idx} className="m-0 p-0">{item}</li>
             ))}
           </ul>
 
@@ -101,18 +101,19 @@ const Exam_Details: React.FC = () => {
             {exam.files.map((file, idx) => (
               <div
                 key={idx}
-                className="w-[499.5px] h-[82px] border border-[#E1E1E1] rounded-lg bg-white flex items-center pl-4"
+                className="w-[499.5px] border border-[#E1E1E1]
+             rounded-lg bg-white flex items-stretch pl-4"
               >
                 <div className="flex flex-col">
                   <p className="text-[14px] font-medium">{file.name}</p>
                   <p className="text-[12px] text-gray-500">{file.type}</p>
                 </div>
 
-                <div className="ml-auto w-[80px] h-[76px] rounded-[8px] overflow-hidden border">
+                <div className="ml-auto w-[80px] h-full rounded-[8px] overflow-hidden border">
                   <img
                     src={getFileImage(file)}
                     alt={file.name}
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover block"
                   />
                 </div>
               </div>
@@ -122,14 +123,22 @@ const Exam_Details: React.FC = () => {
 
         {/* ================= COMMENTS ================= */}
         <div className="bg-white rounded-[8px] p-[24px] shadow-sm flex flex-col gap-4">
-          <h3 className="text-[15px] font-semibold">Class Comments</h3>
+          <h3 className="font-mada text-[20px] font-medium leading-[100%] text-black">Class Comments</h3>
 
           {!showCommentBox && (
             <div className="flex items-center gap-[10px]">
               <FiMessageSquare size={18} className="text-gray-600" />
               <button
                 onClick={() => setShowCommentBox(true)}
-                className="text-[14px] text-gray-600 border-b border-gray-300 pb-[2px]"
+                className="text-[14px]
+    text-black
+    border-b-2
+    border-[#0A2B5E]
+    pb-[2px]
+    font-medium
+    hover:text-[#031D4F]
+    hover:border-[#031D4F]
+  "
               >
                 Add comment
               </button>
