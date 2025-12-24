@@ -1,7 +1,7 @@
-import React from 'react';
+
 import { MapPin, Building2, Clock } from 'lucide-react';
 
-export default function job_Details() {
+export default function Job_Details() {
   return (
     <div style={{ minHeight: '100vh', backgroundColor: '#f5f5f5' }}>
       {/* Main Content */}

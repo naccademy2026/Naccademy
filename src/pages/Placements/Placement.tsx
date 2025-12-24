@@ -1,6 +1,4 @@
-import React from "react";
 import { useNavigate } from "react-router-dom";
-import personal_details from "./Personal_Details";
 
 export default function Placement() {
   const navigate = useNavigate();

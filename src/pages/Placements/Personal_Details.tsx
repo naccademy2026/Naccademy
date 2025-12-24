@@ -1,7 +1,11 @@
 import React, { useState } from "react";
-import { Calendar, X, Plus } from "lucide-react";
-import { useNavigate } from "react-router-dom";
-import Enroled_placement from "./Enroled_palcement";
+import {  X, Plus, User, Upload } from "lucide-react";
+import {
+  countries,
+  getStatesByCountry,
+  getCitiesByCountryAndState,
+} from  "./DynamicData";
+
 /**
  * MultiStepForm.tsx
  * Single-component multi-step form combining:
@@ -52,15 +56,15 @@ const steps = [
   "Certification",
 ];
 
-const Personal_Details: React.FC = () => {
+const Personal_Details: React.FC = () => { 
   const [step, setStep] = useState<number>(0);
 
 
-     const navigate =  useNavigate();
+    // const navigate =  useNavigate();
 
-     const handleEnrollment=()=>{
-      navigate("/enroled_placement")
-     }
+    //  const handleEnrollment = ()=>{
+    //   navigate("/enroled_placement")
+    //  }
   /* -------------------------------
      Personal state
      ------------------------------- */
@@ -70,12 +74,14 @@ const Personal_Details: React.FC = () => {
     lastName: "",
     email: "",
     mobile: "",
-    languages: ["Kannada", "Hindi", "English"],
+    languages: ["Kannada", "Hindi", "English","Tamil"],
     languageInput: "",
     address: "",
     country: "India",
     state: "Karnataka",
     city: "Bengaluru",
+    avatar: null as File | null,
+    avatarPreview: "" as string,
   });
 
   /* -------------------------------
@@ -97,14 +103,16 @@ const Personal_Details: React.FC = () => {
       resultFormat: "",
       result: "",
     },
-    higher: {
-      degree: "",
-      fieldOfStudy: "",
-      institutionName: "",
-      yearOfPassing: "",
-      resultFormat: "",
-      result: "",
-    },
+    higher: [
+      {
+        degree: "",
+        fieldOfStudy: "",
+        institutionName: "",
+        yearOfPassing: "",
+        resultFormat: "",
+        result: "",
+      },
+    ],
   });
 
   /* -------------------------------
@@ -139,7 +147,7 @@ const Personal_Details: React.FC = () => {
       rolesResponsibilities: "",
     },
   ]);
-  const [currentProjectIndex, setCurrentProjectIndex] = useState(0);
+  //const [currentProjectIndex, setCurrentProjectIndex] = useState(0);
 
   /* -------------------------------
      Skills & Links state
@@ -179,18 +187,107 @@ const Personal_Details: React.FC = () => {
     },
   ]);
 
+  // Dynamic states and cities from DynamicData
+  const [availableStates, setAvailableStates] = useState<string[]>(getStatesByCountry("India"));
+  const [availableCities, setAvailableCities] = useState<string[]>(getCitiesByCountryAndState("India", "Karnataka"));
+
+  const resultFormatOptions = ["Percentage", "CGPA", "GPA", "Grade", "Other"];
+  const boardTypeOptions = [
+    "CBSE",
+    "ICSE",
+    "State Board",
+    "IB",
+    "Cambridge (IGCSE)",
+    "Other",
+  ];
+  const puStreamOptions = ["Science", "Commerce", "Arts", "Vocational", "Other"];
+  const degreeOptions = [
+    "B.E / B.Tech",
+    "B.Sc",
+    "B.Com",
+    "B.A",
+    "M.E / M.Tech",
+    "M.Sc",
+    "MBA",
+    "Diploma",
+    "Other",
+  ];
+  const fieldOfStudyOptions = [
+    "Computer Science",
+    "Information Technology",
+    "Electronics",
+    "Mechanical",
+    "Civil",
+    "Electrical",
+    "Commerce",
+    "Arts",
+    "Management",
+    "Other",
+  ];
+  const employmentTypeOptions = [
+    "Full-time",
+    "Part-time",
+    "Internship",
+    "Contract",
+    "Freelance",
+    "Temporary",
+    "Volunteer",
+    "Apprenticeship",
+    "Other",
+  ];
+  const workModeOptions = [
+    "On-site",
+    "Remote",
+    "Hybrid",
+    "Field",
+    "Shift-based",
+    "Other",
+  ];
+  const experienceLocationOptions = [...availableCities, "Remote", "Multiple Locations", "Other"];
+
+
   /* -------------------------------
      Navigation helpers
      ------------------------------- */
   const next = () => setStep((s) => Math.min(s + 1, steps.length - 1));
   const prev = () => setStep((s) => Math.max(s - 1, 0));
-  const goto = (index: number) => setStep(index);
+  //const goto = (index: number) => setStep(index);
 
   /* -------------------------------
      Personal handlers
      ------------------------------- */
-  const updatePersonal = (field: string, value: any) =>
-    setPersonal((p) => ({ ...p, [field]: value }));
+  const updatePersonal = (field: string, value: any) => {
+    // When country changes, update states and cities
+    if (field === "country") {
+      const newStates = getStatesByCountry(value);
+      const newCities = getCitiesByCountryAndState(value, newStates[0]);
+      
+      setAvailableStates(newStates);
+      setAvailableCities(newCities);
+      
+      setPersonal((p) => ({
+        ...p,
+        country: value,
+        state: newStates[0] || "",
+        city: newCities[0] || "",
+      }));
+    }
+    // When state changes, update cities
+    else if (field === "state") {
+      const newCities = getCitiesByCountryAndState(personal.country as "India" | "United States" | "United Kingdom" | "Canada" | "Australia" | "Germany" | "France" | "Japan" | "China" | "Singapore" | "UAE" | "Brazil" | "South Africa", value);
+      setAvailableCities(newCities);
+      
+      setPersonal((p) => ({
+        ...p,
+        state: value,
+        city: newCities[0] || "",
+      }));
+    }
+    // For all other fields
+    else {
+      setPersonal((p) => ({ ...p, [field]: value }));
+    }
+  };
 
   const addLanguage = () => {
     const v = personal.languageInput.trim();
@@ -237,29 +334,24 @@ const Personal_Details: React.FC = () => {
   /* -------------------------------
      Projects handlers
      ------------------------------- */
-  const addProject = () =>
-    setProjects((p) => [
-      ...p,
-      {
-        id: Date.now(),
-        projectTitle: "",
-        projectType: "",
-        startDate: "",
-        endDate: "",
-        currentlyWorking: false,
-        description: "",
-        rolesResponsibilities: "",
-      },
-    ]);
+const addProject = () => {
+  setProjects((prev) => [
+    ...prev,
+    {
+      id: Date.now(),
+      projectTitle: "",
+      projectType: "",
+      startDate: "",
+      endDate: "",
+      currentlyWorking: false,
+      description: "",
+      rolesResponsibilities: "",
+    },
+  ]);
+};
 
   const removeProject = (idx: number) => {
-    setProjects((p) => {
-      const updated = p.filter((_, i) => i !== idx);
-      if (currentProjectIndex >= updated.length) {
-        setCurrentProjectIndex(Math.max(0, updated.length - 1));
-      }
-      return updated.length ? updated : p;
-    });
+    setProjects((p) => p.filter((_, i) => i !== idx));
   };
 
   const updateProjectField = (idx: number, field: keyof ProjectItem, value: any) =>
@@ -382,7 +474,7 @@ const StepIndicator = () => {
      Each step UI (kept close to original markup)
      ------------------------------- */
   return (
-    <div className="flex justify-start items-start bg-gray-50 min-h-screen p-6">
+    <div className="flex justify-center items-start bg-gray-50 min-h-screen p-6">
   <div className="w-[805px] bg-white p-5">
     <div className="w-full pt-5 px-6 pb-5 gap-10 rounded-lg border border-gray-200 bg-white">
 
@@ -390,66 +482,113 @@ const StepIndicator = () => {
 
         {/* ---------- STEP: PERSONAL ---------- */}
         {step === 0 && (
-          <div className="space-y-6">
+          <div className="space-y-5">
             <div className="p-6 bg-white shadow rounded-xl w-full">
               <h2 className="text-lg font-semibold mb-4 text-left">Personal Info</h2>
 
               {/* Avatar + Names */}
-              <div className="flex items-start gap-4 mb-6">
-                <div className="w-20 h-20 rounded-full bg-gray-200 flex items-center justify-center text-4xl">👤</div>
+{/* Avatar + All Inputs */}
+<div className="flex items-start gap-6 mb-6">
 
-                <div className="flex-1 grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <div className="flex flex-col text-left">
-                    <span className="text-sm text-gray-600 mb-1">First Name *</span>
-                    <input
-                      value={personal.firstName}
-                      onChange={(e) => updatePersonal("firstName", e.target.value)}
-                      className="border border-gray-300 p-2 rounded w-full"
-                    />
-                  </div>
+  {/* Avatar uploader (UNCHANGED) */}
+  <div className="relative">
+<label
+  className="
+    relative
+    w-[120px]
+    h-[120px]
+    rounded-[100px]
+    bg-gray-100
+    flex
+    items-center
+    justify-center
+    cursor-pointer">
+  {/* Center User Icon */}
+  <User className="w-12 h-12 text-gray-600" />
 
-                  <div className="flex flex-col text-left">
-                    <span className="text-sm text-gray-600 mb-1">Middle Name</span>
-                    <input
-                      value={personal.middleName}
-                      onChange={(e) => updatePersonal("middleName", e.target.value)}
-                      className="border border-gray-300 p-2 rounded w-full"
-                    />
-                  </div>
+  {/* Upload Icon */}
+  <div
+    className="
+      absolute
+      bottom-0
+      right-0
+      w-[32px]
+      h-[32px]
+      rounded-full
+      bg-[#FFFFFF]
+      flex
+      items-center
+      justify-center
+      opacity-100
+      px-[10px]
+    "
+  >
+    <Upload className="w-13.9px h-13.9px text-[#1D1B20]" />
+  </div>
 
-                  <div className="flex flex-col text-left">
-                    <span className="text-sm text-gray-600 mb-1">Last Name *</span>
-                    <input
-                      value={personal.lastName}
-                      onChange={(e) => updatePersonal("lastName", e.target.value)}
-                      className="border border-gray-300 p-2 rounded w-full"
-                    />
-                  </div>
-                </div>
-              </div>
+  {/* Hidden File Input */}
+  <input type="file" className="hidden" />
+</label>
+  </div>
 
-              {/* Email + Phone */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-                <div className="flex flex-col text-left">
-                  <span className="text-sm text-gray-600 mb-1">Email *</span>
-                  <input
-                    value={personal.email}
-                    onChange={(e) => updatePersonal("email", e.target.value)}
-                    type="email"
-                    className="border border-gray-300 p-2 rounded w-full"
-                  />
-                </div>
+  {/* Right side fields */}
+  <div className="flex-1">
 
-                <div className="flex flex-col text-left">
-                  <span className="text-sm text-gray-600 mb-1">Mobile Number *</span>
-                  <input
-                    value={personal.mobile}
-                    onChange={(e) => updatePersonal("mobile", e.target.value)}
-                    type="tel"
-                    className="border border-gray-300 p-2 rounded w-full"
-                  />
-                </div>
-              </div>
+    {/* Names */}
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-2">
+      <div className="flex flex-col text-left">
+        <span className="text-sm text-gray-600 mb-1">First Name *</span>
+        <input
+          value={personal.firstName}
+          onChange={(e) => updatePersonal("firstName", e.target.value)}
+          className="border border-gray-300 p-2 rounded w-full"
+        />
+      </div>
+
+      <div className="flex flex-col text-left">
+        <span className="text-sm text-gray-600 mb-1 ">MiddleName</span>
+        <input
+          value={personal.middleName}
+          onChange={(e) => updatePersonal("middleName", e.target.value)}
+          className="border border-gray-300 p-2 rounded w-full"
+        />
+      </div>
+
+      <div className="flex flex-col text-left">
+        <span className="text-sm text-gray-600 mb-1">Last Name *</span>
+        <input
+          value={personal.lastName}
+          onChange={(e) => updatePersonal("lastName", e.target.value)}
+          className="border border-gray-300 p-2 rounded w-full"
+        />
+      </div>
+    </div>
+
+    {/* Email + Mobile (THIS IS THE FIX) */}
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="flex flex-col text-left">
+        <span className="text-sm text-gray-600 mb-1">Email *</span>
+        <input
+          value={personal.email}
+          onChange={(e) => updatePersonal("email", e.target.value)}
+          type="email"
+          className="border border-gray-300 p-2 rounded w-full"
+        />
+      </div>
+
+      <div className="flex flex-col text-left">
+        <span className="text-sm text-gray-600 mb-1">Mobile Number *</span>
+        <input
+          value={personal.mobile}
+          onChange={(e) => updatePersonal("mobile", e.target.value)}
+          type="tel"
+          className="border border-gray-300 p-2 rounded w-full"
+        />
+      </div>
+    </div>
+
+  </div>
+</div>
 
               {/* Languages */}
               <div className="flex flex-col mb-4 text-left">
@@ -494,59 +633,71 @@ const StepIndicator = () => {
                 />
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-                <div className="flex flex-col text-left">
-                  <span className="text-sm text-gray-600 mb-1">Country *</span>
-                  <select
-                    value={personal.country}
-                    onChange={(e) => updatePersonal("country", e.target.value)}
-                    className="border border-gray-300 p-2 rounded w-full"
-                  >
-                    <option>India</option>
-                  </select>
-                </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+          <div className="flex flex-col text-left">
+            <span className="text-sm text-gray-600 mb-1">Country *</span>
+            <select
+              value={personal.country}
+              onChange={(e) => updatePersonal("country", e.target.value)}
+              className="border border-gray-300 p-2 rounded w-full"
+            >
+              <option value="">-- Select Country --</option>
+                {countries.map((c: string) => (
+                <option key={c} value={c}>{c}</option>
+                ))}
+            </select>
+          </div>
 
-                <div className="flex flex-col text-left">
-                  <span className="text-sm text-gray-600 mb-1">State *</span>
-                  <select
-                    value={personal.state}
-                    onChange={(e) => updatePersonal("state", e.target.value)}
-                    className="border border-gray-300 p-2 rounded w-full"
-                  >
-                    <option>Karnataka</option>
-                  </select>
-                </div>
-              </div>
+          <div className="flex flex-col text-left">
+            <span className="text-sm text-gray-600 mb-1">State *</span>
+            <select
+              value={personal.state}
+              onChange={(e) => updatePersonal("state", e.target.value)}
+              className="border border-gray-300 p-2 rounded w-full"
+            >
+              <option value="">-- Select State --</option>
+              {availableStates.map((s) => (
+                <option key={s} value={s}>{s}</option>
+              ))}
+            </select>
+          </div>
+        </div>
 
-              <div className="flex flex-col mb-6 text-left">
-                <span className="text-sm text-gray-600 mb-1">City *</span>
-                <select
-                  value={personal.city}
-                  onChange={(e) => updatePersonal("city", e.target.value)}
-                  className="border border-gray-300 p-2 rounded w-full"
-                >
-                  <option>Bengaluru</option>
-                </select>
-              </div>
+        <div className="flex flex-col mb-6 text-left">
+          <span className="text-sm text-gray-600 mb-1">City *</span>
+          <select
+            value={personal.city}
+            onChange={(e) => updatePersonal("city", e.target.value)}
+            className="border border-gray-300 p-2 rounded w-full"
+          >
+            <option value="">-- Select City --</option>
+            {availableCities.map((city) => (
+              <option key={city} value={city}>{city}</option>
+            ))}
+          </select>
+        </div>
 
               {/* Navigation */}
               <div className="flex justify-end">
-                <button
-  onClick={next}
-  className="text-white rounded-[500px] flex items-center justify-center"
+<button onClick={next} className="
+    text-white 
+    rounded-[500px] 
+    flex items-center justify-center
+    cursor-pointer
+    transition-all
+    duration-200
+    hover:opacity-90
+    hover:scale-[1.03]
+    hover:shadow-lg"
   style={{
     backgroundColor: "#031D4F",
     width: "114px",
     height: "40px",
     padding: "12px",
     boxShadow: "1px 4px 8px 2px #0000001A"
-  }}
->
-  Next
-</button>
-
-              </div>
-            </div>
+  }}>Next</button>
+  </div>
+  </div>
           </div>
         )}
 
@@ -577,7 +728,10 @@ const StepIndicator = () => {
                     onChange={(e) => setEducation((ed) => ({ ...ed, sslc: { ...ed.sslc, boardType: e.target.value } }))}
                     className="border border-gray-300 p-2 rounded w-full"
                   >
-                    <option>Select Board Type</option>
+                    <option value="">Select Board Type</option>
+                    {boardTypeOptions.map((opt) => (
+                      <option key={opt}>{opt}</option>
+                    ))}
                   </select>
                 </div>
 
@@ -600,7 +754,10 @@ const StepIndicator = () => {
                     onChange={(e) => setEducation((ed) => ({ ...ed, sslc: { ...ed.sslc, resultFormat: e.target.value } }))}
                     className="border border-gray-300 p-2 rounded w-full"
                   >
-                    <option>Select Result Format</option>
+                    <option value="">Select Result Format</option>
+                    {resultFormatOptions.map((opt) => (
+                      <option key={opt}>{opt}</option>
+                    ))}
                   </select>
                 </div>
 
@@ -639,7 +796,10 @@ const StepIndicator = () => {
                     onChange={(e) => setEducation((ed) => ({ ...ed, pu: { ...ed.pu, boardType: e.target.value } }))}
                     className="border border-gray-300 p-2 rounded w-full"
                   >
-                    <option>Select Board Type</option>
+                    <option value="">Select Board Type</option>
+                    {boardTypeOptions.map((opt) => (
+                      <option key={opt}>{opt}</option>
+                    ))}
                   </select>
                 </div>
 
@@ -650,7 +810,10 @@ const StepIndicator = () => {
                     onChange={(e) => setEducation((ed) => ({ ...ed, pu: { ...ed.pu, subjectStream: e.target.value } }))}
                     className="border border-gray-300 p-2 rounded w-full"
                   >
-                    <option>Select Subject Stream</option>
+                    <option value="">Select Subject Stream</option>
+                    {puStreamOptions.map((opt) => (
+                      <option key={opt}>{opt}</option>
+                    ))}
                   </select>
                 </div>
               </div>
@@ -673,7 +836,10 @@ const StepIndicator = () => {
                     onChange={(e) => setEducation((ed) => ({ ...ed, pu: { ...ed.pu, resultFormat: e.target.value } }))}
                     className="border border-gray-300 p-2 rounded w-full"
                   >
-                    <option>Select Result Format</option>
+                    <option value="">Select Result Format</option>
+                    {resultFormatOptions.map((opt) => (
+                      <option key={opt}>{opt}</option>
+                    ))}
                   </select>
                 </div>
 
@@ -690,82 +856,163 @@ const StepIndicator = () => {
               </div>
             </div>
 
-            <div className="border border-gray-300 rounded-xl p-5 shadow-sm bg-white mb-6">
-              <h3 className="font-semibold mb-4 text-left">Higher Education <span className="text-red-500">*</span></h3>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-3">
-                <div className="flex flex-col text-left">
-                  <span className="text-sm text-gray-700 mb-1">Degree</span>
-                  <select
-                    value={education.higher.degree}
-                    onChange={(e) => setEducation((ed) => ({ ...ed, higher: { ...ed.higher, degree: e.target.value } }))}
-                    className="border border-gray-300 p-2 rounded w-full"
-                  >
-                    <option>Select Degree</option>
-                  </select>
+            {education.higher.map((h, hi) => (
+              <div key={hi} className="border border-gray-300 rounded-xl p-5 shadow-sm bg-white mb-6">
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="font-semibold mb-4 text-left">Higher Education <span className="text-red-500">*</span>{education.higher.length > 1 ? ` - ${hi + 1}` : ""}</h3>
+                  {hi > 0 && (
+                    <button
+                      onClick={() =>
+                        setEducation((ed) => ({
+                          ...ed,
+                          higher: ed.higher.filter((_, i) => i !== hi),
+                        }))
+                      }
+                      className="hover:bg-gray-100 p-2 rounded-lg"
+                      title="Remove education"
+                    >
+                      <X className="w-5 h-5 text-gray-600" />
+                    </button>
+                  )}
                 </div>
 
-                <div className="flex flex-col text-left">
-                  <span className="text-sm text-gray-700 mb-1">Field of Study</span>
-                  <select
-                    value={education.higher.fieldOfStudy}
-                    onChange={(e) => setEducation((ed) => ({ ...ed, higher: { ...ed.higher, fieldOfStudy: e.target.value } }))}
-                    className="border border-gray-300 p-2 rounded w-full"
-                  >
-                    <option>Select Field of Study</option>
-                  </select>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-3">
+                  <div className="flex flex-col text-left">
+                    <span className="text-sm text-gray-700 mb-1">Degree</span>
+                    <select
+                      value={h.degree}
+                      onChange={(e) =>
+                        setEducation((ed) => ({
+                          ...ed,
+                          higher: ed.higher.map((item, i) => (i === hi ? { ...item, degree: e.target.value } : item)),
+                        }))
+                      }
+                      className="border border-gray-300 p-2 rounded w-full"
+                    >
+                      <option value="">Select Degree</option>
+                      {degreeOptions.map((opt) => (
+                        <option key={opt}>{opt}</option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div className="flex flex-col text-left">
+                    <span className="text-sm text-gray-700 mb-1">Field of Study</span>
+                    <select
+                      value={h.fieldOfStudy}
+                      onChange={(e) =>
+                        setEducation((ed) => ({
+                          ...ed,
+                          higher: ed.higher.map((item, i) => (i === hi ? { ...item, fieldOfStudy: e.target.value } : item)),
+                        }))
+                      }
+                      className="border border-gray-300 p-2 rounded w-full"
+                    >
+                      <option value="">Select Field of Study</option>
+                      {fieldOfStudyOptions.map((opt) => (
+                        <option key={opt}>{opt}</option>
+                      ))}
+                    </select>
+                  </div>
                 </div>
-              </div>
 
-              <div className="flex flex-col mb-3 text-left">
-                <span className="text-sm text-gray-700 mb-1">Institution Name</span>
-                <input
-                  value={education.higher.institutionName}
-                  onChange={(e) => setEducation((ed) => ({ ...ed, higher: { ...ed.higher, institutionName: e.target.value } }))}
-                  type="text"
-                  placeholder="Enter Institute Name"
-                  className="border border-gray-300 p-2 rounded w-full"
-                />
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
-                <div className="flex flex-col text-left">
-                  <span className="text-sm text-gray-700 mb-1">Year of Passing</span>
+                <div className="flex flex-col mb-3 text-left">
+                  <span className="text-sm text-gray-700 mb-1">Institution Name</span>
                   <input
-                    value={education.higher.yearOfPassing}
-                    onChange={(e) => setEducation((ed) => ({ ...ed, higher: { ...ed.higher, yearOfPassing: e.target.value } }))}
-                    type="date"
-                    className="border border-gray-300 p-2 rounded w-full"
-                  />
-                </div>
-
-                <div className="flex flex-col text-left">
-                  <span className="text-sm text-gray-700 mb-1">Result Format</span>
-                  <select
-                    value={education.higher.resultFormat}
-                    onChange={(e) => setEducation((ed) => ({ ...ed, higher: { ...ed.higher, resultFormat: e.target.value } }))}
-                    className="border border-gray-300 p-2 rounded w-full"
-                  >
-                    <option>Select Format</option>
-                  </select>
-                </div>
-
-                <div className="flex flex-col text-left">
-                  <span className="text-sm text-gray-700 mb-1">Result</span>
-                  <input
-                    value={education.higher.result}
-                    onChange={(e) => setEducation((ed) => ({ ...ed, higher: { ...ed.higher, result: e.target.value } }))}
+                    value={h.institutionName}
+                    onChange={(e) =>
+                      setEducation((ed) => ({
+                        ...ed,
+                        higher: ed.higher.map((item, i) => (i === hi ? { ...item, institutionName: e.target.value } : item)),
+                      }))
+                    }
                     type="text"
-                    placeholder="Enter Result"
+                    placeholder="Enter Institute Name"
                     className="border border-gray-300 p-2 rounded w-full"
                   />
                 </div>
-              </div>
 
-              <div className="flex justify-between mt-6">
-                <button
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                  <div className="flex flex-col text-left">
+                    <span className="text-sm text-gray-700 mb-1">Year of Passing</span>
+                    <input
+                      value={h.yearOfPassing}
+                      onChange={(e) =>
+                        setEducation((ed) => ({
+                          ...ed,
+                          higher: ed.higher.map((item, i) => (i === hi ? { ...item, yearOfPassing: e.target.value } : item)),
+                        }))
+                      }
+                      type="date"
+                      className="border border-gray-300 p-2 rounded w-full"
+                    />
+                  </div>
+
+                  <div className="flex flex-col text-left">
+                    <span className="text-sm text-gray-700 mb-1">Result Format</span>
+                    <select
+                      value={h.resultFormat}
+                      onChange={(e) =>
+                        setEducation((ed) => ({
+                          ...ed,
+                          higher: ed.higher.map((item, i) => (i === hi ? { ...item, resultFormat: e.target.value } : item)),
+                        }))
+                      }
+                      className="border border-gray-300 p-2 rounded w-full"
+                    >
+                      <option>Select Format</option>
+                      {resultFormatOptions.map((format) => (
+                        <option key={format}>{format}</option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div className="flex flex-col text-left">
+                    <span className="text-sm text-gray-700 mb-1">Result</span>
+                    <input
+                      value={h.result}
+                      onChange={(e) =>
+                        setEducation((ed) => ({
+                          ...ed,
+                          higher: ed.higher.map((item, i) => (i === hi ? { ...item, result: e.target.value } : item)),
+                        }))
+                      }
+                      type="text"
+                      placeholder="Enter Result"
+                      className="border border-gray-300 p-2 rounded w-full"
+                    />
+                  </div>
+                </div>
+              </div>
+            ))}
+
+            <button
+              onClick={() =>
+                setEducation((ed) => ({
+                  ...ed,
+                  higher: [
+                    ...ed.higher,
+                    {
+                      degree: "",
+                      fieldOfStudy: "",
+                      institutionName: "",
+                      yearOfPassing: "",
+                      resultFormat: "",
+                      result: "",
+                    },
+                  ],
+                }))
+              }
+              className="mt-2 flex items-center text-blue-700 font-medium text-sm hover:text-blue-900"
+            >
+              <Plus className="w-5 h-5 mr-1" /> Add Education
+            </button>
+
+            <div className="flex justify-between mt-6">
+    <button
   onClick={prev}
-  className="text-[#031D4F] rounded-[500px] border border-[#031D4F] flex items-center justify-center"
+  className="text-[#031D4F] rounded-[500px]     cursor-pointer
+ border border-[#031D4F] flex items-center justify-center"
   style={{
     width: "114px",
     height: "40px",
@@ -774,14 +1021,25 @@ const StepIndicator = () => {
     opacity: 1,
     boxShadow: "1px 4px 8px 2px #0000001A",
     backgroundColor: "white",
+    
   }}
 >
   Previous
 </button>
 
-                <button
+<button
   onClick={next}
-  className="text-white rounded-[500px] flex items-center justify-center"
+  className="
+    text-white 
+    rounded-[500px] 
+    flex items-center justify-center
+    cursor-pointer
+    transition-all
+    duration-200
+    hover:opacity-90
+    hover:scale-[1.03]
+    hover:shadow-lg
+  "
   style={{
     backgroundColor: "#031D4F",
     width: "114px",
@@ -793,7 +1051,7 @@ const StepIndicator = () => {
   Next
 </button>
 
-              </div>
+
             </div>
           </div>
         )}
@@ -829,7 +1087,10 @@ const StepIndicator = () => {
                     <div>
                       <label className="text-sm font-medium text-gray-700">Employment Type</label>
                       <select value={exp.employmentType} onChange={(e)=> updateExperience(idx, "employmentType", e.target.value)} className="w-full mt-1 px-4 py-3 border border-gray-300 rounded-lg text-sm bg-white">
-                        <option>Select Employment Type</option>
+                        <option value="">Select Employment Type</option>
+                        {employmentTypeOptions.map((opt) => (
+                          <option key={opt}>{opt}</option>
+                        ))}
                       </select>
                     </div>
 
@@ -837,14 +1098,20 @@ const StepIndicator = () => {
                       <div>
                         <label className="text-sm font-medium text-gray-700">Location</label>
                         <select value={exp.location} onChange={(e)=> updateExperience(idx, "location", e.target.value)} className="w-full mt-1 px-4 py-3 border border-gray-300 rounded-lg text-sm bg-white">
-                          <option>Select Location</option>
+                          <option value="">Select Location</option>
+                          {experienceLocationOptions.map((opt) => (
+                            <option key={opt}>{opt}</option>
+                          ))}
                         </select>
                       </div>
 
                       <div>
                         <label className="text-sm font-medium text-gray-700">Work Mode</label>
                         <select value={exp.workMode} onChange={(e)=> updateExperience(idx, "workMode", e.target.value)} className="w-full mt-1 px-4 py-3 border border-gray-300 rounded-lg text-sm bg-white">
-                          <option>Select Work Mode</option>
+                          <option value="">Select Work Mode</option>
+                          {workModeOptions.map((opt) => (
+                            <option key={opt}>{opt}</option>
+                          ))}
                         </select>
                       </div>
                     </div>
@@ -853,22 +1120,50 @@ const StepIndicator = () => {
                       <div>
                         <label className="text-sm font-medium text-gray-700">Start Date</label>
                         <div className="relative">
-                          <input value={exp.startDate} onChange={(e)=> updateExperience(idx, "startDate", e.target.value)} type="date" className="w-full mt-1 px-4 py-3 border border-gray-300 rounded-lg text-sm"/>
-                          <Calendar className="absolute right-3 top-5 w-5 h-5 text-gray-400" />
+                          <input
+                            value={exp.startDate}
+                            onChange={(e) => {
+                              const v = e.target.value;
+                              updateExperience(idx, "startDate", v);
+                              if (exp.endDate && exp.endDate < v) {
+                                updateExperience(idx, "endDate", "");
+                              }
+                            }}
+                            type="date"
+                            max={exp.endDate || undefined}
+                            className="w-full mt-1 px-4 py-3 border border-gray-300 rounded-lg text-sm"
+                          />
                         </div>
                       </div>
 
                       <div>
                         <label className="text-sm font-medium text-gray-700">End Date</label>
                         <div className="relative">
-                          <input value={exp.endDate} onChange={(e)=> updateExperience(idx, "endDate", e.target.value)} type="date" className="w-full mt-1 px-4 py-3 border border-gray-300 rounded-lg text-sm"/>
-                          <Calendar className="absolute right-3 top-5 w-5 h-5 text-gray-400" />
+                          <input
+                            value={exp.endDate}
+                            onChange={(e) => updateExperience(idx, "endDate", e.target.value)}
+                            type="date"
+                            min={exp.startDate || undefined}
+                            disabled={!!exp.currentlyWorking}
+                            className="w-full mt-1 px-4 py-3 border border-gray-300 rounded-lg text-sm disabled:bg-gray-100"
+                          />
                         </div>
                       </div>
                     </div>
 
                     <div className="flex items-center gap-2">
-                      <input checked={!!exp.currentlyWorking} onChange={(e)=> updateExperience(idx, "currentlyWorking", e.target.checked)} type="checkbox" className="w-4 h-4"/>
+                      <input
+                        checked={!!exp.currentlyWorking}
+                        onChange={(e) => {
+                          const checked = e.target.checked;
+                          updateExperience(idx, "currentlyWorking", checked);
+                          if (checked) {
+                            updateExperience(idx, "endDate", "");
+                          }
+                        }}
+                        type="checkbox"
+                        className="w-4 h-4"
+                      />
                       <label className="text-sm text-gray-700">Currently Working here</label>
                     </div>
 
@@ -887,7 +1182,7 @@ const StepIndicator = () => {
               <div className="flex justify-between mt-10">
                 <button
   onClick={prev}
-  className="text-[#031D4F] rounded-[500px] border border-[#031D4F] flex items-center justify-center"
+  className="text-[#031D4F]  cursor-pointer rounded-[500px] border border-[#031D4F] flex items-center justify-center"
   style={{
     width: "114px",
     height: "40px",
@@ -901,9 +1196,19 @@ const StepIndicator = () => {
   Previous
 </button>
 
-                <button
+<button
   onClick={next}
-  className="text-white rounded-[500px] flex items-center justify-center"
+  className="
+    text-white 
+    rounded-[500px] 
+    flex items-center justify-center
+    cursor-pointer
+    transition-all
+    duration-200
+    hover:opacity-90
+    hover:scale-[1.03]
+    hover:shadow-lg
+  "
   style={{
     backgroundColor: "#031D4F",
     width: "114px",
@@ -925,131 +1230,150 @@ const StepIndicator = () => {
           <div>
             <h1 className="text-2xl font-semibold text-gray-900 mb-6">Step 4: Projects</h1>
 
-            <div className="p-6 bg-white shadow rounded-xl w-full mb-6 border border-gray-100">
-              <div className="flex items-center justify-between mb-6">
-                <h2 className="text-lg font-semibold text-gray-900">Project - {currentProjectIndex + 1}</h2>
-                {projects.length > 1 && (
-                  <button onClick={() => removeProject(currentProjectIndex)} className="p-1 hover:bg-gray-100 rounded transition" title="Remove project">
-                    <X className="w-5 h-5 text-gray-600" />
-                  </button>
-                )}
-              </div>
+            <div className="space-y-6">
+              {projects.map((proj, idx) => (
+                <div key={idx} className="bg-white shadow-md border border-gray-200 rounded-xl p-6">
+                  <div className="flex justify-between items-center mb-4">
+                    <h2 className="text-lg font-semibold">Project {idx + 1}</h2>
+                    {idx > 0 && (
+                      <button onClick={() => removeProject(idx)} className="hover:bg-gray-100 p-2 rounded-lg">
+                        <X className="w-5 h-5 text-gray-600" />
+                      </button>
+                    )}
+                  </div>
 
-              <div className="flex flex-col mb-4 text-left">
-                <span className="text-sm text-gray-600 mb-1">Project Title</span>
-                <input
-                  type="text"
-                  placeholder="Enter Project Title"
-                  value={projects[currentProjectIndex]?.projectTitle || ""}
-                  onChange={(e) => updateProjectField(currentProjectIndex, "projectTitle", e.target.value)}
-                  className="border border-gray-300 p-3 rounded-lg w-full text-sm"
-                />
-              </div>
+                  <div className="space-y-4">
+                    <div>
+                      <label className="text-sm font-medium text-gray-700">Project Title</label>
+                      <input
+                        type="text"
+                        placeholder="Enter Project Title"
+                        value={proj.projectTitle}
+                        onChange={(e) => updateProjectField(idx, "projectTitle", e.target.value)}
+                        className="w-full mt-1 px-4 py-3 border border-gray-300 rounded-lg text-sm"
+                      />
+                    </div>
 
-              <div className="flex flex-col mb-4 text-left">
-                <span className="text-sm text-gray-600 mb-1">Project Type</span>
-                <select
-                  value={projects[currentProjectIndex]?.projectType || ""}
-                  onChange={(e) => updateProjectField(currentProjectIndex, "projectType", e.target.value)}
-                  className="border border-gray-300 p-3 rounded-lg w-full text-sm bg-white"
+                    <div>
+                      <label className="text-sm font-medium text-gray-700">Project Type</label>
+                      <select
+                        value={proj.projectType}
+                        onChange={(e) => updateProjectField(idx, "projectType", e.target.value)}
+                        className="w-full mt-1 px-4 py-3 border border-gray-300 rounded-lg text-sm bg-white"
+                      >
+                        <option value="">Select Project Type</option>
+                        <option value="web">Web Application</option>
+                        <option value="mobile">Mobile Application</option>
+                        <option value="desktop">Desktop Application</option>
+                        <option value="ai">AI/ML</option>
+                        <option value="other">Other</option>
+                      </select>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-6">
+                      <div>
+                        <label className="text-sm font-medium text-gray-700">Start Date</label>
+                        <input
+                          type="date"
+                          value={proj.startDate}
+                          onChange={(e) => {
+                            const v = e.target.value;
+                            updateProjectField(idx, "startDate", v);
+                            if (proj.endDate && proj.endDate < v) {
+                              updateProjectField(idx, "endDate", "");
+                            }
+                          }}
+                          className="w-full mt-1 px-4 py-3 border border-gray-300 rounded-lg text-sm"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="text-sm font-medium text-gray-700">End Date</label>
+                        <input
+                          type="date"
+                          value={proj.endDate}
+                          onChange={(e) => updateProjectField(idx, "endDate", e.target.value)}
+                          min={proj.startDate || undefined}
+                          disabled={proj.currentlyWorking}
+                          className="w-full mt-1 px-4 py-3 border border-gray-300 rounded-lg text-sm disabled:bg-gray-100"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      <input
+                        checked={proj.currentlyWorking}
+                        onChange={(e) => {
+                          const checked = e.target.checked;
+                          updateProjectField(idx, "currentlyWorking", checked);
+                          if (checked) {
+                            updateProjectField(idx, "endDate", "");
+                          }
+                        }}
+                        type="checkbox"
+                        className="w-4 h-4"
+                      />
+                      <label className="text-sm text-gray-700">Currently Working</label>
+                    </div>
+
+                    <div>
+                      <label className="text-sm font-medium text-gray-700">Description</label>
+                      <textarea
+                        placeholder="Provide Description of your project..."
+                        value={proj.description}
+                        onChange={(e) => updateProjectField(idx, "description", e.target.value)}
+                        rows={5}
+                        className="w-full mt-1 px-4 py-3 border border-gray-300 rounded-lg text-sm resize-none"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="text-sm font-medium text-gray-700">Roles & Responsibilities</label>
+                      <textarea
+                        placeholder="Provide your roles & responsibilities in the project..."
+                        value={proj.rolesResponsibilities}
+                        onChange={(e) => updateProjectField(idx, "rolesResponsibilities", e.target.value)}
+                        rows={5}
+                        className="w-full mt-1 px-4 py-3 border border-gray-300 rounded-lg text-sm resize-none"
+                      />
+                    </div>
+                  </div>
+                </div>
+              ))}
+
+              <button onClick={addProject} className="mt-2 flex items-center text-blue-700 font-medium text-sm hover:text-blue-900">
+                <Plus className="w-5 h-5 mr-1" /> Add Project
+              </button>
+
+              <div className="flex justify-between mt-10">
+                <button
+                  onClick={prev}
+                  className="text-[#031D4F]    cursor-pointer rounded-[500px] border border-[#031D4F] flex items-center justify-center"
+                  style={{
+                    width: "114px",
+                    height: "40px",
+                    padding: "12px",
+                    gap: "40px",
+                    opacity: 1,
+                    boxShadow: "1px 4px 8px 2px #0000001A",
+                    backgroundColor: "white",
+                  }}
                 >
-                  <option value="">Select Project Type</option>
-                  <option value="web">Web Application</option>
-                  <option value="mobile">Mobile Application</option>
-                  <option value="desktop">Desktop Application</option>
-                  <option value="ai">AI/ML</option>
-                  <option value="other">Other</option>
-                </select>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-                <div className="flex flex-col text-left">
-                  <span className="text-sm text-gray-600 mb-1">Start Date</span>
-                  <input
-                    type="date"
-                    value={projects[currentProjectIndex]?.startDate || ""}
-                    onChange={(e) => updateProjectField(currentProjectIndex, "startDate", e.target.value)}
-                    className="border border-gray-300 p-3 rounded-lg w-full text-sm"
-                  />
-                </div>
-
-                <div className="flex flex-col text-left">
-                  <span className="text-sm text-gray-600 mb-1">End Date</span>
-                  <input
-                    type="date"
-                    value={projects[currentProjectIndex]?.endDate || ""}
-                    onChange={(e) => updateProjectField(currentProjectIndex, "endDate", e.target.value)}
-                    disabled={projects[currentProjectIndex]?.currentlyWorking}
-                    className="border border-gray-300 p-3 rounded-lg w-full text-sm disabled:bg-gray-100"
-                  />
-                </div>
-              </div>
-
-              <div className="flex items-center mb-4">
-                <input
-                  type="checkbox"
-                  id="projCurr"
-                  checked={projects[currentProjectIndex]?.currentlyWorking || false}
-                  onChange={(e) => updateProjectField(currentProjectIndex, "currentlyWorking", e.target.checked)}
-                  className="w-4 h-4"
-                />
-                <label htmlFor="projCurr" className="ml-2 text-sm text-gray-700">Currently Working</label>
-              </div>
-
-              <div className="flex flex-col mb-4 text-left">
-                <span className="text-sm text-gray-600 mb-1">Description</span>
-                <textarea
-                  placeholder="Provide Description of your project..."
-                  value={projects[currentProjectIndex]?.description || ""}
-                  onChange={(e) => updateProjectField(currentProjectIndex, "description", e.target.value)}
-                  rows={5}
-                  className="border border-gray-300 p-3 rounded-lg w-full text-sm resize-none"
-                />
-              </div>
-
-              <div className="flex flex-col mb-6 text-left">
-                <span className="text-sm text-gray-600 mb-1">Roles & Responsibilities</span>
-                <textarea
-                  placeholder="Provide your roles & responsibilities in the project..."
-                  value={projects[currentProjectIndex]?.rolesResponsibilities || ""}
-                  onChange={(e) => updateProjectField(currentProjectIndex, "rolesResponsibilities", e.target.value)}
-                  rows={5}
-                  className="border border-gray-300 p-3 rounded-lg w-full text-sm resize-none"
-                />
-              </div>
-
-              <div className="flex items-center justify-between">
-                <div className="flex gap-2">
-                </div>
-
-                <div className="flex gap-2">
-                  <button onClick={() => addProject()} className="flex items-center text-gray-700 hover:text-gray-900 font-medium text-sm">
-                    <Plus className="w-5 h-5 mr-2" /> Add Project
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <div className="flex justify-between mt-6">
-                                              <button
-  onClick={prev}
-  className="text-[#031D4F] rounded-[500px] border border-[#031D4F] flex items-center justify-center"
-  style={{
-    width: "114px",
-    height: "40px",
-    padding: "12px",
-    gap: "40px",
-    opacity: 1,
-    boxShadow: "1px 4px 8px 2px #0000001A",
-    backgroundColor: "white",
-  }}
->
-  Previous
-</button>
-
-              <button
+                  Previous
+                </button>
+<button
   onClick={next}
-  className="text-white rounded-[500px] flex items-center justify-center"
+  className="
+    text-white 
+    rounded-[500px] 
+    flex items-center justify-center
+    cursor-pointer
+    transition-all
+    duration-200
+    hover:opacity-90
+    hover:scale-[1.03]
+    hover:shadow-lg
+  "
   style={{
     backgroundColor: "#031D4F",
     width: "114px",
@@ -1061,6 +1385,7 @@ const StepIndicator = () => {
   Next
 </button>
 
+              </div>
             </div>
           </div>
         )}
@@ -1150,7 +1475,7 @@ const StepIndicator = () => {
               <div className="flex justify-between mt-10">
                                 <button
   onClick={prev}
-  className="text-[#031D4F] rounded-[500px] border border-[#031D4F] flex items-center justify-center"
+  className="text-[#031D4F] rounded-[500px] cursor-pointer border border-[#031D4F] flex items-center justify-center"
   style={{
     width: "114px",
     height: "40px",
@@ -1164,17 +1489,29 @@ const StepIndicator = () => {
   Previous
 </button>
 
-                <button
+<button
   onClick={next}
-  className="text-white rounded-[500px] flex items-center justify-center"
+  className="
+    text-white 
+    rounded-[500px] 
+    flex items-center justify-center
+    cursor-pointer
+    transition-all
+    duration-200
+    hover:opacity-90
+    hover:scale-[1.03]
+    hover:shadow-lg
+  "
   style={{
     backgroundColor: "#031D4F",
     width: "114px",
     height: "40px",
     padding: "12px",
     boxShadow: "1px 4px 8px 2px #0000001A"
-  }}>Next</button>
-
+  }}
+>
+  Next
+</button>
               </div>
             </div>
           </div>
@@ -1230,7 +1567,7 @@ const StepIndicator = () => {
             <div className="flex justify-between mt-6">
                               <button
   onClick={prev}
-  className="text-[#031D4F] rounded-[500px] border border-[#031D4F] flex items-center justify-center"
+  className="text-[#031D4F] cursor-pointer rounded-[500px] border border-[#031D4F] flex items-center justify-center"
   style={{
     width: "114px",
     height: "40px",
@@ -1243,7 +1580,7 @@ const StepIndicator = () => {
 >Previous</button>
 
               <div className="flex gap-3">
-                <button onClick={handleSubmit} className="px-8 py-3 bg-blue-900 text-white rounded-full font-medium">Complete Profile</button>
+                <button onClick={handleSubmit} className="px-8 py-3 bg-blue-900 cursor-pointer text-white rounded-full font-medium">Complete Profile</button>
               </div>
             </div>
           </div>
