@@ -26,12 +26,33 @@ const ClassFeed: React.FC = () => {
   
   const [data, setData] = useState<ClassFeedData | null>(null);
   const [filterType, setFilterType] = useState("All");
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  
+  const filterOptions = ["All", "Assignments", "Announcements", "Materials", "Interviews"];
 
   useEffect(() => {
     if (moduleId) {
       fetchClassFeed();
     }
   }, [moduleId]);
+
+  // Close dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      const target = event.target as HTMLElement;
+      if (!target.closest('.custom-dropdown')) {
+        setDropdownOpen(false);
+      }
+    };
+
+    if (dropdownOpen) {
+      document.addEventListener('mousedown', handleClickOutside);
+    }
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [dropdownOpen]);
 
   const fetchClassFeed = async () => {
     const response = await fetch("/MyClassrooms.json");
@@ -139,25 +160,57 @@ const ClassFeed: React.FC = () => {
 
         </div>
 
-        {/* CLASS FEED HEADER */}
-        <div className="w-full flex flex-col sm:flex-row justify-between items-start sm:items-center bg-white py-3 sm:py-4 px-4 sm:px-5 lg:px-[20px] gap-3 sm:gap-4 rounded-lg border border-[#E1E1E1]">
-          <h1 className="font-['Mada'] font-semibold text-2xl sm:text-3xl lg:text-[32px] leading-[100%] text-black">
+        {/* CLASS FEED HEADER - CUSTOM DROPDOWN (FULLY RESPONSIVE) */}
+        <div className="w-full flex flex-row justify-between items-center bg-white py-3 sm:py-4 px-4 sm:px-5 lg:px-[20px] gap-3 sm:gap-4 rounded-lg border border-[#E1E1E1]">
+          <h1 className="font-['Mada'] font-semibold text-xl sm:text-2xl md:text-3xl lg:text-[32px] leading-[100%] text-black flex-shrink-0">
             Class Feed
           </h1>
 
-          {/* Filter Dropdown */}
-          <div className="flex items-center bg-[#EFEFEF] rounded-xl w-full sm:w-auto sm:min-w-[179px] pr-4">
-            <select
-              value={filterType}
-              onChange={(e) => setFilterType(e.target.value)}
-              className="bg-transparent w-full sm:flex-1 py-2 pl-4 font-['Mada'] text-sm sm:text-base text-[#5E5E5E] focus:outline-none cursor-pointer"
+          {/* Custom Dropdown - No Overflow Issues */}
+          <div className="relative w-[120px] sm:w-[140px] md:w-[179px] flex-shrink-0 custom-dropdown">
+            <button
+              onClick={() => setDropdownOpen(!dropdownOpen)}
+              className="w-full bg-[#EFEFEF] rounded-xl py-2 pl-3 sm:pl-4 pr-8 sm:pr-10 font-['Mada'] text-xs sm:text-sm md:text-base text-[#5E5E5E] hover:bg-[#E5E5E5] transition-colors flex items-center justify-between"
             >
-              <option>All</option>
-              <option>Assignments</option>
-              <option>Announcements</option>
-              <option>Materials</option>
-              <option>Interviews</option>
-            </select>
+              <span className="truncate">{filterType}</span>
+              <svg 
+                width="10" 
+                height="6" 
+                viewBox="0 0 12 8" 
+                fill="none"
+                className={`absolute right-2 sm:right-3 transition-transform ${dropdownOpen ? 'rotate-180' : ''}`}
+              >
+                <path
+                  d="M1 1L6 6L11 1"
+                  stroke="#5E5E5E"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
+
+            {/* Dropdown Menu */}
+            {dropdownOpen && (
+              <div className="absolute z-50 mt-1 w-full bg-white border border-[#E1E1E1] rounded-lg shadow-lg overflow-hidden">
+                {filterOptions.map((option) => (
+                  <div
+                    key={option}
+                    onClick={() => {
+                      setFilterType(option);
+                      setDropdownOpen(false);
+                    }}
+                    className={`px-3 sm:px-4 py-2 font-['Mada'] text-xs sm:text-sm md:text-base cursor-pointer transition-colors ${
+                      filterType === option
+                        ? 'bg-[#EFEFEF] text-[#031D4F] font-medium'
+                        : 'text-[#5E5E5E] hover:bg-gray-50'
+                    }`}
+                  >
+                    {option}
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </div>
 
