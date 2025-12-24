@@ -48,6 +48,7 @@ const BatchDetailsPage: React.FC = () => {
   const [openCreateAssignment, setOpenCreateAssignment] = useState(false);
   const [assignments, setAssignments] = useState<Assignment[]>([]);
   const [selectedAssignmentDetail, setSelectedAssignmentDetail] = useState<Assignment | null>(null);
+  const [editingAssignmentModal, setEditingAssignmentModal] = useState<Assignment | null>(null);
   const [viewMode, setViewMode] = useState<"assignments" | "review">("assignments");
   
 
@@ -346,10 +347,6 @@ const BatchDetailsPage: React.FC = () => {
       `}</style>
 
       <div className="course-details-wrapper">
-        <button className="back-link" onClick={() => navigate(`instructor/course/${courseId}`)}>
-          ← Back to Course
-        </button>
-
         <div className="course-details-container">
           <div className="course-header-card">
             <div className="course-header-content">
@@ -446,7 +443,7 @@ const BatchDetailsPage: React.FC = () => {
                         <td className="assignment-title-cell">
                           <span
                             className="assignment-title-underline"
-                            onClick={() => setSelectedAssignmentDetail(assignment)}
+                            onClick={() => setEditingAssignmentModal(assignment)}
                             style={{ cursor: "pointer" }}
                           >
                             {assignment.title}
@@ -624,18 +621,43 @@ const BatchDetailsPage: React.FC = () => {
         )}
 
         <CreateAssignmentModal
-          open={openCreateAssignment}
-          onClose={() => setOpenCreateAssignment(false)}
+          open={openCreateAssignment || editingAssignmentModal !== null}
+          onClose={() => {
+            setOpenCreateAssignment(false);
+            setEditingAssignmentModal(null);
+          }}
+          editingAssignment={editingAssignmentModal}
+          classroom={course?.title || "JAVA"}
+          batchCode={batch?.batchCode}
           onSubmit={(assignmentData) => {
-            const newAssignment: Assignment = {
-              id: assignments.length + 1,
-              title: assignmentData.title,
-              description: assignmentData.description,
-              createdDate: assignmentData.createdDate,
-              dueDate: assignmentData.dueDate,
-              attachedFiles: assignmentData.attachedFiles,
-            };
-            setAssignments([...assignments, newAssignment]);
+            if (editingAssignmentModal) {
+              // Update existing assignment
+              setAssignments(assignments.map(a => 
+                a.id === editingAssignmentModal.id 
+                  ? {
+                      ...a,
+                      title: assignmentData.title,
+                      description: assignmentData.description,
+                      createdDate: assignmentData.createdDate,
+                      dueDate: assignmentData.dueDate,
+                      attachedFiles: assignmentData.attachedFiles,
+                    }
+                  : a
+              ));
+              setEditingAssignmentModal(null);
+            } else {
+              // Create new assignment
+              const newAssignment: Assignment = {
+                id: assignments.length + 1,
+                title: assignmentData.title,
+                description: assignmentData.description,
+                createdDate: assignmentData.createdDate,
+                dueDate: assignmentData.dueDate,
+                attachedFiles: assignmentData.attachedFiles,
+              };
+              setAssignments([...assignments, newAssignment]);
+            }
+            setOpenCreateAssignment(false);
           }}
         />
       </div>
