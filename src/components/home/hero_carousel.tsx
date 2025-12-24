@@ -1,18 +1,20 @@
 import React, { useEffect, useState } from "react";
+import HomeCarouselImg from "../../assets/images/home_corouse_img1.svg.svg";
+
 
 /* ---------------------------------
    SLIDE 1 — MEAN Stack
 ---------------------------------- */
 const SlideOne: React.FC = () => (
   <div className="flex items-center justify-between gap-10 h-full">
-    <div className="w-[260px] h-[260px] bg-gray-200 rounded-lg" />
+    <img src={HomeCarouselImg} alt="home course" className="w-[196.88px] h-[320.39px] object-cover rounded-lg" />
 
     <div className="flex-1">
       <h2 className="text-[28px] font-bold mb-3">
         Professional Advanced Development: MEAN Stack
       </h2>
 
-      <p className="text-gray-600 mb-5 max-w-[420px]">
+      <p className="text-black mb-5 max-w-[420px]">
         Lorem ipsum dolor sit amet consectetur. Facilisi neque senectus
         tincidunt mattis sed aliquet eget pharetra turpis.
       </p>
@@ -36,8 +38,8 @@ const SlideOne: React.FC = () => (
     </div>
 
     <div className="flex flex-col gap-4">
-      <div className="w-[180px] h-[100px] bg-gray-200 rounded-lg" />
-      <div className="w-[180px] h-[100px] bg-gray-200 rounded-lg" />
+      <img src={HomeCarouselImg} alt="home course" className="w-[208px] h-[130px] object-cover rounded-lg" />
+      <img src={HomeCarouselImg} alt="home course" className="w-[261.41px] h-[130px] object-cover rounded-lg" />
     </div>
   </div>
 );
@@ -47,7 +49,7 @@ const SlideOne: React.FC = () => (
 ---------------------------------- */
 const SlideTwo = () => (
   <div className="flex items-center justify-between gap-10 h-full">
-    <div className="w-[260px] h-[260px] bg-gray-200 rounded-lg" />
+    <img src={HomeCarouselImg} alt="home course" className="w-[196.88px] h-[320.39px] object-cover rounded-lg" />
 
     <div className="flex-1">
       <h2 className="text-[28px] font-bold mb-3">
@@ -64,8 +66,8 @@ const SlideTwo = () => (
     </div>
 
     <div className="flex flex-col gap-4">
-      <div className="w-[180px] h-[100px] bg-gray-200 rounded-lg" />
-      <div className="w-[180px] h-[100px] bg-gray-200 rounded-lg" />
+      <img src={HomeCarouselImg} alt="home course" className="w-[208px] h-[130px] object-cover rounded-lg" />
+      <img src={HomeCarouselImg} alt="home course" className="w-[261.41px] h-[130px] object-cover rounded-lg" />
     </div>
   </div>
 );
@@ -76,7 +78,7 @@ const SlideTwo = () => (
 
 const SlideThree = () => (
   <div className="flex items-center justify-between gap-10 h-full">
-    <div className="w-[260px] h-[260px] bg-gray-200 rounded-lg" />
+    <img src={HomeCarouselImg} alt="home course" className="w-[196.88px] h-[320.39px] object-cover rounded-lg" />
 
     <div className="flex-1">
       <h2 className="text-[28px] font-bold mb-3">
@@ -106,8 +108,8 @@ const SlideThree = () => (
     </div>
 
     <div className="flex flex-col gap-4">
-      <div className="w-[180px] h-[100px] bg-gray-200 rounded-lg" />
-      <div className="w-[180px] h-[100px] bg-gray-200 rounded-lg" />
+      <img src={HomeCarouselImg} alt="home course" className="w-[208px] h-[130px] object-cover rounded-lg" />
+      <img src={HomeCarouselImg} alt="home course" className="w-[261.41px] h-[130px] object-cover rounded-lg" />
     </div>
   </div>
 );
@@ -117,7 +119,7 @@ const SlideThree = () => (
 ---------------------------------- */
 const SlideFour = () => (
   <div className="flex items-center justify-between gap-10 h-full">
-    <div className="w-[260px] h-[260px] bg-gray-200 rounded-lg" />
+    <img src={HomeCarouselImg} alt="home course" className="w-[196.88px] h-[320.39px] object-cover rounded-lg" />
 
     <div className="flex-1">
       <h2 className="text-[28px] font-bold mb-3">
@@ -134,8 +136,8 @@ const SlideFour = () => (
     </div>
 
     <div className="flex flex-col gap-4">
-      <div className="w-[180px] h-[100px] bg-gray-200 rounded-lg" />
-      <div className="w-[180px] h-[100px] bg-gray-200 rounded-lg" />
+      <img src={HomeCarouselImg} alt="home course" className="w-[208px] h-[130px] object-cover rounded-lg" />
+      <img src={HomeCarouselImg} alt="home course" className="w-[261.41px] h-[130px] object-cover rounded-lg" />
     </div>
   </div>
 );

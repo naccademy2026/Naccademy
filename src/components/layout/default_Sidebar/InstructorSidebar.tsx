@@ -1,5 +1,6 @@
 import React, { useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
+import { useSidebar } from "../SidebarProvider";
 
 import homeIcon from "../../../assets/icons/state_Home.svg";
 import classroomIcon from "../../../assets/icons/state_Classrooms.svg";
@@ -25,6 +26,7 @@ const InstructorSidebar: React.FC<InstructorSidebarProps> = ({
 }) => {
   const navigate = useNavigate();
   const location = useLocation();
+  const { isOpen, isDesktop, close } = useSidebar();
 
   const menuItems: MenuItem[] = [
     { id: "home", label: "Home", icon: homeIcon, route: "/instructor/home" },
@@ -64,32 +66,17 @@ const InstructorSidebar: React.FC<InstructorSidebarProps> = ({
     }
   }, [location.pathname]);
 
-//   const handleMenuClick = (item: MenuItem) => {
-//     setActiveSection(item.id);
-//     navigate(item.route);
-//   };
-
-//   const handleBackClick = () => {
-//     navigate("/home"); // or "/instructor/home" if you prefer
-//   };
-
   return (
-    <aside style={{ 
-      position: "fixed", 
-      left: 0, 
-      top: "130px",
-      width: "280px",
-      height: "calc(100vh - 130px)", 
-      zIndex: 99,
-      paddingTop: "0"
-    }}>
+    <>
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Mada:wght@400;500;600;700&display=swap');
 
         .sidebar-wrapper {
+          position: fixed;
+          left: 0;
+          top: 128px;
           width: 280px;
-          margin-top: 20px;
-          height: 100%;
+          height: calc(100vh - 128px);
           background: #ffffff;
           border-right: 1px solid #e5e7eb;
           padding-top: 24px;
@@ -97,6 +84,71 @@ const InstructorSidebar: React.FC<InstructorSidebarProps> = ({
           display: flex;
           flex-direction: column;
           overflow-y: auto;
+          z-index: 35;
+          transition: transform 0.3s ease;
+        }
+
+        /* Tablet: 768px - 1023px */
+        @media (max-width: 1023px) {
+          .sidebar-wrapper {
+            top: 128px;
+            transform: translateX(-100%);
+            width: 280px;
+            height: calc(100vh - 128px);
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+          }
+
+          .sidebar-wrapper.open {
+            transform: translateX(0);
+          }
+        }
+
+        /* Mobile: below 768px */
+        @media (max-width: 767px) {
+          .sidebar-wrapper {
+            top: 128px;
+            width: 260px;
+            height: calc(100vh - 128px);
+            padding-top: 16px;
+          }
+
+          .back-button {
+            font-size: 24px !important;
+            padding: 10px 20px !important;
+            margin-bottom: 24px !important;
+          }
+
+          .menu-item {
+            font-size: 15px !important;
+            padding: 10px 14px !important;
+          }
+
+          .menu-icon {
+            width: 20px !important;
+            height: 20px !important;
+          }
+        }
+
+        /* Small mobile: below 480px */
+        @media (max-width: 479px) {
+          .sidebar-wrapper {
+            width: 240px;
+          }
+
+          .back-button {
+            font-size: 22px !important;
+          }
+
+          .menu-item {
+            font-size: 14px !important;
+          }
+        }
+
+        /* Desktop: show sidebar by default on xl screens */
+        @media (min-width: 1280px) {
+          .sidebar-wrapper {
+            transform: translateX(0);
+          }
         }
 
         .back-button {
@@ -108,14 +160,19 @@ const InstructorSidebar: React.FC<InstructorSidebarProps> = ({
           background: none;
           border: none;
           color: #374151;
-          font-size: 18px;
+          font-size: 28px;
           font-weight: 500;
           cursor: pointer;
-          transition: color 0.2s;
+          transition: all 0.2s;
         }
 
         .back-button:hover {
-          color: #374151;
+          color: #111827;
+          background-color: #f9fafb;
+        }
+
+        .back-button:active {
+          transform: scale(0.98);
         }
 
         .menu-container {
@@ -127,14 +184,14 @@ const InstructorSidebar: React.FC<InstructorSidebarProps> = ({
         .menu-list {
           display: flex;
           flex-direction: column;
-          gap: 4px;
+          gap: 2px;
         }
 
         .menu-item {
           display: flex;
           align-items: center;
           gap: 14px;
-          padding: 14px 16px;
+          padding: 12px 16px;
           background: none;
           border: none;
           width: 100%;
@@ -148,12 +205,13 @@ const InstructorSidebar: React.FC<InstructorSidebarProps> = ({
         }
 
         .menu-item:hover {
-          background-color: #f9fafb;
+          background-color: #f3f4f6;
         }
 
         .menu-item.active {
           color: #1e3a8a;
           font-weight: 600;
+          background-color: #eff6ff;
         }
 
         .menu-item.active .menu-label {
@@ -167,12 +225,34 @@ const InstructorSidebar: React.FC<InstructorSidebarProps> = ({
           display: flex;
           align-items: center;
           justify-content: center;
+          flex-shrink: 0;
+        }
+
+        .menu-icon img {
+          width: 100%;
+          height: 100%;
+          object-fit: contain;
         }
       `}</style>
 
-      <div className="sidebar-wrapper">
+      {/* Mobile overlay - sits below the header */}
+      {(!isDesktop && isOpen) && (
+        <div
+          className="fixed left-0 right-0 bottom-0 top-[128px] bg-black/40 z-30"
+          onClick={close}
+          aria-hidden="true"
+        />
+      )}
+
+      <aside className={`sidebar-wrapper ${isDesktop || isOpen ? "open" : ""}`}>
         {/* Back Button */}
-        <button className="back-button" style={{ fontSize: "30px" }} onClick={() => navigate(-1)}>← <span>nAcademy</span></button>
+        <button 
+          className="back-button" 
+          onClick={() => navigate(-1)}
+          title="Go back"
+        >
+          ← <span>nAcademy</span>
+        </button>
 
         {/* Menu Items */}
         <nav className="menu-container">
@@ -184,18 +264,19 @@ const InstructorSidebar: React.FC<InstructorSidebarProps> = ({
                 onClick={() => {
                   setActiveSection(item.id);
                   navigate(item.route);
+                  if (!isDesktop) close();
                 }}
               >
                 <span className="menu-icon">
-                  <img src={item.icon} alt={item.label} style={{ width: 22, height: 22 }} />
+                  <img src={item.icon} alt={item.label} />
                 </span>
                 <span className="menu-label">{item.label}</span>
               </button>
             ))}
           </div>
         </nav>
-      </div>
-    </aside>
+      </aside>
+    </>
   );
 };
 
