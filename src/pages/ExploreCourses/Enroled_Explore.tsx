@@ -1,6 +1,6 @@
-import React, { useState } from "react";
+import React from "react";
 import Card from "../../components/common/Card";
-import heroImg from "../../assets/images/image_HomeCarousel.svg"; // adjust relative path if needed
+import heroImg from "../../assets/images/image_HomeCarousel.svg"; 
 
 interface Course {
   id: string;
@@ -11,8 +11,6 @@ interface Course {
 }
 
 const EnroledExplore: React.FC = () => {
-  const [searchTerm, setSearchTerm] = useState("");
-  const [sortBy, setSortBy] = useState("latest");
 
   // My Classrooms Courses
   const myClassrooms: Course[] = [
