@@ -90,8 +90,7 @@ const CourseDetailsPage: React.FC = () => {
 
   const handleUpdateBatch = (batchData: any) => {
     if (editingBatchIndex !== null) {
-      const updatedBatches = [...batches];
-      updatedBatches[editingBatchIndex] = {
+      const updatedBatch = {
         batchCode: batchData.batchCode,
         batchName: batchData.batchName,
         sessionDate: batchData.sessionDate,
@@ -100,7 +99,13 @@ const CourseDetailsPage: React.FC = () => {
         students: batchData.students || batches[editingBatchIndex].students,
         sessionLink: batchData.sessionLink,
       };
-      setBatches(updatedBatches);
+      
+      // Remove the batch from its current position
+      const updatedBatches = batches.filter((_, i) => i !== editingBatchIndex);
+      
+      // Add the updated batch to the beginning of the list
+      setBatches([updatedBatch, ...updatedBatches]);
+      
       setShowEditModal(false);
       setBatchToEdit(null);
       setEditingBatchIndex(null);

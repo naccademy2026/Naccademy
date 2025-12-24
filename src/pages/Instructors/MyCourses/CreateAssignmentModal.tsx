@@ -20,6 +20,16 @@ type Props = {
     dueDate: string;
     attachedFiles: File[];
   }) => void;
+  editingAssignment?: {
+    id?: number;
+    title: string;
+    description: string;
+    createdDate: string;
+    dueDate: string;
+    attachedFiles: File[];
+  } | null;
+  classroom?: string;
+  batchCode?: string;
 };
 
 const styles = {
@@ -135,18 +145,28 @@ const styles = {
     color: "#ffffff",
     border: "2px solid #001f5b",
   } as React.CSSProperties,
+
+  errorText: {
+    fontSize: "12px",
+    color: "#dc2626",
+    marginTop: "4px",
+  } as React.CSSProperties,
+
+  inputError: {
+    borderColor: "#dc2626",
+  } as React.CSSProperties,
 };
 
 const HIGHLIGHT_BG = "#E0E7FF"; // Option B: same color for icon highlight
 
-const CreateAssignmentModal: React.FC<Props> = ({ open, onClose, onSubmit }) => {
+const CreateAssignmentModal: React.FC<Props> = ({ open, onClose, onSubmit, editingAssignment, classroom = "JAVA", batchCode: propBatchCode }) => {
   const editorRef = useRef<HTMLDivElement | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const dateInputRef = useRef<HTMLInputElement | null>(null);
 
   const [formData, setFormData] = useState({
-    classroom: "JAVA",
-    batch: assignmentBatchCode || "",
+    classroom: classroom,
+    batch: propBatchCode || assignmentBatchCode || "",
     createdDate: getTodayDate(),
     dueDate: "",
     title: "",
@@ -155,6 +175,11 @@ const CreateAssignmentModal: React.FC<Props> = ({ open, onClose, onSubmit }) => 
   // UI states
   const [showSuccess, setShowSuccess] = useState(false);
   const [showCancelConfirm, setShowCancelConfirm] = useState(false);
+  const [errors, setErrors] = useState<{
+    title?: string;
+    dueDate?: string;
+    description?: string;
+  }>({});
 
   // Attached files state
   const [attachedFiles, setAttachedFiles] = useState<File[]>([]);
@@ -193,15 +218,36 @@ const CreateAssignmentModal: React.FC<Props> = ({ open, onClose, onSubmit }) => 
   // Reset form when modal opens
   useEffect(() => {
     if (open) {
-      // Reset all form data
-      setFormData({
-        classroom: "JAVA",
-        batch: assignmentBatchCode || "",
-        createdDate: getTodayDate(),
-        dueDate: "",
-        title: "",
-      });
-      setAttachedFiles([]);
+      setShowSuccess(false);
+      setShowCancelConfirm(false);
+      if (editingAssignment) {
+        // Edit mode: pre-populate with existing data
+        setFormData({
+          classroom: classroom,
+          batch: propBatchCode || assignmentBatchCode || "",
+          createdDate: editingAssignment.createdDate,
+          dueDate: editingAssignment.dueDate,
+          title: editingAssignment.title,
+        });
+        setAttachedFiles(editingAssignment.attachedFiles);
+        if (editorRef.current) {
+          editorRef.current.innerHTML = editingAssignment.description || "<br />";
+        }
+      } else {
+        // Create mode: reset to defaults
+        setFormData({
+          classroom: classroom,
+          batch: propBatchCode || assignmentBatchCode || "",
+          createdDate: getTodayDate(),
+          dueDate: "",
+          title: "",
+        });
+        setAttachedFiles([]);
+        if (editorRef.current) {
+          editorRef.current.innerHTML = "<br />";
+        }
+      }
+      setErrors({});
       setActiveIcons({
         bold: false,
         italic: false,
@@ -210,11 +256,8 @@ const CreateAssignmentModal: React.FC<Props> = ({ open, onClose, onSubmit }) => 
         align: false,
       });
       setAlignState("left");
-      if (editorRef.current) {
-        editorRef.current.innerHTML = "<br />";
-      }
     }
-  }, [open]);
+  }, [open, editingAssignment, classroom, propBatchCode]);
   // Generic apply format (bold/italic/underline/list)
   const applyFormat = (type: "bold" | "italic" | "underline" | "bullet") => {
     editorRef.current?.focus();
@@ -275,7 +318,29 @@ const CreateAssignmentModal: React.FC<Props> = ({ open, onClose, onSubmit }) => 
   const handleSubmit: React.FormEventHandler<HTMLFormElement> = (e) => {
     e.preventDefault();
 
+    // Validate all required fields
+    const newErrors: { title?: string; dueDate?: string; description?: string } = {};
+
+    if (!formData.title.trim()) {
+      newErrors.title = "Title is required";
+    }
+
+    if (!formData.dueDate.trim()) {
+      newErrors.dueDate = "Due Date is required";
+    }
+
     const descriptionHtml = editorRef.current?.innerHTML || "";
+    const descriptionText = editorRef.current?.innerText?.trim() || "";
+    if (!descriptionText) {
+      newErrors.description = "Description is required";
+    }
+
+    // If there are errors, display them and don't submit
+    if (Object.keys(newErrors).length > 0) {
+      setErrors(newErrors);
+      return;
+    }
+
     const assignmentData = {
       title: formData.title,
       description: descriptionHtml,
@@ -292,12 +357,20 @@ const CreateAssignmentModal: React.FC<Props> = ({ open, onClose, onSubmit }) => 
     // Here you'd call your backend; for now we just log
     console.log("Form Submitted:", assignmentData);
 
-    setShowSuccess(true);
-
-    setTimeout(() => {
-      setShowSuccess(false);
+    // Only show success popup and auto-close for new assignments (create mode)
+    // For edit mode, just close the modal directly
+    if (editingAssignment) {
+      // Edit mode: close directly without success popup
       onClose();
-    }, 3000);
+    } else {
+      // Create mode: show success popup then close
+      setShowSuccess(true);
+
+      setTimeout(() => {
+        setShowSuccess(false);
+        onClose();
+      }, 3000);
+    }
   };
 
   // Cancel flow
@@ -359,7 +432,9 @@ const CreateAssignmentModal: React.FC<Props> = ({ open, onClose, onSubmit }) => 
         onClick={(e) => e.stopPropagation()}
       >
         <div style={styles.header}>
-          <h2 style={styles.headerTitle}>Create Assignment</h2>
+          <h2 style={styles.headerTitle}>
+            {editingAssignment ? "Edit Assignment" : "Create Assignment"}
+          </h2>
         </div>
 
         <form style={styles.form} onSubmit={handleSubmit}>
@@ -407,7 +482,12 @@ const CreateAssignmentModal: React.FC<Props> = ({ open, onClose, onSubmit }) => 
               <input
                 type="text"
                 placeholder="dd/mm/yyyy"
-                style={{ ...styles.input, paddingRight: "40px", cursor: "pointer" }}
+                style={{
+                  ...styles.input,
+                  paddingRight: "40px",
+                  cursor: "pointer",
+                  ...(errors.dueDate ? styles.inputError : {}),
+                }}
                 value={formData.dueDate}
                 readOnly
                 onClick={() => dateInputRef.current?.showPicker?.()}
@@ -442,8 +522,13 @@ const CreateAssignmentModal: React.FC<Props> = ({ open, onClose, onSubmit }) => 
                 onChange={(e) => {
                   const [yyyy, mm, dd] = e.target.value.split("-");
                   setFormData({ ...formData, dueDate: `${dd}/${mm}/${yyyy}` });
+                  if (errors.dueDate) setErrors({ ...errors, dueDate: undefined });
                 }}
               />
+
+              {errors.dueDate && (
+                <div style={styles.errorText}>{errors.dueDate}</div>
+              )}
             </div>
           </div>
 
@@ -453,10 +538,17 @@ const CreateAssignmentModal: React.FC<Props> = ({ open, onClose, onSubmit }) => 
             <input
               type="text"
               placeholder="Title"
-              style={styles.input}
+              style={{
+                ...styles.input,
+                ...(errors.title ? styles.inputError : {}),
+              }}
               value={formData.title}
-              onChange={(e) => setFormData({ ...formData, title: e.target.value })}
+              onChange={(e) => {
+                setFormData({ ...formData, title: e.target.value });
+                if (errors.title) setErrors({ ...errors, title: undefined });
+              }}
             />
+            {errors.title && <div style={styles.errorText}>{errors.title}</div>}
           </div>
 
           {/* DESCRIPTION */}
@@ -465,7 +557,7 @@ const CreateAssignmentModal: React.FC<Props> = ({ open, onClose, onSubmit }) => 
 
             <div
               style={{
-                border: "1px solid #d3d6e0",
+                border: errors.description ? "1px solid #dc2626" : "1px solid #d3d6e0",
                 borderRadius: "8px",
                 overflow: "hidden",
                 display: "flex",
@@ -480,6 +572,7 @@ const CreateAssignmentModal: React.FC<Props> = ({ open, onClose, onSubmit }) => 
                   onInput={(e) => {
                     const el = e.currentTarget;
                     if (el.innerHTML === "") el.innerHTML = "<br />";
+                    if (errors.description) setErrors({ ...errors, description: undefined });
                   }}
                   style={{
                     minHeight: "180px",
@@ -615,6 +708,9 @@ const CreateAssignmentModal: React.FC<Props> = ({ open, onClose, onSubmit }) => 
                 </div>
               </div>
             </div>
+            {errors.description && (
+              <div style={styles.errorText}>{errors.description}</div>
+            )}
           </div>
 
           {/* ATTACHED FILES SECTION */}
@@ -786,6 +882,7 @@ const CreateAssignmentModal: React.FC<Props> = ({ open, onClose, onSubmit }) => 
                     background: "#ffffff",
                     borderRadius: "6px",
                     fontSize: "14px",
+                    height: "40px",
                     fontWeight: "500",
                     cursor: "pointer",
                     fontFamily: "'Mada', sans-serif",
@@ -803,6 +900,7 @@ const CreateAssignmentModal: React.FC<Props> = ({ open, onClose, onSubmit }) => 
                     background: "#001f5b",
                     borderRadius: "6px",
                     fontSize: "14px",
+                    height: "40px",
                     fontWeight: "500",
                     cursor: "pointer",
                     fontFamily: "'Mada', sans-serif",
