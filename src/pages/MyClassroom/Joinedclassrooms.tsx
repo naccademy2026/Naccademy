@@ -1,7 +1,3 @@
-// FILE: JoinedClassrooms.tsx
-// ROUTE: /classrooms/my-classes
-// PURPOSE: Shows list of joined classrooms after entering class code
-
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -60,7 +56,6 @@ const JoinedClassrooms: React.FC = () => {
   const handleJoinSubmit = () => {
     setShowModal(false);
     setLink("");
-    // Optionally refresh data after joining a new class
     fetchData();
   };
 
@@ -114,16 +109,16 @@ const JoinedClassrooms: React.FC = () => {
     <div className="flex flex-col items-center w-full min-h-screen p-3 sm:p-4 md:p-6 lg:p-8 bg-[#F8F8F8]">
       <div className="flex flex-col w-full max-w-[1150px] gap-3 sm:gap-4 lg:gap-5">
 
-        {/* HEADER BOX */}
+        {/* HEADER BOX - Fixed to keep button on right */}
         <div className="w-full bg-white border border-[#E1E1E1] rounded-lg px-4 md:px-5 lg:px-[20px] py-3 md:py-4 lg:py-[20px]">
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+          <div className="flex flex-row justify-between items-center gap-3">
             <h2 className="font-['Mada'] font-semibold text-lg sm:text-xl md:text-[22px] lg:text-[24px] leading-tight text-[#000000]">
               My Classrooms
             </h2>
 
             <button
               onClick={() => setShowModal(true)}
-              className="w-full sm:w-auto sm:min-w-[140px] lg:w-[168px] h-[32px] sm:h-[34px] flex items-center justify-center rounded-full border border-[#031D4F] bg-white font-['Mada'] font-normal text-base sm:text-lg lg:text-[20px] text-[#5F5F5F] hover:bg-gray-50 transition"
+              className="min-w-[100px] sm:min-w-[140px] lg:w-[168px] h-[32px] sm:h-[34px] flex items-center justify-center rounded-full border border-[#031D4F] bg-white font-['Mada'] font-normal text-base sm:text-lg lg:text-[20px] text-[#5F5F5F] hover:bg-gray-50 transition flex-shrink-0"
             >
               + Join
             </button>
@@ -156,7 +151,6 @@ const JoinedClassrooms: React.FC = () => {
                     </h3>
                   </div>
 
-                  {/* Arrow */}
                   <button
                     className="transition-transform flex-shrink-0 p-2"
                     style={{

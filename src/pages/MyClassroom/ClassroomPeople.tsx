@@ -27,7 +27,7 @@ const ClassroomPeople: React.FC = () => {
 
   const fetchPeopleData = async () => {
     try {
-      const response = await fetch("./MyClassrooms.json");
+      const response = await fetch("/MyClassrooms.json");
       const json = await response.json();
       
       const data = json.peopleBatchData?.[moduleId!];
