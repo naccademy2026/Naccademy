@@ -6,7 +6,7 @@ import homeIcon from "../../../assets/icons/state_Home.svg";
 import classroomIcon from "../../../assets/icons/state_Classrooms.svg";
 import attendanceIcon from "../../../assets/icons/state_Attendance.svg";
 import profileIcon from "../../../assets/icons/state_Profile.svg";
-import feedIcon from "../../../assets/icons/state_myFeed.svg";
+import feedIcon from "../../../assets/icons/state_myfeed.svg";
 
 interface InstructorSidebarProps {
   activeSection: string;
