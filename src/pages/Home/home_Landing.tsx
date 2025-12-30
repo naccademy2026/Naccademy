@@ -28,7 +28,7 @@ const Home: React.FC = () => {
         isOpen={showInterestsDialogue}
         onClose={handleCloseDialogue}
       />
-      <div className="w-full min-h-screen" style={{ paddingLeft: "50px", paddingRight: "80px", paddingTop: "10px" }}>
+      <div className="w-full min-h-screen px-4 md:px-12 lg:px-20 pt-3">
 
       {/* Hero Section
       <section className="relative w-full h-[500px] bg-gradient-to-r from-blue-50 to-indigo-50 flex items-center justify-center overflow-hidden rounded-lg">
@@ -45,13 +45,17 @@ const Home: React.FC = () => {
           </button>
         </div>
       </section> */}
-      <HeroCarousel />
+      <section className="py-6 sm:py-8 md:py-12 lg:py-16">
+        <div className="mx-auto w-full max-w-7xl px-3 sm:px-4">
+          <HeroCarousel />
+        </div>
+      </section>
 
       {/* Ongoing Batches Section */}
       <section className="py-16">
-        <div className="flex items-center justify-between mb-8">
-          <h2 className="text-3xl font-bold text-gray-900">Enhance your skills today!</h2>
-          <button className="text-[#031D4F] font-semibold hover:underline">
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-8 items-center">
+          <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-gray-900 text-center md:text-left">Enhance your skills today!</h2>
+          <button className="text-[#031D4F] font-semibold hover:underline mt-3 md:mt-0">
             Explore more →
           </button>
         </div>
@@ -111,10 +115,10 @@ const Home: React.FC = () => {
       </section>
 
       {/* Upcoming Batches Section */}
-      <section className="py-16 bg-gray-50 -mx-[50px] -mr-[80px] px-[50px] pr-[80px] rounded-lg">
-        <div className="flex items-center justify-between mb-8">
-          <h2 className="text-3xl font-bold text-gray-900">Courses we offer in other fields</h2>
-          <button className="text-[#031D4F] font-semibold hover:underline">
+      <section className="py-16 bg-gray-50 -mx-4 md:-mx-12 lg:-mx-20 px-4 md:px-12 lg:px-20 rounded-lg">
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-8 items-center">
+          <h2 className="text-3xl font-bold text-gray-900 text-center md:text-left">Courses we offer in other fields</h2>
+          <button className="text-[#031D4F] font-semibold hover:underline mt-3 md:mt-0">
             Explore more →
           </button>
         </div>
@@ -196,26 +200,26 @@ const Home: React.FC = () => {
       </section> */}
 
       {/* CTA Section */}
-      <section className="bg-white py-16 -mx-[50px] -mr-[80px] px-[50px] pr-[80px]">
-        <h2 className="text-3xl font-bold mb-8 text-gray-900">Placements</h2>
-        <div className="bg-[#0A2463] text-white rounded-2xl p-12 flex items-center gap-8">
-          <div style={{ width: '714px', height: '189px', gap: '32px' }} className="flex flex-col justify-center">
-            <h3 className="text-3xl font-bold mb-4">Your Skills Deserve the Right Opportunity</h3>
-            <p className="text-lg mb-6 text-gray-200">
+      <section className="bg-white py-16 -mx-4 md:-mx-12 lg:-mx-20 px-4 md:px-12 lg:px-20">
+        <h2 className="text-2xl md:text-3xl font-bold mb-6 md:mb-8 text-gray-900">Placements</h2>
+        <div className="bg-[#0A2463] text-white rounded-2xl p-6 md:p-12 flex flex-col md:flex-row items-center md:items-start gap-6 md:gap-8">
+          <div className="flex-1 min-w-0 max-w-xl text-center md:text-left space-y-4">
+            <h3 className="text-2xl md:text-3xl lg:text-4xl font-bold mb-2 md:mb-4">Your Skills Deserve the Right Opportunity</h3>
+            <p className="text-base md:text-lg lg:text-xl mb-4 md:mb-6 text-gray-200">
               We don't just train you — we guide you till you get placed. Our dedicated placement team connects you with top companies.
             </p>
-            <button className="bg-transparent border-2 border-white text-white px-6 py-3 rounded-lg font-semibold hover:bg-white hover:text-[#0A2463] transition-all duration-300 inline-flex items-center gap-2 w-fit">
+            <button className="bg-transparent border-2 border-white text-white px-6 py-3 rounded-lg font-semibold hover:bg-white hover:text-[#0A2463] transition-all duration-300 inline-flex items-center gap-2 w-full md:w-auto justify-center md:justify-start">
               Enroll Now
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
               </svg>
             </button>
           </div>
-          <div className="flex-shrink-0">
+          <div className="flex-shrink-0 mx-auto md:mx-0">
             <img 
               src={PlacementImage} 
               alt="Student success" 
-              className="w-80 h-80 object-cover rounded-xl"
+              className="w-36 sm:w-48 md:w-80 h-36 sm:h-48 md:h-80 object-cover rounded-xl"
             />
           </div>
         </div>
