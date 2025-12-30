@@ -8,7 +8,7 @@ import BulletIcon from "../../../assets/icons/state_Pointwiseicon.svg";
 import AlignIcon from "../../../assets/icons/state_Alignicon.svg";
 
 import { assignmentBatchCode, getTodayDate } from "../../../data/data";
-import CalendarIcon from "../../../assets/icons/state_CalenderIcon.svg";
+import CalendarIcon from "../../../assets/icons/state_Calendericon.svg";
 
 type Props = {
   open: boolean;

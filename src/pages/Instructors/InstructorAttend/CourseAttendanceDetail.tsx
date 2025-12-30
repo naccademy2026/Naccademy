@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 //import { useParams } from "react-router-dom";
-import bannerImage from "/src/assets/images/image_testinginstructor.svg";
+import bannerImage from "../../../assets/images/image_testinginstructor.svg";
 
 const CourseAttendanceDetail: React.FC = () => {
  // const { courseCode } = useParams();
