@@ -4,7 +4,7 @@ import { useParams } from "react-router-dom";
 
 import imgTest from "../../assets/images/image_test.svg";
 import imgDiploma from "../../assets/images/image_diploma.svg";
-import imgJavaFullStack from "../../assets/images/image_javafullstack.svg";
+import imgJavaFullStack from "../../assets/images/image_java_fullstack.svg";
 import imgJavaFull from "../../assets/images/image_javafull.svg";
 
 const PageWrapper = styled.div`

@@ -5,7 +5,7 @@ import { useNavigate } from "react-router-dom";
 /* ================= IMAGES ================= */
 import imgTest from "../../assets/images/image_test.svg";
 import imgDiploma from "../../assets/images/image_diploma.svg";
-import imgJavaFS from "../../assets/images/image_javafullstack.svg";
+import imgJavaFS from "../../assets/images/image_java_fullstack.svg";
 import imgJavaOld from "../../assets/images/image_javafull.svg";
 
 /* ================= TYPES ================= */
