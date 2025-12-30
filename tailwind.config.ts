@@ -1,6 +1,10 @@
 export default {
   content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
   theme: {
-    extend: {},
+    extend: {
+      screens: {
+        xs: "320px", // iPhone SE
+      },
+    },
   },
 };
