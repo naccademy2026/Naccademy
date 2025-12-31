@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { useNavigate, useLocation } from "react-router-dom";
 import { Edit2, Trash2, Search } from "lucide-react";
 import { coursesData } from "../../../data/data";
 import CreateBatchModal from "./CreateBatchModal";
@@ -19,6 +19,21 @@ const CourseDetailsPage = () => {
   const [showEditModal, setShowEditModal] = useState(false);
   const [batchToEdit, setBatchToEdit] = useState<any>(null);
   const navigate = useNavigate();
+  const location = useLocation();
+
+  // Apply filter from navigation state
+  useEffect(() => {
+    if (location.state?.statusFilter) {
+      // Map the filter values to match the filter options
+      let filterValue = location.state.statusFilter;
+      if (filterValue === 'in-progress') {
+        filterValue = 'In-progress';
+      } else if (filterValue === 'yet to start') {
+        filterValue = 'Yet to Start';
+      }
+      setSelectedStatusFilter(filterValue);
+    }
+  }, [location.state]);
 
   const handleDeleteBatch = (index: number) => {
     setBatches(batches.filter((_: any, i: number) => i !== index));
