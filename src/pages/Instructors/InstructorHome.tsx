@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import {sliderImages, ongoingBatches, upcomingBatches, AttendanceData} from "../../data/data.ts";
 
@@ -6,6 +7,7 @@ const Home = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [touchStart, setTouchStart] = useState(0);
   const [touchEnd, setTouchEnd] = useState(0);
+  const navigate = useNavigate();
 
   const handleTouchStart = (e: React.TouchEvent) => {
     setTouchStart(e.targetTouches[0].clientX);
@@ -119,7 +121,10 @@ const Home = () => {
         <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-4 sm:p-6">
           <div className="flex justify-between items-center mb-4 sm:mb-6">
             <h2 className="text-xl sm:text-2xl font-bold text-gray-900">Ongoing Batches</h2>
-            <button className="text-blue-900 text-sm sm:text-base underline hover:text-blue-700">
+            <button 
+              onClick={() => navigate('/instructor/course/1', { state: { statusFilter: 'in-progress' } })}
+              className="text-blue-900 text-sm sm:text-base underline hover:text-blue-700"
+            >
               Explore more
             </button>
           </div>
@@ -202,7 +207,10 @@ const Home = () => {
         <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-4 sm:p-6">
           <div className="flex justify-between items-center mb-4 sm:mb-6">
             <h2 className="text-xl sm:text-2xl font-bold text-gray-900">Upcoming Batches</h2>
-            <button className="text-blue-900 text-sm sm:text-base underline hover:text-blue-700">
+            <button 
+              onClick={() => navigate('/instructor/course/1', { state: { statusFilter: 'yet to start' } })}
+              className="text-blue-900 text-sm sm:text-base underline hover:text-blue-700"
+            >
               Explore more
             </button>
           </div>

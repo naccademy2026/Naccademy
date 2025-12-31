@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Calendar } from "lucide-react";
 
 interface ScheduleInterviewProps {
@@ -10,6 +10,8 @@ interface ScheduleInterviewProps {
     name: string;
     email: string;
   }) => void;
+  editInterview?: any;
+  editInterviewType?: "Scheduled" | "Completed" | null;
 }
 
 const styles = {
@@ -72,6 +74,18 @@ const styles = {
     fontSize: "clamp(12px, 3vw, 14px)",
     boxSizing: "border-box",
     fontFamily: "'Mada', sans-serif",
+  } as React.CSSProperties,
+  inputDisabled: {
+    width: "100%",
+    borderRadius: "8px",
+    border: "1px solid #e5e7eb",
+    padding: "10px 12px",
+    fontSize: "clamp(12px, 3vw, 14px)",
+    boxSizing: "border-box",
+    fontFamily: "'Mada', sans-serif",
+    backgroundColor: "#f9fafb",
+    color: "#9ca3af",
+    cursor: "not-allowed",
   } as React.CSSProperties,
   inputWrapper: {
     position: "relative",
@@ -189,17 +203,32 @@ const styles = {
   } as React.CSSProperties,
 };
 
-const ScheduleInterview: React.FC<ScheduleInterviewProps> = ({ onClose, onSubmit }) => {
+const ScheduleInterview: React.FC<ScheduleInterviewProps> = ({ onClose, onSubmit, editInterview, editInterviewType }) => {
   const [formData, setFormData] = useState({
     date: "",
     time: "",
     mode: "",
     name: "",
     email: "",
+    link: "",
   });
   const [showCalendar, setShowCalendar] = useState(false);
   const [currentMonth, setCurrentMonth] = useState(new Date());
   const [hoveredDay, setHoveredDay] = useState<number | null>(null);
+
+  // Initialize form with edit data if available
+  useEffect(() => {
+    if (editInterview) {
+      setFormData({
+        date: editInterview.date || "",
+        time: editInterview.time || "",
+        mode: editInterview.mode || "",
+        name: editInterview.interviewee || "",
+        email: editInterview.email || "",
+        link: editInterview.link || "",
+      });
+    }
+  }, [editInterview]);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
@@ -398,8 +427,9 @@ const ScheduleInterview: React.FC<ScheduleInterviewProps> = ({ onClose, onSubmit
                 value={formData.name}
                 onChange={handleChange}
                 placeholder="Anil" 
-                style={styles.input}
+                style={editInterview !== undefined ? styles.inputDisabled : styles.input}
                 required
+                disabled={editInterview !== undefined}
               />
             </div>
 
@@ -411,10 +441,25 @@ const ScheduleInterview: React.FC<ScheduleInterviewProps> = ({ onClose, onSubmit
                 value={formData.email}
                 onChange={handleChange}
                 placeholder="anil@gmail.com" 
-                style={styles.input}
+                style={editInterview !== undefined ? styles.inputDisabled : styles.input}
                 required
+                disabled={editInterview !== undefined}
               />
             </div>
+
+            {editInterview && editInterviewType === "Completed" && (
+              <div style={styles.field}>
+                <label style={styles.label}>Meeting Link :</label>
+                <input 
+                  type="url"
+                  name="link"
+                  value={formData.link}
+                  onChange={handleChange}
+                  placeholder="https://meet.google.com/..." 
+                  style={styles.input}
+                />
+              </div>
+            )}
 
             <div style={styles.actions}>
               <button

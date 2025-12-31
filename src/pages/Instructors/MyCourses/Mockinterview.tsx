@@ -17,7 +17,8 @@ const MockInterviews: React.FC<MockInterviewsProps> = () => {
   const [activeTab, setActiveTab] = useState<"Scheduled" | "Completed">("Scheduled");
   const [showScheduleModal, setShowScheduleModal] = useState(false);
   const [openMenuId, setOpenMenuId] = useState<string | number | null>(null);
-  const [, setEditInterview] = useState<any>(null);
+  const [editInterview, setEditInterview] = useState<any>(null);
+  const [editInterviewType, setEditInterviewType] = useState<"Scheduled" | "Completed" | null>(null);
   const [openFeedbackModal, setOpenFeedbackModal] = useState(false);
   const [feedbackInterviewId, setFeedbackInterviewId] = useState<string | number | null>(null);
 
@@ -26,33 +27,36 @@ const MockInterviews: React.FC<MockInterviewsProps> = () => {
   };
 
   const handleEdit = (id: any) => {
-    const data =
-      scheduledInterviews.find((item) => item.id === id) ||
-      completedInterviews.find((item) => item.id === id);
-
-    setEditInterview(data || null);
+    const scheduledData = scheduledInterviews.find((item) => item.id === id);
+    const completedData = completedInterviews.find((item) => item.id === id);
+    
+    if (scheduledData) {
+      setEditInterview(scheduledData);
+      setEditInterviewType("Scheduled");
+    } else if (completedData) {
+      setEditInterview(completedData);
+      setEditInterviewType("Completed");
+    }
+    
     setShowScheduleModal(true);
     setOpenMenuId(null);
   };
 
   const handleCancel = (id: any) => {
-    // TODO: implement cancel logic (update backend/calendar)
     console.log("Interview canceled:", id);
     setOpenMenuId(null);
   };
 
   const handleDelete = (id: any) => {
-    // TODO: implement delete logic (remove from backend/calendar)
     console.log("Interview deleted:", id);
     setOpenMenuId(null);
   };
 
   const handleScheduleSubmit = (data: any) => {
-    // Called when ScheduleInterview modal submits (both create & edit)
     console.log("Interview Scheduled/Edited:", data);
-    // TODO: persist changes and refresh lists
     setShowScheduleModal(false);
     setEditInterview(null);
+    setEditInterviewType(null);
   };
 
   return (
@@ -76,7 +80,7 @@ const MockInterviews: React.FC<MockInterviewsProps> = () => {
           align-items: center;
         }
 
-        /* Header container (981 x 90, centered, rounded 8px) */
+        /* Header container */
         .header-card {
           width: 981px;
           height: 100px;
@@ -141,16 +145,16 @@ const MockInterviews: React.FC<MockInterviewsProps> = () => {
           width: 100%;
           display: flex;
           justify-content: center;
-          margin-top: 6px;      /* space above */
+          margin-top: 6px;
           margin-bottom: 28px;
           margin-right: -50px;
-          margin-left: -50px
+          margin-left: -50px;
         }
 
         .stats-container {
           display: flex;
           gap: 110px;
-          align-items:center;
+          align-items: center;
           width: 981px;
           justify-content: flex-center;
           margin-bottom: 18px;
@@ -228,7 +232,7 @@ const MockInterviews: React.FC<MockInterviewsProps> = () => {
           justify-content: space-between;
           align-items: center;
           transition: all 0.15s;
-          position: relative; /* for absolute menu */
+          position: relative;
         }
 
         .interview-card:hover {
@@ -286,34 +290,66 @@ const MockInterviews: React.FC<MockInterviewsProps> = () => {
           font-size: 13px;
         }
 
+        .interview-mode {
+          font-size: 13px;
+          color: var(--muted);
+        }
+
         .people-wrapper {
-            display: inline-flex;
-            align-items: center;
-            width: 50px;
-            gap: 6px;
-            background: #F5F5F7;
-            border-radius: 20px;
-            padding: 4px 10px;
-            border: 1px solid #E5E7EB;
-            box-shadow: 0px 1px 3px rgba(0,0,0,0.08);
-          }
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          background: none;
+          border-radius: 0;
+          padding: 0;
+          border: none;
+          box-shadow: none;
+          cursor: pointer;
+          color: #1e3a8a;
+          text-decoration: none;
+          font-size: 14px;
+          font-weight: 500;
+          transition: color 0.2s, text-decoration 0.2s;
+        }
 
-          .people-icon {
-            width: 16px;
-            height: 16px;
-            opacity: 0.85;
-          }
+        .people-wrapper:hover {
+          color: #1e40af;
+          text-decoration: underline;
+        }
 
-          .people-count {
-            font-size: 13px;
-            font-weight: 500;
-            color: #374151;
-          }
+        .people-icon {
+          width: 16px;
+          height: 16px;
+          opacity: 0.85;
+        }
 
+        .people-count {
+          font-size: 13px;
+          font-weight: 500;
+          color: inherit;
+        }
 
         .people-wrapper img {
           width: 14px;
           height: 14px;
+        }
+
+        .link-button {
+          background: none;
+          border: none;
+          cursor: pointer;
+          color: #1e3a8a;
+          text-decoration: none;
+          font-size: 14px;
+          font-weight: 500;
+          padding: 0;
+          transition: color 0.2s, text-decoration 0.2s;
+          margin-left: 8px;
+        }
+
+        .link-button:hover {
+          color: #1e40af;
+          text-decoration: underline;
         }
 
         .interview-actions {
@@ -360,9 +396,11 @@ const MockInterviews: React.FC<MockInterviewsProps> = () => {
           font-size: 14px;
           color: #111827;
         }
-        .comments-title{
-         margin-bottom: 12px;
-      }
+
+        .comments-title {
+          margin-bottom: 12px;
+        }
+
         .more-menu-item:hover {
           background: #F3F4F6;
         }
@@ -381,6 +419,7 @@ const MockInterviews: React.FC<MockInterviewsProps> = () => {
           margin-top: 20px;
           padding-top: 18px;
           border-top: 1px solid var(--border);
+          width: 981px;
         }
 
         .add-comment-btn {
@@ -396,14 +435,396 @@ const MockInterviews: React.FC<MockInterviewsProps> = () => {
           color: var(--muted);
         }
 
+        /* Tablet Styles - 768px to 1024px */
         @media (max-width: 1100px) {
-          .header-card, .stats-container, .interviews-area { width: 100%; padding: 0 16px; box-sizing: border-box; }
+          .mock-interviews-section {
+            padding: 20px 16px;
+          }
+
+          .header-card {
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            min-height: 80px;
+            padding: 16px;
+          }
+
+          .header-title {
+            font-size: 16px;
+          }
+
+          .current-date-badge {
+            font-size: 12px;
+            padding: 6px 12px;
+          }
+
+          .add-button {
+            width: 36px;
+            height: 36px;
+          }
+
+          .stats-wrapper {
+            margin: 0;
+            padding: 0 16px;
+          }
+
+          .stats-container {
+            width: 100%;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 16px;
+          }
+
+          .stat-card {
+            width: calc(50% - 10px);
+            min-width: 200px;
+            height: 100px;
+          }
+
+          .stat-label {
+            font-size: 13px;
+          }
+
+          .stat-value {
+            font-size: 20px;
+          }
+
+          .interviews-area {
+            width: 100%;
+            padding: 0 16px;
+          }
+
+          .interview-card {
+            padding: 14px 16px;
+          }
+
+          .interview-date {
+            font-size: 13px;
+          }
+
+          .interview-time {
+            font-size: 12px;
+          }
+
+          .interview-with {
+            font-size: 13px;
+          }
+
+          .card-divider {
+            height: 70px;
+          }
+
+          .comments-section {
+            width: 100%;
+            padding: 18px 16px 0;
+          }
+        }
+
+        /* Mobile Styles - Up to 768px */
+        @media (max-width: 768px) {
+          .mock-interviews-section {
+            padding: 16px 12px;
+          }
+
+          .header-card {
+            height: auto;
+            min-height: 70px;
+            padding: 12px;
+            margin-bottom: 16px;
+            flex-direction: row;
+          }
+
+          .header-title {
+            font-size: 14px;
+            font-weight: 600;
+          }
+
+          .header-sub {
+            font-size: 11px;
+          }
+
+          .header-right {
+            gap: 8px;
+          }
+
+          .current-date-badge {
+            font-size: 11px;
+            padding: 5px 10px;
+          }
+
+          .add-button {
+            width: 32px;
+            height: 32px;
+          }
+
+          .stats-wrapper {
+            padding: 0 12px;
+            margin-bottom: 20px;
+            width: 100%;
+            overflow: hidden;
+          }
+
+          .stats-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            width: 100%;
+            margin-bottom: 12px;
+            max-width: 100%;
+          }
+
+          .stat-card {
+            width: 100%;
+            height: 85px;
+            min-width: 0;
+          }
+
+          .stat-card:nth-child(3) {
+            grid-column: 1 / -1;
+            width: 100%;
+            max-width: 100%;
+            margin: 0 auto;
+            justify-self: center;
+          }
+
+          .stat-label {
+            font-size: 12px;
+            margin-bottom: 4px;
+          }
+
+          .stat-value {
+            font-size: 18px;
+          }
+
+          .interviews-area {
+            padding: 0 12px;
+          }
+
+          .interview-tab {
+            font-size: 13px;
+            padding: 10px;
+          }
+
+          .interview-card {
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 12px;
+            gap: 12px;
+          }
+
+          .interview-left {
+            width: 100%;
+            flex-direction: column;
+            gap: 12px;
+            align-items: flex-start;
+          }
+
+          .interview-date-block {
+            min-width: auto;
+            width: 100%;
+          }
+
+          .interview-date {
+            font-size: 13px;
+            margin-bottom: 2px;
+          }
+
+          .interview-time {
+            font-size: 11px;
+          }
+
+          .card-divider {
+            display: none;
+          }
+
+          .interview-details {
+            width: 100%;
+            gap: 8px;
+          }
+
+          .interview-with {
+            font-size: 13px;
+            margin-bottom: 6px;
+          }
+
+          .interview-mode {
+            font-size: 12px;
+          }
+
+          .people-wrapper {
+            width: 45px;
+            padding: 3px 8px;
+          }
+
+          .people-icon {
+            width: 14px;
+            height: 14px;
+          }
+
+          .people-wrapper span {
+            font-size: 12px;
+          }
+
+          .interview-actions {
+            width: 100%;
+            justify-content: flex-end;
+            margin-left: 0;
+            gap: 8px;
+          }
+
+          .action-icon-btn {
+            padding: 5px;
+          }
+
+          .action-icon-btn img {
+            width: 16px !important;
+            height: 16px !important;
+          }
+
+          .status-badge {
+            font-size: 11px;
+            padding: 5px 10px;
+          }
+
+          .more-menu {
+            width: 140px;
+            right: 8px;
+            top: 40px;
+          }
+
+          .more-menu-item {
+            font-size: 13px;
+            padding: 8px 12px;
+          }
+
+          .comments-section {
+            padding: 16px 12px 0;
+            margin-top: 16px;
+          }
+
+          .comments-title {
+            font-size: 14px;
+            margin-bottom: 10px;
+          }
+
+          .add-comment-btn {
+            font-size: 13px;
+            padding: 8px 12px;
+            gap: 6px;
+          }
+
+          .add-comment-btn svg {
+            width: 14px;
+            height: 14px;
+          }
+        }
+
+        /* Extra Small Mobile - Up to 480px */
+        @media (max-width: 480px) {
+          .mock-interviews-section {
+            padding: 12px 8px;
+          }
+
+          .header-card {
+            padding: 10px;
+            min-height: 60px;
+          }
+
+          .header-title {
+            font-size: 13px;
+          }
+
+          .current-date-badge {
+            font-size: 10px;
+            padding: 4px 8px;
+          }
+
+          .add-button {
+            width: 28px;
+            height: 28px;
+          }
+
+          .add-button svg {
+            width: 16px;
+            height: 16px;
+          }
+
+          .stats-wrapper {
+            padding: 0 8px;
+          }
+
+          .stat-card {
+            height: 75px;
+          }
+
+          .stat-label {
+            font-size: 11px;
+          }
+
+          .stat-value {
+            font-size: 16px;
+          }
+
+          .interviews-area {
+            padding: 0 8px;
+          }
+
+          .interview-tab {
+            font-size: 12px;
+            padding: 8px;
+          }
+
+          .interview-card {
+            padding: 10px;
+          }
+
+          .interview-date {
+            font-size: 12px;
+          }
+
+          .interview-time {
+            font-size: 10px;
+          }
+
+          .interview-with {
+            font-size: 12px;
+          }
+
+          .interview-mode {
+            font-size: 11px;
+          }
+
+          .people-wrapper {
+            width: 40px;
+            padding: 2px 6px;
+          }
+
+          .people-wrapper span {
+            font-size: 11px;
+          }
+
+          .status-badge {
+            font-size: 10px;
+            padding: 4px 8px;
+          }
+
+          .comments-section {
+            padding: 12px 8px 0;
+          }
+
+          .comments-title {
+            font-size: 13px;
+          }
+
+          .add-comment-btn {
+            font-size: 12px;
+            padding: 7px 10px;
+          }
         }
       `}</style>
 
       <div className="mock-interviews-section">
-        {/* Header card (981 x 90) */}
-
         {/* Stats cards */}
         <div className="stats-wrapper">
           <div className="stats-container">
@@ -423,34 +844,33 @@ const MockInterviews: React.FC<MockInterviewsProps> = () => {
             </div>
           </div>
         </div>
+
         <div className="header-card" role="region" aria-label="mock interview header">
           <div className="header-left">
             <h3 className="header-title">
-              {activeTab === "Scheduled" ? "Schedule Interview" : "Mock Interview"}</h3>
-
+              {activeTab === "Scheduled" ? "Schedule Interview" : "Mock Interview"}
+            </h3>
             <div className="header-sub">{/* optional subtitle if needed */}</div>
           </div>
 
           <div className="header-right">
             <div className="current-date-badge">Current Date</div>
-            {/* Option A chosen: Plus button always visible */}
             {activeTab === "Scheduled" && (
-  <button
-    className="add-button"
-    title="Add interview"
-    onClick={() => {
-      setEditInterview(null);
-      setShowScheduleModal(true);
-    }}
-  >
-    <Plus size={18} />
-  </button>
-)}
-
+              <button
+                className="add-button"
+                title="Add interview"
+                onClick={() => {
+                  setEditInterview(null);
+                  setShowScheduleModal(true);
+                }}
+              >
+                <Plus size={18} />
+              </button>
+            )}
           </div>
         </div>
 
-        {/* Interviews area (contains tabs + lists) */}
+        {/* Interviews area */}
         <div className="interviews-area">
           <div className="interviews-tabs" role="tablist">
             <button
@@ -488,13 +908,14 @@ const MockInterviews: React.FC<MockInterviewsProps> = () => {
                     <div className="interview-details">
                       <div className="interview-with">Interview with {interview.interviewee}</div>
 
-                      <div className="people-wrapper">
-                        <img src={Peopleicons} className="people-icon" />
-                        <span>2</span>
+                      <div style={{ display: 'flex', alignItems: 'center' }}>
+                        <div className="people-wrapper">
+                          <img src={Peopleicons} className="people-icon" alt="People" />
+                          <span>{interview.peopleCount || 0}</span>
+                        </div>
                       </div>
 
                       <div className="interview-mode">Mode: {interview.mode}</div>
-
                     </div>
                   </div>
 
@@ -549,12 +970,21 @@ const MockInterviews: React.FC<MockInterviewsProps> = () => {
                     <div className="interview-details">
                       <div className="interview-with">Interview with {interview.interviewee}</div>
 
-                        <div className="people-wrapper" title="People">
-                          <img src={Peopleicons} className="people-icon" />
-                          <span>2</span>
+                      <div style={{ display: 'flex', alignItems: 'center' }}>
+                        <div className="people-wrapper">
+                          <img src={Peopleicons} className="people-icon" alt="People" />
+                          <span>{interview.peopleCount || 0}</span>
                         </div>
+                        <button
+                          className="link-button"
+                          title="Join Google Meet"
+                          onClick={() => window.open(interview.link || 'https://meet.google.com', '_blank')}
+                        >
+                          Link
+                        </button>
+                      </div>
 
-                        <div className="interview-mode">Mode: {interview.mode}</div>
+                      <div className="interview-mode">Mode: {interview.mode}</div>
                     </div>
                   </div>
 
@@ -618,13 +1048,18 @@ const MockInterviews: React.FC<MockInterviewsProps> = () => {
         </div>
 
         {/* Comments */}
-        <div className="comments-section" style={{ width: 981, }}>
-          <h3 className="comments-title"><b>Class Comments</b></h3>
+        <div className="comments-section">
+          <h3 className="comments-title">
+            <b>Class Comments</b>
+          </h3>
 
-          <button className="add-comment-btn" onClick={() => {
-            setFeedbackInterviewId(null);
-            setOpenFeedbackModal(true);
-          }}>
+          <button
+            className="add-comment-btn"
+            onClick={() => {
+              setFeedbackInterviewId(null);
+              setOpenFeedbackModal(true);
+            }}
+          >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
               <line x1="9" y1="9" x2="15" y2="9"></line>
@@ -646,14 +1081,17 @@ const MockInterviews: React.FC<MockInterviewsProps> = () => {
           />
         </div>
 
-        {/* Schedule Interview Modal (create / edit) */}
+        {/* Schedule Interview Modal */}
         {showScheduleModal && (
           <ScheduleInterview
             onClose={() => {
               setShowScheduleModal(false);
               setEditInterview(null);
+              setEditInterviewType(null);
             }}
             onSubmit={handleScheduleSubmit}
+            editInterview={editInterview}
+            editInterviewType={editInterviewType}
           />
         )}
       </div>
