@@ -3,7 +3,6 @@ import { useNavigate } from "react-router-dom";
 import { Edit2, Trash2, Search } from "lucide-react";
 import { coursesData } from "../../../data/data";
 import CreateBatchModal from "./CreateBatchModal";
-import BatchDetailsPage from "./BatchDetailsPage";
 import FilterIcon from '../../../assets/icons/state_Filter.svg';
 import PlusIcon from '../../../assets/icons/state_Plusicon.svg';
 import CopyIcon from '../../../assets/icons/state_Copyicon.svg';

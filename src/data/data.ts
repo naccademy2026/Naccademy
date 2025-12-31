@@ -405,35 +405,3 @@ export const AttendanceData = {
   date: "5 Dec, 2025 (00:00 AM/PM)",
   image: AttendanceImg,
 };
-const mockCourse = {
-  id: "1",
-  courseCode: "CS101",
-  title: "Introduction to Computer Science",
-  date: "Jan 15, 2024",
-  image: "https://images.unsplash.com/photo-1516116216624-53e697fedbea",
-  instructors: [
-    { id: "1", avatar: "https://i.pravatar.cc/150?img=1" },
-    { id: "2", avatar: "https://i.pravatar.cc/150?img=2" },
-    { id: "3", avatar: "https://i.pravatar.cc/150?img=3" }
-  ],
-  batches: [
-    {
-      batchCode: "B001",
-      batchName: "Morning Batch",
-      sessionDate: "2024-01-20",
-      time: "09:00 AM",
-      status: "In-progress",
-      students: 25,
-      sessionLink: "https://meet.google.com/abc-defg-hij"
-    },
-    {
-      batchCode: "B002",
-      batchName: "Evening Batch",
-      sessionDate: "2024-01-21",
-      time: "05:00 PM",
-      status: "Yet to Start",
-      students: 30,
-      sessionLink: "https://meet.google.com/xyz-uvwx-yz"
-    }
-  ]
-};

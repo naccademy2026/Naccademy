@@ -6,8 +6,6 @@ const Home = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [touchStart, setTouchStart] = useState(0);
   const [touchEnd, setTouchEnd] = useState(0);
-  const [ongoingScrollPos, setOngoingScrollPos] = useState(0);
-  const [upcomingScrollPos, setUpcomingScrollPos] = useState(0);
 
   const handleTouchStart = (e: React.TouchEvent) => {
     setTouchStart(e.targetTouches[0].clientX);
