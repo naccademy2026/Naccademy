@@ -37,7 +37,6 @@ const CreateBatchModal: React.FC<CreateBatchModalProps> = ({ isOpen, onClose, on
   
   useEffect(() => {
     if (isEditMode && initialData) {
-      // Pre-fill form with batch data for editing
       setBatchCode(initialData.batchCode);
       setBatchName(initialData.batchName);
       setSessionDate(initialData.sessionDate);
@@ -45,7 +44,6 @@ const CreateBatchModal: React.FC<CreateBatchModalProps> = ({ isOpen, onClose, on
       setStatus(initialData.status);
       setSessionLink(initialData.sessionLink);
     } else {
-      // Reset to defaults for creating new batch
       setBatchCode("NQA-202511-01-JAVA");
       setBatchName("NQA-20251125-JAVA");
       setSessionDate("");
@@ -55,13 +53,13 @@ const CreateBatchModal: React.FC<CreateBatchModalProps> = ({ isOpen, onClose, on
       setBatchLink("https://chat.whatsapp.com/nAcademy-LearningHub-Invite");
     }
     
-    // Auto-fill created date (today)
     const today = new Date();
     const d = String(today.getDate()).padStart(2, "0");
     const m = String(today.getMonth() + 1).padStart(2, "0");
     const y = today.getFullYear();
     setCreatedDate(`${d}/${m}/${y}`);
   }, [isOpen, initialData, isEditMode]);
+
   const handleSubmit = () => {
     const batchData = {
       batchCode,
@@ -117,12 +115,10 @@ const CreateBatchModal: React.FC<CreateBatchModalProps> = ({ isOpen, onClose, on
     const firstDay = getFirstDayOfMonth(currentMonth);
     const days = [];
 
-    // Empty cells for days before month starts
     for (let i = 0; i < firstDay; i++) {
       days.push(<div key={`empty-${i}`} className="calendar-empty-day"></div>);
     }
 
-    // Days of month
     for (let day = 1; day <= daysInMonth; day++) {
       days.push(
         <button
@@ -157,12 +153,14 @@ const CreateBatchModal: React.FC<CreateBatchModalProps> = ({ isOpen, onClose, on
           align-items: center;
           z-index: 1000;
           font-family: 'Mada', sans-serif;
+          padding: 16px;
         }
 
         .modal-content {
           background: white;
           border-radius: 12px;
-          width: 580px;
+          width: 100%;
+          max-width: 580px;
           max-height: 90vh;
           overflow-y: auto;
           position: relative;
@@ -170,23 +168,24 @@ const CreateBatchModal: React.FC<CreateBatchModalProps> = ({ isOpen, onClose, on
         }
 
         .modal-header {
-          padding: 32px 32px 24px 32px;
+          padding: 24px 20px 20px 20px;
           border-bottom: 1px solid #e5e7eb;
           position: relative;
           text-align: center;
         }
 
         .modal-title {
-          font-size: 24px;
+          font-size: 20px;
           font-weight: 600;
           color: #031D4F;
           margin: 0;
           font-family: 'Mada', sans-serif;
+          padding-right: 32px;
         }
 
         .close-button {
           position: absolute;
-          right: 32px;
+          right: 20px;
           top: 50%;
           transform: translateY(-50%);
           background: none;
@@ -205,13 +204,13 @@ const CreateBatchModal: React.FC<CreateBatchModalProps> = ({ isOpen, onClose, on
         }
 
         .modal-body {
-          padding: 32px;
+          padding: 24px 20px;
         }
 
         .form-grid {
           display: grid;
-          grid-template-columns: 1fr 1fr;
-          gap: 24px;
+          grid-template-columns: 1fr;
+          gap: 20px;
           margin-bottom: 24px;
         }
 
@@ -233,7 +232,7 @@ const CreateBatchModal: React.FC<CreateBatchModalProps> = ({ isOpen, onClose, on
         }
 
         .form-input {
-          padding: 12px ;
+          padding: 12px;
           padding-right: 42px;
           border: 1px solid #e5e7eb;
           border-radius: 8px;
@@ -261,27 +260,27 @@ const CreateBatchModal: React.FC<CreateBatchModalProps> = ({ isOpen, onClose, on
         }
 
         .calendar-icon {
-  position: absolute;
-  right: 14px;              /* moves inside the right edge */
-  top: 50%;
-  transform: translateY(-50%);
-  width: 20px;
-  height: 20px;
-  background: none;
-  border: none;
-  padding: 0;
-  z-index: 5;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
+          position: absolute;
+          right: 14px;
+          top: 50%;
+          transform: translateY(-50%);
+          width: 20px;
+          height: 20px;
+          background: none;
+          border: none;
+          padding: 0;
+          z-index: 5;
+          cursor: pointer;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
 
-.calendar-icon svg {
-  width: 18px;
-  height: 18px;
-  stroke: #6B7280; /* Figma grey icon */
-}
+        .calendar-icon svg {
+          width: 18px;
+          height: 18px;
+          stroke: #6B7280;
+        }
 
         .calendar-icon:hover {
           background-color: #f3f4f6;
@@ -290,8 +289,8 @@ const CreateBatchModal: React.FC<CreateBatchModalProps> = ({ isOpen, onClose, on
         .date-picker-popup {
           position: absolute;
           top: 100%;
-          left:20%;
-          transform: translateX(-20%);
+          left: 50%;
+          transform: translateX(-50%);
           background: white;
           border: 1px solid #e5e7eb;
           border-radius: 8px;
@@ -299,7 +298,8 @@ const CreateBatchModal: React.FC<CreateBatchModalProps> = ({ isOpen, onClose, on
           box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
           z-index: 20;
           padding: 16px;
-          width: 320px;
+          width: 100%;
+          max-width: 320px;
         }
 
         .calendar-header {
@@ -443,23 +443,26 @@ const CreateBatchModal: React.FC<CreateBatchModalProps> = ({ isOpen, onClose, on
         }
 
         .modal-footer {
-          padding: 24px 32px;
+          padding: 20px;
           border-top: 1px solid #e5e7eb;
           display: flex;
           justify-content: center;
-          gap: 16px;
+          gap: 12px;
+          flex-wrap: wrap;
         }
 
         .btn {
           padding: 0px;
           border-radius: 32px;
-          font-size: 18px;
+          font-size: 16px;
           font-weight: 500;
           font-family: 'Mada', sans-serif;
           cursor: pointer;
           transition: all 0.2s;
-          min-width: 133px;
-          height:40px;
+          min-width: 120px;
+          height: 40px;
+          flex: 1;
+          max-width: 200px;
         }
 
         .btn-cancel {
@@ -482,6 +485,145 @@ const CreateBatchModal: React.FC<CreateBatchModalProps> = ({ isOpen, onClose, on
           background-color: #031D4F;
           border-color: #031D4F;
         }
+
+        /* Tablet and larger screens */
+        @media (min-width: 640px) {
+          .modal-header {
+            padding: 32px 32px 24px 32px;
+          }
+
+          .modal-title {
+            font-size: 24px;
+            padding-right: 0;
+          }
+
+          .close-button {
+            right: 32px;
+          }
+
+          .modal-body {
+            padding: 32px;
+          }
+
+          .form-grid {
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+          }
+
+          .modal-footer {
+            padding: 24px 32px;
+            gap: 16px;
+          }
+
+          .btn {
+            font-size: 18px;
+            min-width: 133px;
+            flex: 0;
+          }
+
+          .date-picker-popup {
+            left: 20%;
+            transform: translateX(-20%);
+          }
+        }
+
+        /* Mobile adjustments */
+        @media (max-width: 639px) {
+          .modal-overlay {
+            padding: 12px;
+            align-items: flex-start;
+            padding-top: 40px;
+          }
+
+          .modal-content {
+            max-width: 95%;
+            max-height: calc(100vh - 80px);
+            border-radius: 12px;
+          }
+
+          .modal-header {
+            padding: 16px 16px 12px 16px;
+          }
+
+          .modal-title {
+            font-size: 18px;
+            font-weight: 600;
+            padding-right: 32px;
+          }
+
+          .close-button {
+            right: 16px;
+          }
+
+          .modal-body {
+            padding: 16px;
+          }
+
+          .form-grid {
+            grid-template-columns: 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+          }
+
+          .form-label {
+            font-size: 13px;
+          }
+
+          .form-input {
+            padding: 10px;
+            font-size: 13px;
+          }
+
+          .form-select {
+            padding: 10px 12px;
+            font-size: 13px;
+          }
+
+          .modal-footer {
+            padding: 16px;
+            gap: 8px;
+            flex-direction: column;
+          }
+
+          .btn {
+            min-width: 100%;
+            max-width: 100%;
+            height: 36px;
+            font-size: 14px;
+            padding: 8px 16px;
+          }
+
+          .date-picker-popup {
+            position: fixed;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            max-width: calc(100vw - 32px);
+            width: 90vw;
+          }
+        }
+
+        /* Small mobile screens */
+        @media (max-width: 400px) {
+          .modal-title {
+            font-size: 18px;
+          }
+
+          .form-label {
+            font-size: 13px;
+          }
+
+          .form-input {
+            font-size: 13px;
+            padding: 10px;
+            padding-right: 38px;
+          }
+
+          .btn {
+            font-size: 15px;
+            min-width: 100px;
+          }
+        }
       `}</style>
 
       <div className="modal-overlay" onClick={onClose}>
@@ -495,7 +637,6 @@ const CreateBatchModal: React.FC<CreateBatchModalProps> = ({ isOpen, onClose, on
 
           <div className="modal-body">
             <div className="form-grid">
-              {/* Batch Code */}
               <div className="form-group">
                 <label className="form-label">Batch Code :</label>
                 <input
@@ -506,7 +647,6 @@ const CreateBatchModal: React.FC<CreateBatchModalProps> = ({ isOpen, onClose, on
                 />
               </div>
 
-              {/* Created Date */}
               <div className="form-group">
                 <label className="form-label">Created Date :</label>
                 <div className="input-wrapper">
@@ -518,11 +658,9 @@ const CreateBatchModal: React.FC<CreateBatchModalProps> = ({ isOpen, onClose, on
                     onChange={(e) => setCreatedDate(e.target.value)}
                     readOnly
                   />
-                  {/* <input type="text" className="form-input" value={createdDate} readOnly /> */}
                 </div>
               </div>
 
-              {/* Batch Name */}
               <div className="form-group">
                 <label className="form-label">Batch Name :</label>
                 <input
@@ -533,7 +671,6 @@ const CreateBatchModal: React.FC<CreateBatchModalProps> = ({ isOpen, onClose, on
                 />
               </div>
 
-              {/* Status */}
               <div className="form-group">
                 <label className="form-label">Status :</label>
                 <div className="select-wrapper">
@@ -573,7 +710,6 @@ const CreateBatchModal: React.FC<CreateBatchModalProps> = ({ isOpen, onClose, on
                 </div>
               </div>
 
-              {/* Session Date */}
               <div className="form-group">
                 <label className="form-label">Session Date :</label>
                 <div className="input-wrapper">
@@ -627,7 +763,7 @@ const CreateBatchModal: React.FC<CreateBatchModalProps> = ({ isOpen, onClose, on
                   )}
                 </div>
               </div>
-              {/* Session Time */}
+
               <div className="form-group">
                 <label className="form-label">Session Time :</label>
                 <input
@@ -639,7 +775,6 @@ const CreateBatchModal: React.FC<CreateBatchModalProps> = ({ isOpen, onClose, on
                 />
               </div>
 
-              {/* Session Link */}
               <div className="form-group form-group-full">
                 <label className="form-label">Session Link :</label>
                 <input
@@ -650,7 +785,6 @@ const CreateBatchModal: React.FC<CreateBatchModalProps> = ({ isOpen, onClose, on
                 />
               </div>
 
-              {/* Batch Link */}
               <div className="form-group form-group-full">
                 <label className="form-label">Batch Link :</label>
                 <input

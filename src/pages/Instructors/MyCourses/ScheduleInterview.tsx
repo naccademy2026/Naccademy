@@ -21,10 +21,11 @@ const styles = {
     alignItems: "center",
     justifyContent: "center",
     zIndex: 1200,
+    padding: "16px",
   } as React.CSSProperties,
   modal: {
-    width: "600px",
-    maxWidth: "95%",
+    width: "100%",
+    maxWidth: "600px",
     background: "#ffffff",
     borderRadius: "14px",
     padding: "28px 32px 24px",
@@ -38,7 +39,7 @@ const styles = {
     marginBottom: "24px",
   } as React.CSSProperties,
   headerTitle: {
-    fontSize: "24px",
+    fontSize: "clamp(18px, 5vw, 24px)",
     fontWeight: "600",
     color: "#001f5b",
     margin: 0,
@@ -59,7 +60,7 @@ const styles = {
   } as React.CSSProperties,
   label: {
     marginBottom: "8px",
-    fontSize: "14px",
+    fontSize: "clamp(12px, 3vw, 14px)",
     fontWeight: "500",
     color: "#1f2937",
   } as React.CSSProperties,
@@ -68,7 +69,7 @@ const styles = {
     borderRadius: "8px",
     border: "1px solid #d3d6e0",
     padding: "10px 12px",
-    fontSize: "14px",
+    fontSize: "clamp(12px, 3vw, 14px)",
     boxSizing: "border-box",
     fontFamily: "'Mada', sans-serif",
   } as React.CSSProperties,
@@ -88,7 +89,7 @@ const styles = {
     borderRadius: "8px",
     border: "1px solid #d3d6e0",
     padding: "10px 12px",
-    fontSize: "14px",
+    fontSize: "clamp(12px, 3vw, 14px)",
     boxSizing: "border-box",
     fontFamily: "'Mada', sans-serif",
     backgroundColor: "#ffffff",
@@ -99,13 +100,14 @@ const styles = {
     justifyContent: "center",
     gap: "16px",
     marginTop: "24px",
+    flexWrap: "wrap",
   } as React.CSSProperties,
   btn: {
-    minWidth: "140px",
-    padding: "10px 28px",
+    minWidth: "120px",
+    padding: "10px 24px",
     borderRadius: "22px",
     border: "2px solid transparent",
-    fontSize: "14px",
+    fontSize: "clamp(12px, 3vw, 14px)",
     fontWeight: "500",
     cursor: "pointer",
     transition: "all 0.2s",
@@ -125,6 +127,7 @@ const styles = {
     position: "absolute",
     top: "calc(100% + 4px)",
     left: 0,
+    right: 0,
     background: "#ffffff",
     border: "1px solid #d3d6e0",
     borderRadius: "8px",
@@ -132,6 +135,7 @@ const styles = {
     boxShadow: "0 4px 12px rgba(0, 0, 0, 0.15)",
     zIndex: 1000,
     minWidth: "280px",
+    maxWidth: "100vw",
   } as React.CSSProperties,
   calendarHeader: {
     display: "flex",
@@ -140,7 +144,7 @@ const styles = {
     marginBottom: "16px",
   } as React.CSSProperties,
   calendarTitle: {
-    fontSize: "14px",
+    fontSize: "clamp(12px, 3vw, 14px)",
     fontWeight: "600",
     color: "#1f2937",
   } as React.CSSProperties,
@@ -159,7 +163,7 @@ const styles = {
   } as React.CSSProperties,
   dayLabel: {
     textAlign: "center",
-    fontSize: "12px",
+    fontSize: "clamp(10px, 2vw, 12px)",
     fontWeight: "600",
     color: "#6b7280",
     padding: "8px 4px",
@@ -167,7 +171,7 @@ const styles = {
   dayCell: {
     textAlign: "center",
     padding: "8px 4px",
-    fontSize: "13px",
+    fontSize: "clamp(11px, 2.5vw, 13px)",
     cursor: "pointer",
     borderRadius: "4px",
     transition: "all 0.2s",
@@ -283,16 +287,25 @@ const ScheduleInterview: React.FC<ScheduleInterviewProps> = ({ onClose, onSubmit
     <>
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Mada:wght@400;500;600;700&display=swap');
+        
+        @media (max-width: 640px) {
+          [data-modal-root] {
+            padding: 8px !important;
+          }
+        }
       `}</style>
       
-      <div style={styles.backdrop} onClick={onClose}>
+      <div style={styles.backdrop} onClick={onClose} data-modal-root>
         <div style={styles.modal} onClick={(e) => e.stopPropagation()}>
           <div style={styles.header}>
             <h2 style={styles.headerTitle}>Schedule Interview</h2>
           </div>
 
           <form style={styles.form} onSubmit={handleSubmit}>
-            <div style={styles.row}>
+            <div style={{
+              ...styles.row,
+              gridTemplateColumns: window.innerWidth < 640 ? "1fr" : "1fr 1fr",
+            }}>
               <div style={styles.field}>
                 <label style={styles.label}>Date :</label>
                 <div style={styles.inputWrapper}>
@@ -314,7 +327,10 @@ const ScheduleInterview: React.FC<ScheduleInterviewProps> = ({ onClose, onSubmit
                   </span>
                   
                   {showCalendar && (
-                    <div style={styles.calendarDropdown} onClick={(e) => e.stopPropagation()}>
+                    <div style={{
+                      ...styles.calendarDropdown,
+                      left: window.innerWidth < 640 ? "-50%" : "0",
+                    }} onClick={(e) => e.stopPropagation()}>
                       <div style={styles.calendarHeader}>
                         <button 
                           type="button"

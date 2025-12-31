@@ -57,39 +57,42 @@ const BatchDetailsPage: React.FC = () => {
   }
 
   return (
-    <div style={{ padding: "40px", backgroundColor: "#f9fafb", minHeight: "100vh" }}>
+    <div style={{ padding: "40px 20px", backgroundColor: "#f9fafb", minHeight: "100vh" }}>
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Mada:wght@400;500;600;700&display=swap');
 
         .course-details-wrapper {
           max-width: 1200px;
           font-family: 'Mada', sans-serif;
-          margin-left: 0;
+          margin: 0 auto;
         }
 
         .course-details-container {
-          width: 1165px;
+          width: 100%;
+          max-width: 1165px;
           background-color: #ffffff;
           border: 1px solid #e5e7eb;
           border-radius: 12px;
           padding: 32px;
-          margin-bottom: 24px;
+          margin: 0 auto 24px;
+          box-sizing: border-box;
         }
 
         .course-header-card {
           background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
           border-radius: 16px;
-          padding: 0px 32px 0px 32px;
+          padding: 32px;
           margin: 0;
           color: white;
           width: 100%;
-          height: 175px;
+          min-height: 175px;
           position: relative;
           overflow: hidden;
           border: 1px solid rgba(255, 255, 255, 0.1);
           display: flex;
           align-items: center;
           justify-content: space-between;
+          box-sizing: border-box;
         }
 
         .course-header-card::before {
@@ -210,12 +213,14 @@ const BatchDetailsPage: React.FC = () => {
         }
 
         .batch-details-container {
-          width: 1165px;
+          width: 100%;
+          max-width: 1165px;
           background-color: #ffffff;
           border: 1px solid #e5e7eb;
           border-radius: 12px;
           padding: 32px;
-          margin-bottom: 24px;
+          margin: 0 auto;
+          box-sizing: border-box;
         }
 
         .tabs-section {
@@ -224,6 +229,8 @@ const BatchDetailsPage: React.FC = () => {
           border-bottom: 1px solid #e5e7eb;
           padding-bottom: 0;
           margin-bottom: 24px;
+          overflow-x: auto;
+          -webkit-overflow-scrolling: touch;
         }
 
         .tab-button {
@@ -237,6 +244,7 @@ const BatchDetailsPage: React.FC = () => {
           position: relative;
           transition: all 0.2s;
           font-family: 'Mada', sans-serif;
+          white-space: nowrap;
         }
 
         .tab-button.active {
@@ -258,9 +266,17 @@ const BatchDetailsPage: React.FC = () => {
           display: flex;
           justify-content: space-between;
           align-items: center;
-          padding: 16px 16px 16px 16px;
+          padding: 0;
           border-bottom: 1px solid #e5e7eb;
           margin-bottom: 0;
+          width: fit-content;
+          min-width: 100%;
+        }
+
+        .assignment-scroll-wrapper {
+          overflow-x: auto;
+          -webkit-overflow-scrolling: touch;
+          width: 100%;
         }
 
         .assignment-header-titles {
@@ -272,6 +288,10 @@ const BatchDetailsPage: React.FC = () => {
           font-size: 14px;
           color: #000000;
           gap: 20px;
+          min-width: 860px;
+          padding: 16px;
+          width: fit-content;
+          min-width: 100%;
         }
 
         .action-icon-btn {
@@ -293,16 +313,26 @@ const BatchDetailsPage: React.FC = () => {
           width: 100%;
           border-collapse: collapse;
           margin-top: 0;
+          display: block;
+          width: fit-content;
+          min-width: 100%;
+        }
+
+        .assignment-table tbody {
+          display: block;
+          width: 100%;
         }
 
         .assignment-table tr {
           display: grid;
           grid-template-columns: 100px 220px 200px 200px 120px;
-          padding: 20px 16px;
+          padding: 16px;
           border-bottom: 1px solid #e5e7eb;
           gap: 20px;
           text-align: center;
           align-items: center;
+          width: fit-content;
+          min-width: 100%;
         }
 
         .assignment-table tr:hover {
@@ -315,6 +345,9 @@ const BatchDetailsPage: React.FC = () => {
           color: #374151;
           font-weight: 500;
           text-align: center;
+          display: flex;
+          align-items: center;
+          justify-content: center;
         }
 
         .assignment-title-cell {
@@ -344,6 +377,208 @@ const BatchDetailsPage: React.FC = () => {
           font-weight: 600;
           color: white;
         }
+
+        /* Tablet Styles */
+        @media (max-width: 1024px) {
+          .course-details-container,
+          .batch-details-container {
+            padding: 24px;
+          }
+
+          .tabs-section {
+            gap: 100px;
+          }
+
+          .course-header-card {
+            padding: 24px;
+          }
+
+          .course-header-title {
+            font-size: 28px;
+          }
+        }
+
+        /* Mobile Styles */
+        @media (max-width: 768px) {
+          .course-details-wrapper {
+            margin: 0;
+          }
+
+          .course-details-container,
+          .batch-details-container {
+            padding: 20px;
+            border-radius: 8px;
+          }
+
+          .course-header-card {
+            padding: 24px 20px;
+            min-height: auto;
+            flex-direction: row;
+            align-items: center;
+          }
+
+          .course-header-content {
+            flex-direction: row;
+            gap: 20px;
+            align-items: center;
+            justify-content: space-between;
+          }
+
+          .course-header-left {
+            gap: 8px;
+            flex: 1;
+          }
+
+          .course-header-title {
+            font-size: 20px;
+          }
+
+          .course-header-right {
+            align-items: flex-end;
+            width: auto;
+            min-width: fit-content;
+          }
+
+          .instructors-avatars {
+            justify-content: flex-end;
+          }
+
+          .tabs-section {
+            gap: 40px;
+            padding-bottom: 0;
+          }
+
+          .tab-button {
+            font-size: 14px;
+            padding: 12px 0;
+          }
+
+          .assignment-header-row {
+            overflow-x: auto;
+            padding: 0;
+          }
+
+          .assignment-header-titles {
+            font-size: 12px;
+            padding: 12px;
+          }
+
+          .assignment-table tr {
+            padding: 12px;
+          }
+
+          .assignment-table td {
+            font-size: 13px;
+          }
+        }
+
+        /* Small Mobile Styles */
+        @media (max-width: 480px) {
+          .course-header-card {
+            padding: 20px 16px;
+          }
+
+          .course-header-content {
+            gap: 12px;
+          }
+
+          .course-header-title {
+            font-size: 18px;
+          }
+
+          .course-header-left {
+            gap: 6px;
+          }
+
+          .course-header-left p {
+            font-size: 11px !important;
+          }
+
+          .plain-status,
+          .created-date-right,
+          .show-all-people {
+            font-size: 10px !important;
+          }
+
+          .avatar {
+            width: 24px !important;
+            height: 24px !important;
+          }
+
+          .instructors-avatars {
+            gap: 8px;
+          }
+
+          .course-header-right {
+            gap: 6px;
+          }
+
+          .tabs-section {
+            gap: 24px;
+          }
+
+          .tab-button {
+            font-size: 13px;
+            padding: 10px 0;
+          }
+
+          .batch-details-container {
+            padding: 16px;
+          }
+
+          .assignment-header-titles {
+            font-size: 11px;
+            gap: 10px;
+            grid-template-columns: 80px 180px 160px 160px 100px;
+            min-width: 680px;
+            padding: 14px 12px;
+          }
+
+          .assignment-table tr {
+            gap: 10px;
+            grid-template-columns: 80px 180px 160px 160px 100px;
+            min-width: 680px;
+            padding: 14px 12px;
+          }
+
+          .assignment-table td {
+            font-size: 12px;
+          }
+        }
+
+        /* Extra Small Mobile */
+        @media (max-width: 360px) {
+          .course-details-container,
+          .batch-details-container {
+            padding: 12px;
+          }
+
+          .course-header-card {
+            padding: 16px 12px;
+          }
+
+          .course-header-title {
+            font-size: 18px;
+          }
+
+          .tabs-section {
+            gap: 16px;
+          }
+
+          .assignment-header-titles {
+            grid-template-columns: 60px 150px 140px 140px 80px;
+            min-width: 570px;
+            gap: 8px;
+            padding: 12px 10px;
+          }
+
+          .assignment-table tr {
+            grid-template-columns: 60px 150px 140px 140px 80px;
+            min-width: 570px;
+            gap: 8px;
+            padding: 12px 10px;
+          }
+        }
       `}</style>
 
       <div className="course-details-wrapper">
@@ -352,8 +587,8 @@ const BatchDetailsPage: React.FC = () => {
             <div className="course-header-content">
               <div className="course-header-left">
                 <h1 className="course-header-title">{course.title}</h1>
-                <p style={{ fontSize: "14px", fontWeight: 600 }}>{batch.batchName}</p>
-                <p style={{ fontSize: "14px", fontWeight: 600 }}>{batch.batchCode}</p>
+                <p style={{ fontSize: "14px", fontWeight: 600, margin: 0 }}>{batch.batchName}</p>
+                <p style={{ fontSize: "14px", fontWeight: 600, margin: 0 }}>{batch.batchCode}</p>
               </div>
 
               <div className="course-header-right">
@@ -423,37 +658,38 @@ const BatchDetailsPage: React.FC = () => {
                 </button>
               </div>
 
-              <div className="assignment-header-row">
-                <div className="assignment-header-titles">
-                  <span>Sl No.</span>
-                  <span>Assignment</span>
-                  <span>Created Date</span>
-                  <span>Due Date</span>
-                  <span>Review</span>
+              <div className="assignment-scroll-wrapper">
+                <div className="assignment-header-row">
+                  <div className="assignment-header-titles">
+                    <span>Sl No.</span>
+                    <span>Assignment</span>
+                    <span>Created Date</span>
+                    <span>Due Date</span>
+                    <span>Review</span>
+                  </div>
                 </div>
-              </div>
 
-              <table className="assignment-table">
-                <tbody>
-                  {assignments.length > 0 ? (
-                    assignments.map((assignment, index) => (
-                      <tr key={assignment.id}>
-                        <td>{index + 1}</td>
+                <table className="assignment-table">
+                  <tbody>
+                    {assignments.length > 0 ? (
+                      assignments.map((assignment, index) => (
+                        <tr key={assignment.id}>
+                          <td>{index + 1}</td>
 
-                        <td className="assignment-title-cell">
-                          <span
-                            className="assignment-title-underline"
-                            onClick={() => setEditingAssignmentModal(assignment)}
-                            style={{ cursor: "pointer" }}
-                          >
-                            {assignment.title}
-                          </span>
-                        </td>
+                          <td className="assignment-title-cell">
+                            <span
+                              className="assignment-title-underline"
+                              onClick={() => setEditingAssignmentModal(assignment)}
+                              style={{ cursor: "pointer" }}
+                            >
+                              {assignment.title}
+                            </span>
+                          </td>
 
-                        <td>{assignment.createdDate}</td>
-                        <td>{assignment.dueDate}</td>
+                          <td>{assignment.createdDate}</td>
+                          <td>{assignment.dueDate}</td>
 
-                        <td>
+                          <td>
                           <span
                             className="review-arrow"
                             onClick={() => {
@@ -468,13 +704,14 @@ const BatchDetailsPage: React.FC = () => {
                     ))
                   ) : (
                     <tr>
-                      <td colSpan={5} style={{ textAlign: "center", padding: "20px", color: "#9ca3af" }}>
+                      <td colSpan={5} style={{ textAlign: "center", padding: "20px", color: "#9ca3af", minWidth: "100%" }}>
                         No assignments yet. Create one to get started.
                       </td>
                     </tr>
                   )}
                 </tbody>
               </table>
+              </div>
             </>
           ) : activeTab === "Mock Interviews" ? (
             <MockInterviews batchName={batch.batchName} batchCode={batch.batchCode} sessionDate={batch.sessionDate} />
@@ -495,13 +732,14 @@ const BatchDetailsPage: React.FC = () => {
               alignItems: "center",
               justifyContent: "center",
               zIndex: 1200,
+              padding: "20px",
             }}
             onClick={() => setSelectedAssignmentDetail(null)}
           >
             <div
               style={{
                 width: "700px",
-                maxWidth: "95%",
+                maxWidth: "100%",
                 background: "#ffffff",
                 borderRadius: "14px",
                 padding: "28px 32px 24px",
@@ -631,7 +869,6 @@ const BatchDetailsPage: React.FC = () => {
           batchCode={batch?.batchCode}
           onSubmit={(assignmentData) => {
             if (editingAssignmentModal) {
-              // Update existing assignment
               setAssignments(assignments.map(a => 
                 a.id === editingAssignmentModal.id 
                   ? {
@@ -646,7 +883,6 @@ const BatchDetailsPage: React.FC = () => {
               ));
               setEditingAssignmentModal(null);
             } else {
-              // Create new assignment
               const newAssignment: Assignment = {
                 id: assignments.length + 1,
                 title: assignmentData.title,
