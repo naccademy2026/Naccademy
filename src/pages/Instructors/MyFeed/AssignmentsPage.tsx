@@ -1,11 +1,11 @@
 import React, { useState } from "react";
-import CreateAssignmentPage from "./CreateAssignmentPage"; // IMPORT POPUP
+import CreateAssignmentPage from "./CreateAssignmentPage";
 
 const styles: Record<string, React.CSSProperties> = {
   page: {
-    width: "100%",
-    maxWidth: "900px",
-    margin: "0 auto",
+    width: "calc(100% - 10cm)",
+    marginLeft: "1cm",
+    marginRight: "10cm",
     padding: "20px",
     background: "#f9fafb",
     fontFamily: "sans-serif",
@@ -59,6 +59,15 @@ const styles: Record<string, React.CSSProperties> = {
     padding: "25px 20px",
   },
 
+  reviewHeader: {
+    display: "flex",
+    alignItems: "center",
+    gap: "8px",
+    fontSize: "14px",
+    fontWeight: 600,
+    marginBottom: "12px",
+  },
+
   table: {
     width: "100%",
     borderCollapse: "collapse",
@@ -90,6 +99,20 @@ const styles: Record<string, React.CSSProperties> = {
     fontSize: "18px",
   },
 
+  deleteButton: {
+    width: "40px",
+    height: "40px",
+    border: "none",
+    backgroundColor: "transparent",
+    borderRadius: "6px",
+    cursor: "pointer",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    transition: "all 0.2s",
+    padding: 0,
+  },
+
   reviewArrow: {
     cursor: "pointer",
     fontSize: "18px",
@@ -98,18 +121,13 @@ const styles: Record<string, React.CSSProperties> = {
 
 const AssignmentsPage: React.FC = () => {
   const [open, setOpen] = useState(false);
-  const [showCreate, setShowCreate] = useState(false); // POPUP STATE
+  const [showCreate, setShowCreate] = useState(false);
 
-  const rows = [
-    { id: 1, title: "Title", code: "Code", created: "dd/mm/yyyy", due: "dd/mm/yyyy" },
-    { id: 2, title: "Title", code: "Code", created: "dd/mm/yyyy", due: "dd/mm/yyyy" },
-    { id: 3, title: "Title", code: "Code", created: "dd/mm/yyyy", due: "dd/mm/yyyy" },
-    { id: 4, title: "Title", code: "Code", created: "dd/mm/yyyy", due: "dd/mm/yyyy" },
-  ];
+  const rows = [{ id: 1 }, { id: 2 }, { id: 3 }, { id: 4 }];
 
   return (
     <div style={styles.page}>
-      {/* Header */}
+      {/* Assignments Header */}
       <div style={styles.headerBox}>
         <div style={styles.headerLeft}>
           <div style={styles.iconCircle}>
@@ -125,27 +143,27 @@ const AssignmentsPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Table Box */}
+      {/* Review Table */}
       <div style={styles.tableBox}>
-        {/* Action Icons */}
-        <div style={styles.actionRow}>
-          {/* PLUS BUTTON OPENS POPUP */}
-          <span style={styles.actionIcon} onClick={() => setShowCreate(true)}>＋</span>
+       
 
-          <span style={styles.actionIcon} onClick={() => alert("Sort clicked")}>⇅</span>
-          <span style={styles.actionIcon} onClick={() => alert("Delete clicked")}>🗑️</span>
+        <div style={styles.actionRow}>
+          <span style={styles.actionIcon} onClick={() => setShowCreate(true)}>
+            ＋
+          </span>
+          <span style={styles.actionIcon}>⇅</span>
+          <button style={styles.deleteButton}>🗑</button>
         </div>
 
-        {/* Table */}
         <table style={styles.table}>
           <thead>
             <tr>
               <th style={styles.th}>Sl No.</th>
+              <th style={styles.th}>Submitted by</th>
               <th style={styles.th}>Assignment</th>
-              <th style={styles.th}>Batch Code</th>
-              <th style={styles.th}>Created Date</th>
-              <th style={styles.th}>Due Date</th>
-              <th style={styles.th}>Review</th>
+              <th style={styles.th}>Submitted on</th>
+              <th style={styles.th}>Review Date</th>
+              <th style={styles.th}>Comments</th>
             </tr>
           </thead>
 
@@ -153,27 +171,20 @@ const AssignmentsPage: React.FC = () => {
             {rows.map((row) => (
               <tr key={row.id}>
                 <td style={styles.td}>{row.id}</td>
-                <td style={styles.td}>{row.title}</td>
-                <td style={styles.td}>{row.code}</td>
-                <td style={styles.td}>{row.created}</td>
-                <td style={styles.td}>{row.due}</td>
-
-                <td style={styles.td}>
-                  <span
-                    style={styles.reviewArrow}
-                    onClick={() => alert("Review row " + row.id)}
-                  >
-                    →
-                  </span>
-                </td>
+                <td style={styles.td}>Name</td>
+                <td style={styles.td}>Name</td>
+                <td style={styles.td}>dd/mm/yyyy</td>
+                <td style={styles.td}>dd/mm/yyyy</td>
+                <td style={styles.td}>Text</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
 
-      {/* SHOW POPUP IF TRUE */}
-      {showCreate && <CreateAssignmentPage onClose={() => setShowCreate(false)} />}
+      {showCreate && (
+        <CreateAssignmentPage onClose={() => setShowCreate(false)} />
+      )}
     </div>
   );
 };

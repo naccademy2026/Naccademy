@@ -2,13 +2,21 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 /* -----------------------------------------------------
+   ICON IMPORTS (UPDATED AS REQUESTED)
+----------------------------------------------------- */
+import assignmentIcon from "../../../assets/icons/state_Assignments.svg";
+import feedbackIcon from "../../../assets/icons/state_Feedbackicon.svg";
+import materialsIcon from "../../../assets/icons/state_materials.svg";
+import mockInterviewIcon from "../../../assets/icons/state_mockinterview.svg";
+
+/* -----------------------------------------------------
    STYLES
 ----------------------------------------------------- */
 const styles: Record<string, React.CSSProperties> = {
   container: {
-    width: "100%",
-    maxWidth: "850px",
-    margin: "0 auto",
+    width: "calc(100% - 10cm)",
+    marginLeft: "1cm",
+    marginRight: "10cm",
     padding: "30px 20px",
     background: "#f9fafb",
   },
@@ -91,10 +99,12 @@ const styles: Record<string, React.CSSProperties> = {
     display: "flex",
     justifyContent: "center",
     alignItems: "center",
-    fontSize: "16px",
-    fontWeight: 600,
-    color: "#111",
     flexShrink: 0,
+  },
+
+  icon: {
+    width: "22px",
+    height: "22px",
   },
 
   label: {
@@ -114,11 +124,38 @@ type FilterType =
   | "Materials"
   | "Feedbacks";
 
-const items = [
-  { title: "Assignments", path: "/instructor/assignments", category: "Assignments" },
-  { title: "Mock Interview", path: "/instructor/mock-interview", category: "Mock Interview" },
-  { title: "Materials", path: "/instructor/materials", category: "Materials" },
-  { title: "Feedbacks", path: "/instructor/feedbacks", category: "Feedbacks" },
+interface FeedItem {
+  title: string;
+  path: string;
+  category: FilterType;
+  icon: string;
+}
+
+const items: FeedItem[] = [
+  {
+    title: "Assignments",
+    path: "/instructor/assignments",
+    category: "Assignments",
+    icon: assignmentIcon,
+  },
+  {
+    title: "Mock Interview",
+    path: "/instructor/mock-interview",
+    category: "Mock Interview",
+    icon: mockInterviewIcon, // ✅ updated
+  },
+  {
+    title: "Materials",
+    path: "/instructor/materials",
+    category: "Materials",
+    icon: materialsIcon, // ✅ updated
+  },
+  {
+    title: "Feedbacks",
+    path: "/instructor/feedbacks",
+    category: "Feedbacks",
+    icon: feedbackIcon,
+  },
 ];
 
 /* -----------------------------------------------------
@@ -145,23 +182,27 @@ const MyFeed: React.FC = () => {
           <svg width="14" height="14" viewBox="0 0 24 24">
             <path d="M7 10l5 5 5-5H7z" />
           </svg>
-          
+
           {open && (
             <div style={styles.dropdownMenu}>
-              {["All", "Assignments", "Mock Interview", "Materials", "Feedbacks"].map(
-                (f) => (
-                  <div
-                    key={f}
-                    style={styles.dropdownItem}
-                    onClick={() => {
-                      setFilter(f as FilterType);
-                      setOpen(false);
-                    }}
-                  >
-                    {f}
-                  </div>
-                )
-              )}
+              {[
+                "All",
+                "Assignments",
+                "Mock Interview",
+                "Materials",
+                "Feedbacks",
+              ].map((f) => (
+                <div
+                  key={f}
+                  style={styles.dropdownItem}
+                  onClick={() => {
+                    setFilter(f as FilterType);
+                    setOpen(false);
+                  }}
+                >
+                  {f}
+                </div>
+              ))}
             </div>
           )}
         </div>
@@ -175,12 +216,14 @@ const MyFeed: React.FC = () => {
             style={styles.card}
             onClick={() => navigate(item.path)}
           >
-            {/* ✅ ONLY FIRST LETTER */}
             <div style={styles.iconCircle}>
-              {item.title.charAt(0)}
+              <img
+                src={item.icon}
+                alt={item.title}
+                style={styles.icon}
+              />
             </div>
 
-            {/* ✅ FULL TITLE */}
             <span style={styles.label}>{item.title}</span>
           </div>
         ))}

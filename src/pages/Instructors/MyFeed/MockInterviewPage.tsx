@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-// ⬇️ we will create this file next
 import ScheduleInterviewModal from "./ScheduleInterviewModal";
 
 /* =====================
@@ -60,17 +59,29 @@ const Tab: React.FC<TabProps> = ({ label, active, onClick }) => (
   </button>
 );
 
+/* =====================
+   Interview Card
+===================== */
+
+type InterviewStatus = "scheduled" | "attended" | "not-attended";
+
 type InterviewCardProps = {
   date: string;
   time: string;
+  status?: InterviewStatus;
 };
 
-const InterviewCard: React.FC<InterviewCardProps> = ({ date, time }) => (
+const InterviewCard: React.FC<InterviewCardProps> = ({
+  date,
+  time,
+  status = "scheduled",
+}) => (
   <Card clickable>
     <div className="p-4">
       <p className="text-xs text-gray-500 mb-2">Batch Code :</p>
 
       <div className="flex justify-between items-center">
+        {/* LEFT */}
         <div className="flex gap-4">
           <div className="text-sm">
             <p className="font-medium">{date}</p>
@@ -79,13 +90,38 @@ const InterviewCard: React.FC<InterviewCardProps> = ({ date, time }) => (
 
           <div className="border-l pl-4">
             <p className="font-medium">Interview with Anil</p>
-            <span className="text-xs text-gray-500 block">👤 2</span>
-            <p className="text-xs text-gray-500">Mode : Online</p>
+
+            <span className="inline-block mt-1 text-xs bg-gray-100 px-2 py-0.5 rounded">
+              👤 2
+            </span>
+
+            <p className="text-xs text-blue-600 mt-1">
+              https://meet.google.com/abc-defg-hij
+            </p>
+
+            <p className="text-xs text-gray-500 mt-1">
+              Mode : Online
+            </p>
           </div>
         </div>
 
+        {/* RIGHT */}
         <div className="flex items-center gap-4">
-          <button title="Join Meeting">📹</button>
+          {status !== "scheduled" && (
+            <span
+              className={`text-sm font-medium ${
+                status === "attended"
+                  ? "text-green-600"
+                  : "text-red-600"
+              }`}
+            >
+              {status === "attended"
+                ? "Attended"
+                : "Not-Attended"}
+            </span>
+          )}
+
+          <button title="Message">💬</button>
           <button title="More">⋮</button>
         </div>
       </div>
@@ -102,7 +138,15 @@ const MockInterviewPage: React.FC = () => {
   const [openSchedule, setOpenSchedule] = useState(false);
 
   return (
-    <div className="max-w-[900px] mx-auto p-5 font-sans bg-gray-50">
+    /* 🔴 ONLY CHANGE IS HERE */
+    <div
+      style={{
+        width: "calc(100% - 10cm)", // ⬅️ added
+        marginLeft: "1cm",         // ⬅️ added
+        marginRight: "10cm",           // ⬅️ added
+      }}
+      className="p-5 font-sans bg-gray-50"
+    >
       {/* Header */}
       <Card clickable>
         <div className="flex items-center justify-between p-4">
@@ -130,7 +174,6 @@ const MockInterviewPage: React.FC = () => {
           <div className="flex items-center gap-4 text-gray-500">
             <span className="text-sm">Current Date</span>
 
-            {/* 🔥 OPEN MODAL */}
             <button
               title="Add Interview"
               onClick={() => setOpenSchedule(true)}
@@ -157,11 +200,27 @@ const MockInterviewPage: React.FC = () => {
         />
       </div>
 
-      {/* Interview List */}
+      {/* Scheduled */}
       {tab === "scheduled" && (
         <div className="space-y-4">
           <InterviewCard date="1 Dec, 2025" time="11 AM" />
           <InterviewCard date="5 Dec, 2025" time="2 PM" />
+        </div>
+      )}
+
+      {/* Completed */}
+      {tab === "completed" && (
+        <div className="space-y-4">
+          <InterviewCard
+            date="1 Dec, 2025"
+            time="10 AM"
+            status="attended"
+          />
+          <InterviewCard
+            date="5 Dec, 2025"
+            time="2 PM"
+            status="not-attended"
+          />
         </div>
       )}
 
@@ -176,7 +235,7 @@ const MockInterviewPage: React.FC = () => {
         </div>
       </Card>
 
-      {/* 🔥 MODAL RENDER */}
+      {/* Modal */}
       {openSchedule && (
         <ScheduleInterviewModal
           onClose={() => setOpenSchedule(false)}

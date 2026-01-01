@@ -1,10 +1,10 @@
 import React from "react";
 
 const styles: Record<string, React.CSSProperties> = {
-  page: {
-    width: "100%",
-    maxWidth: "900px",
-    margin: "0 auto",
+   page: {
+    width: "calc(100% - 10cm)",   // ✅ same width logic as other pages
+    marginLeft: "1cm",           // ✅ EXACT 10 cm from left
+    marginRight: "10cm",
     padding: "20px",
     fontFamily: "sans-serif",
   },

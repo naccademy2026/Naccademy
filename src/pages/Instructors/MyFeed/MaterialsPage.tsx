@@ -1,11 +1,15 @@
-import React from "react";
+import React, { useState } from "react";
+import UploadDocument from "./UploadDocument";
 
+/* ======================
+   STYLES
+====================== */
 
 const styles: Record<string, React.CSSProperties> = {
   page: {
-    width: "100%",
-    maxWidth: "900px",
-    margin: "0 auto",
+    width: "calc(100% - 10cm)",   // ✅ same width logic as other pages
+    marginLeft: "1cm",           // ✅ EXACT 10 cm from left
+    marginRight: "10cm",
     padding: "20px",
     fontFamily: "sans-serif",
   },
@@ -60,7 +64,7 @@ const styles: Record<string, React.CSSProperties> = {
   },
 
   plusIcon: {
-    fontSize: "20px",
+    fontSize: "22px",
     cursor: "pointer",
   },
 
@@ -126,55 +130,69 @@ const styles: Record<string, React.CSSProperties> = {
   },
 };
 
+/* ======================
+   COMPONENT
+====================== */
+
 const MaterialsPage: React.FC = () => {
+  const [showUpload, setShowUpload] = useState(false);
+
   return (
-    <div style={styles.page}>
-      {/* HEADER */}
-      <div style={styles.headerBox}>
-        <div style={styles.headerLeft}>
-          <div style={styles.iconCircle}>📘</div>
-          <span style={{ fontSize: "18px", fontWeight: 600 }}>Materials</span>
+    <>
+      <div style={styles.page}>
+        {/* HEADER */}
+        <div style={styles.headerBox}>
+          <div style={styles.headerLeft}>
+            <div style={styles.iconCircle}>📘</div>
+            <span style={{ fontSize: "18px", fontWeight: 600 }}>
+              Materials
+            </span>
+          </div>
+          <div style={styles.dropdownArrow}>⌄</div>
         </div>
 
-        <div style={styles.dropdownArrow}>
-          <svg width="22" height="22" viewBox="0 0 24 24">
-            <path d="M7 10l5 5 5-5H7z" fill="black" />
-          </svg>
+        {/* SECTION HEADER */}
+        <div style={styles.sectionHeaderRow}>
+          <div style={styles.sectionTitle}>Materials</div>
+
+          <div style={styles.actionRow}>
+            <span
+              style={styles.plusIcon}
+              onClick={() => setShowUpload(true)}
+            >
+              ＋
+            </span>
+            <span style={styles.sortIcon}>⇅</span>
+          </div>
+        </div>
+
+        {/* MATERIAL CARD */}
+        <div style={styles.cardGrid}>
+          <div style={styles.materialCard}>
+            <span style={styles.dotsMenu}>⋮</span>
+            <div style={styles.materialImage}></div>
+            <div style={styles.materialTitle}>JAVA</div>
+            <div style={styles.materialDate}>
+              Uploaded on : dd/mm/yyyy
+            </div>
+          </div>
+        </div>
+
+        {/* COMMENTS */}
+        <div style={styles.commentBox}>
+          <b>Class Comments</b>
+          <div style={styles.addComment}>
+            <input type="checkbox" />
+            <label>Add comment</label>
+          </div>
         </div>
       </div>
 
-      {/* SECTION HEADER */}
-      <div style={styles.sectionHeaderRow}>
-        <div style={styles.sectionTitle}>Materials</div>
-
-        <div style={styles.actionRow}>
-          <span style={styles.plusIcon}>＋</span>
-          <span style={styles.sortIcon}>⇅</span>
-        </div>
-      </div>
-
-      {/* MATERIAL GRID (exactly 1 card like screenshot) */}
-      <div style={styles.cardGrid}>
-        <div style={styles.materialCard}>
-          <span style={styles.dotsMenu}>⋮</span>
-
-          <div style={styles.materialImage}></div>
-
-          <div style={styles.materialTitle}>JAVA</div>
-          <div style={styles.materialDate}>Uploaded on : dd/mm/yyyy</div>
-        </div>
-      </div>
-
-      {/* CLASS COMMENTS */}
-      <div style={styles.commentBox}>
-        <b>Class Comments</b>
-
-        <div style={styles.addComment}>
-          <input type="checkbox" />
-          <label>Add comment</label>
-        </div>
-      </div>
-    </div>
+      {/* UPLOAD MODAL */}
+      {showUpload && (
+        <UploadDocument onClose={() => setShowUpload(false)} />
+      )}
+    </>
   );
 };
 

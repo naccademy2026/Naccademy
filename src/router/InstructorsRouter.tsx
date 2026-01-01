@@ -30,6 +30,7 @@ import AssignmentsPage from "../pages/Instructors/MyFeed/AssignmentsPage";
 import MockInterviewPage from "../pages/Instructors/MyFeed/MockInterviewPage";
 import MaterialsPage from "../pages/Instructors/MyFeed/MaterialsPage";
 import FeedbacksPage from "../pages/Instructors/MyFeed/FeedbacksPage";
+import UploadDocument from "../pages/Instructors/MyFeed/UploadDocument";
 
 // =====================
 // ROUTER
@@ -110,6 +111,10 @@ function ContentWithSidebar({ activeSection, setActiveSection }: { activeSection
           <Route
             path="feedbacks"
             element={<FeedbacksPage />}
+          />
+           <Route
+            path="UploadDocument"
+            element={<UploadDocument />}
           />
 
           {/* FALLBACK */}
