@@ -66,7 +66,6 @@ const AssignmentReview: React.FC<AssignmentReviewProps> = ({
   return (
     <div>
       <style>{`
-
         .assignment-review-container {
           width: 100%;
           background: #ffffff;
@@ -87,6 +86,7 @@ const AssignmentReview: React.FC<AssignmentReviewProps> = ({
           justify-content: space-between;
           align-items: flex-start;
           padding: 16px 0;
+          gap: 24px;
         }
 
         .assignment-detail-field {
@@ -95,13 +95,16 @@ const AssignmentReview: React.FC<AssignmentReviewProps> = ({
           gap: 8px;
         }
 
-        .assignment-detail-field:first-child {
+        .assignment-detail-field-left {
           flex: 1;
+          min-width: 0;
         }
 
         .assignment-detail-fields-right {
           display: flex;
-          gap: 80px;
+          align-items: flex-start;
+          gap: 24px;
+          justify-content: flex-end;
         }
 
         .assignment-detail-label {
@@ -112,8 +115,10 @@ const AssignmentReview: React.FC<AssignmentReviewProps> = ({
           margin: 0;
           text-transform: capitalize;
         }
-        .assignment-detail-label{
-          font-size: 16px;}
+        
+        .assignment-detail-label {
+          font-size: 16px;
+        }
 
         .assignment-detail-value {
           font-size: 14px;
@@ -163,9 +168,15 @@ const AssignmentReview: React.FC<AssignmentReviewProps> = ({
           color: #000000;
         }
 
+        .review-table-wrapper {
+          overflow-x: auto;
+          -webkit-overflow-scrolling: touch;
+        }
+
         .review-table {
           width: 100%;
           border-collapse: collapse;
+          min-width: 800px;
         }
 
         .review-table thead {
@@ -179,6 +190,7 @@ const AssignmentReview: React.FC<AssignmentReviewProps> = ({
           color: #000000;
           text-align: center;
           border-bottom: 1px solid #e5e7eb;
+          white-space: nowrap;
         }
 
         .review-table td {
@@ -196,35 +208,205 @@ const AssignmentReview: React.FC<AssignmentReviewProps> = ({
         .review-table tbody tr:last-child td {
           border-bottom: none;
         }
+
+        /* Tablet Styles */
+        @media (max-width: 1024px) {
+          .assignment-details-container {
+            padding: 20px;
+          }
+
+          .assignment-details-row {
+            gap: 20px;
+          }
+
+          .assignment-detail-fields-right {
+            gap: 20px;
+          }
+
+          .review-table {
+            min-width: 700px;
+          }
+
+          .review-table th,
+          .review-table td {
+            padding: 14px 16px;
+            font-size: 13px;
+          }
+        }
+
+        /* Mobile Styles */
+        @media (max-width: 768px) {
+          .assignment-review-container {
+            border-radius: 8px;
+          }
+
+          .assignment-details-container {
+            padding: 16px;
+          }
+
+          .assignment-details-row {
+            flex-direction: row;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 12px 0;
+          }
+
+          .assignment-detail-field-left {
+            flex: 1;
+            min-width: 0;
+          }
+
+          .assignment-detail-fields-right {
+            width: auto;
+            gap: 16px;
+            flex: 0;
+          }
+
+          .assignment-detail-label {
+            font-size: 14px;
+          }
+
+          .assignment-detail-value {
+            font-size: 13px;
+          }
+
+          .review-container {
+            margin-top: 16px;
+          }
+
+          .review-section-header {
+            padding: 16px;
+          }
+
+          .review-back-icon {
+            font-size: 16px;
+          }
+
+          .review-title {
+            font-size: 14px;
+          }
+
+          .review-table {
+            min-width: 650px;
+          }
+
+          .review-table th,
+          .review-table td {
+            padding: 12px 16px;
+            font-size: 12px;
+          }
+        }
+
+        /* Small Mobile Styles */
+        @media (max-width: 480px) {
+          .assignment-details-container {
+            padding: 12px;
+          }
+
+          .assignment-details-row {
+            flex-direction: row;
+            gap: 12px;
+          }
+
+          .assignment-detail-fields-right {
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+          }
+
+          .assignment-detail-label {
+            font-size: 13px;
+          }
+
+          .assignment-detail-value {
+            font-size: 12px;
+          }
+
+          .review-section-header {
+            padding: 12px;
+          }
+
+          .review-back-icon {
+            font-size: 14px;
+          }
+
+          .review-title {
+            font-size: 13px;
+          }
+
+          .review-table {
+            min-width: 600px;
+          }
+
+          .review-table th {
+            padding: 10px 12px;
+            font-size: 11px;
+          }
+
+          .review-table td {
+            padding: 10px 12px;
+            font-size: 11px;
+          }
+        }
+
+        /* Extra Small Mobile */
+        @media (max-width: 360px) {
+          .assignment-details-container {
+            padding: 10px;
+          }
+
+          .assignment-details-row {
+            gap: 10px;
+          }
+
+          .assignment-detail-fields-right {
+            gap: 10px;
+          }
+
+          .assignment-detail-label {
+            font-size: 12px;
+          }
+
+          .assignment-detail-value {
+            font-size: 11px;
+          }
+
+          .review-table {
+            min-width: 550px;
+          }
+
+          .review-table th,
+          .review-table td {
+            padding: 8px 10px;
+            font-size: 10px;
+          }
+        }
       `}</style>
 
       <div className="assignment-review-container">
         {/* Assignment Details */}
         <div className="assignment-details-container">
           <div className="assignment-details-row">
-            <div className="assignment-detail-field">
+            <div className="assignment-detail-field assignment-detail-field-left">
               <p className="assignment-detail-label">Assignment</p>
-
             </div>
             <div className="assignment-detail-fields-right">
               <div className="assignment-detail-field">
                 <p className="assignment-detail-label">Created Date</p>
               </div>
-              <div className="assignment-detail-field">
-                <p className="assignment-detail-label">Due Date</p>
-              </div>
             </div>
           </div>
         </div>
+      </div>
+
+      {/* Review Table */}
+      <div className="review-container">
+        <div className="review-section-header">
+          <button className="review-back-icon" onClick={onBack}>←</button>
+          <h3 className="review-title">Review</h3>
         </div>
 
-        {/* Review Table */}
-        <div className="review-container">
-          <div className="review-section-header">
-            <button className="review-back-icon" onClick={onBack}>←</button>
-            <h3 className="review-title">Review</h3>
-          </div>
-
+        <div className="review-table-wrapper">
           <table className="review-table">
             <thead>
               <tr>
@@ -250,6 +432,7 @@ const AssignmentReview: React.FC<AssignmentReviewProps> = ({
             </tbody>
           </table>
         </div>
+      </div>
     </div> 
   );
 };

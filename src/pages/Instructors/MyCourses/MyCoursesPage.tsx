@@ -1,6 +1,6 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, Trash2 } from "lucide-react";
 import { coursesData } from "../../../data/data";
 
 interface Course {
@@ -15,222 +15,381 @@ const MyCoursesPage: React.FC = () => {
   const navigate = useNavigate();
 
   const handleViewMore = (course: Course) => {
-  navigate(`/instructor/course/${course.id}`, {
-    state: { course },
-  });
-};
+    navigate(`/instructor/course/${course.id}`, {
+      state: { course },
+    });
+  };
 
+  const handleDelete = () => {
+    // Add your delete logic here
+    console.log("Delete clicked");
+  };
 
   return (
-    <div style={{ padding: "40px", backgroundColor: "#f9fafb" }}>
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Mada:wght@400;500;600;700&display=swap');
+    <div className="bg-gray-50 min-h-screen p-3 sm:p-4 md:p-6 lg:p-8">
+      <style>
+        {`
+          @import url('https://fonts.googleapis.com/css2?family=Mada:wght@400;500;600;700&display=swap');
+          
+          * {
+            font-family: 'Mada', sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+          }
 
-        * {
-          font-family: 'Mada', sans-serif;
-        }
+          .page-container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+          }
 
-        .my-courses-wrapper {
-          width: 1165px;
-          background-color: #ffffff;
-          border: 1px solid #e5e7eb;
-          border-radius: 12px;
-          padding: 32px;
-          font-family: 'Mada', sans-serif;
-        }
+          /* Header Container */
+          .header-container {
+            width: 100%;
+            height: 60px;
+            margin-top: 25px;
+            background-color: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+          }
 
-        .courses-header {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          margin-bottom: 28px;
-        }
+          .page-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #000000;
+            margin: 0;
+            letter-spacing: -0.5px;
+            flex: 1;
+          }
 
-        .courses-title {
-          font-size: 32px;
-          font-weight: 700;
-          color: #000000;
-          margin: 0;
-          font-family: 'Mada', sans-serif;
-          letter-spacing: -0.5px;
-        }
+          .delete-button {
+            min-width: 40px;
+            min-height: 40px;
+            border: none;
+            background-color: transparent;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            flex-shrink: 0;
+            padding: 0.5rem;
+          }
 
-        .delete-button {
-          width: 40px;
-          height: 40px;
-          border: none;
-          background-color: transparent;
-          border-radius: 6px;
-          cursor: pointer;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          transition: all 0.2s;
-          flex-shrink: 0;
-        }
+          .delete-button:hover {
+            background-color: #f3f4f6;
+          }
 
-        .delete-button:hover {
-          background-color: #f3f4f6;
-        }
+          .delete-button:active {
+            background-color: #e5e7eb;
+          }
 
-        .courses-grid {
-          display: grid;
-          grid-template-columns: 1fr;
-          gap: 24px;
-        }
+          /* Courses Wrapper Container - Wraps all course cards */
+          .courses-wrapper {
+            width: 100%;
+            background-color: #ffffff;
+            border: 1px solid #e5e7eb;
+            margin-top: -9px;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+          }
 
-        .course-card {
-          display: flex;
-          gap: 24px;
-          padding: 24px;
-          background: #ffffff;
-          border: 1px solid #e5e7eb;
-          border-radius: 12px;
-          transition: all 0.2s;
-        }
+          /* Courses Container */
+          .courses-container {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+          }
 
-        .course-card:hover {
-          border-color: #d1d5db;
-          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-        }
+          .course-card {
+            display: flex;
+            flex-direction: row;
+            gap: 1.25rem;
+            padding: 1.5rem;
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            transition: all 0.2s;
+            cursor: pointer;
+            align-items: flex-start;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            min-height: 180px;
+          }
 
-        .course-image {
-          width: 210px;
-          height: 140px;
-          border-radius: 8px;
-          object-fit: cover;
-          flex-shrink: 0;
-        }
+          .course-card:hover {
+            border-color: #d1d5db;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+          }
 
-        .course-content {
-          flex: 1;
-          display: flex;
-          flex-direction: column;
-          justify-content: space-between;
-        }
+          .course-image {
+            width: 180px;
+            height: 140px;
+            border-radius: 8px;
+            object-fit: cover;
+            flex-shrink: 0;
+          }
 
-        .course-info {
-          display: flex;
-          flex-direction: column;
-          gap: 8px;
-        }
+          .course-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 0.75rem;
+            min-width: 0;
+            height: 100%;
+          }
 
-        .course-meta {
-          display: flex;
-          justify-content: space-between;
-          align-items: flex-start;
-        }
+          .course-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+            width: 100%;
+          }
 
-        .course-code-label {
-          font-size: 12px;
-          color: #6b7280;
-          font-weight: 500;
-          text-transform: uppercase;
-          letter-spacing: 0.5px;
-          font-family: 'Mada', sans-serif;
-        }
+          .course-meta-left {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            flex: 1;
+            min-width: 0;
+          }
 
-        .course-date {
-          font-size: 14px;
-          color: #6b7280;
-          font-weight: 400;
-          font-family: 'Mada', sans-serif;
-        }
+          .course-code-label {
+            font-size: 0.75rem;
+            color: #6b7280;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+          }
 
-        .course-title {
-          font-size: 20px;
-          font-weight: 600;
-          color: #000000;
-          margin: 8px 0 0 0;
-          font-family: 'Mada', sans-serif;
-        }
+          .course-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #000000;
+            margin: 0;
+            line-height: 1.4;
+          }
 
-        .view-more-link {
-          display: inline-flex;
-          align-items: center;
-          gap: 8px;
-          color: #1e3a8a;
-          text-decoration: underline;
-          font-size: 14px;
-          font-weight: 500;
-          cursor: pointer;
-          transition: color 0.2s;
-          background: none;
-          border: none;
-          padding: 0;
-          font-family: 'Mada', sans-serif;
-        }
+          .course-date {
+            font-size: 0.875rem;
+            color: #6b7280;
+            font-weight: 400;
+            white-space: nowrap;
+            flex-shrink: 0;
+          }
 
-        .view-more-link:hover {
-          color: #1e40af;
-        }
+          .view-more-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #1e3a8a;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: color 0.2s;
+            background: none;
+            border: none;
+            padding: 0.25rem 0;
+            width: fit-content;
+            margin-top: 2.25rem;
+          }
 
-        .empty-state {
-          text-align: center;
-          padding: 60px 40px;
-          color: #6b7280;
-        }
+          .view-more-link:hover {
+            color: #1e40af;
+            text-decoration: underline;
+          }
 
-        .empty-state-title {
-          font-size: 18px;
-          font-weight: 600;
-          color: #374151;
-          margin-bottom: 8px;
-          font-family: 'Mada', sans-serif;
-        }
-      `}</style>
+          .empty-state {
+            text-align: center;
+            padding: 3rem 1.5rem;
+            color: #6b7280;
+          }
 
-      <div className="my-courses-wrapper">
-        <div className="courses-header">
-          <h1 className="courses-title">My Courses</h1>
-          <button className="delete-button" title="Delete course">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000000" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <polyline points="3 6 5 6 21 6"></polyline>
-              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
-              <line x1="10" y1="11" x2="10" y2="17"></line>
-              <line x1="14" y1="11" x2="14" y2="17"></line>
-            </svg>
+          .empty-state-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 0.5rem;
+          }
+
+          /* Tablet Styles */
+          @media (max-width: 1024px) {
+            .header-container {
+              padding: 1.25rem;
+            }
+
+            .courses-wrapper {
+              padding: 1.25rem;
+            }
+
+            .page-title {
+              font-size: 1.5rem;
+            }
+
+            .course-card {
+              padding: 1.25rem;
+              min-height: 160px;
+            }
+
+            .course-image {
+              width: 160px;
+              height: 120px;
+            }
+
+            .course-title {
+              font-size: 1.125rem;
+            }
+          }
+
+          /* Mobile Styles */
+          @media (max-width: 768px) {
+            .header-container {
+              padding: 1rem;
+            }
+
+            .courses-wrapper {
+              padding: 1rem;
+            }
+
+            .page-title {
+              font-size: 1.25rem;
+            }
+
+            .delete-button {
+              min-width: 36px;
+              min-height: 36px;
+            }
+
+            .course-card {
+              gap: 1rem;
+              padding: 1rem;
+              min-height: 140px;
+            }
+
+            .course-image {
+              width: 140px;
+              height: 105px;
+            }
+
+            .course-title {
+              font-size: 1rem;
+            }
+
+            .course-date {
+              font-size: 0.8rem;
+            }
+          }
+
+          /* Extra Small Devices */
+          @media (max-width: 640px) {
+            .header-container {
+              padding: 0.75rem;
+            }
+
+            .courses-wrapper {
+              padding: 0.75rem;
+            }
+
+            .page-title {
+              font-size: 1.125rem;
+            }
+
+            .delete-button {
+              min-width: 32px;
+              min-height: 32px;
+            }
+
+            .course-card {
+              padding: 0.75rem;
+              gap: 0.75rem;
+              min-height: 120px;
+            }
+
+            .course-image {
+              width: 120px;
+              height: 90px;
+            }
+
+            .course-title {
+              font-size: 0.95rem;
+            }
+
+            .course-meta {
+              flex-direction: column;
+              gap: 0.25rem;
+            }
+          }
+        `}
+      </style>
+
+      <div className="page-container">
+        {/* Header Container - Separate from course cards */}
+        <div className="header-container">
+          <h1 className="page-title">My Courses</h1>
+          <button
+            className="delete-button"
+            onClick={handleDelete}
+            title="Delete course"
+            aria-label="Delete course"
+          >
+            <Trash2 size={20} className="text-gray-700" />
           </button>
         </div>
 
-        {coursesData && coursesData.length > 0 ? (
-          <div className="courses-grid">
-            {coursesData.map((course) => (
-              <div key={course.id} className="course-card">
-                <img
-                  src={course.image}
-                  alt={course.title}
-                  className="course-image"
-                />
-
-                <div className="course-content">
-                  <div className="course-info">
+        {/* Courses Wrapper - White container that wraps all course cards */}
+        <div className="courses-wrapper">
+          {coursesData && coursesData.length > 0 ? (
+            <div className="courses-container">
+              {coursesData.map((course) => (
+                <div key={course.id} className="course-card">
+                  <img
+                    src={course.image}
+                    alt={course.title}
+                    className="course-image"
+                    loading="lazy"
+                  />
+                  <div className="course-content">
                     <div className="course-meta">
-                      <div>
+                      <div className="course-meta-left">
                         <p className="course-code-label">Course Code</p>
                         <h3 className="course-title">{course.title}</h3>
                       </div>
                       <span className="course-date">{course.date}</span>
                     </div>
+                    <button
+                      className="view-more-link"
+                      onClick={() => handleViewMore(course)}
+                    >
+                      View more
+                      <ChevronRight size={16} />
+                    </button>
                   </div>
-
-                  <button
-                    className="view-more-link"
-                    onClick={() => handleViewMore(course)}
-                  >
-                    View more
-                    <ChevronRight style={{ width: "16px", height: "16px" }} />
-                  </button>
                 </div>
-              </div>
-            ))}
-          </div>
-        ) : (
-          <div className="empty-state">
-            <p className="empty-state-title">No Courses Yet</p>
-            <p>You haven't created any courses yet.</p>
-          </div>
-        )}
+              ))}
+            </div>
+          ) : (
+            <div className="empty-state">
+              <p className="empty-state-title">No Courses Yet</p>
+              <p className="empty-state-text">
+                You haven't created any courses yet.
+              </p>
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );

@@ -54,15 +54,15 @@ const MockInterviewDetails: React.FC = () => {
   if (!data) return <div className="p-10 text-lg">Loading...</div>;
 
   return (
-    <div className="w-full min-h-screen bg-[#F5F5F5] px-10 py-10">
-      <div className="flex w-full gap-6">
+    <div className="w-full min-h-screen bg-[#F5F5F5] px-4 sm:px-6 md:px-10 py-6 sm:py-10">
+      <div className="flex flex-col lg:flex-row w-full gap-6">
 
         {/* LEFT SIDE */}
         <div className="flex-1 flex flex-col gap-6">
 
-          {/* ================= HEADER WITH ICON ================= */}
+          {/* ================= HEADER ================= */}
           <div className="bg-white border border-[#E5E7EB] rounded-lg p-5 shadow-sm">
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-4 flex-wrap">
 
               {/* ROUND ICON */}
               <div
@@ -77,17 +77,13 @@ const MockInterviewDetails: React.FC = () => {
                 <img
                   src="/icons/Icon4.svg"
                   alt="Mock Interview"
-                  style={{
-                    width: 43,
-                    height: 44,
-                    objectFit: "contain",
-                  }}
+                  style={{ width: 43, height: 44 }}
                 />
               </div>
 
               {/* TITLE + META */}
               <div>
-                <h2 className="text-[20px] font-semibold leading-[26px] mb-1">
+                <h2 className="text-[18px] sm:text-[20px] font-semibold leading-[26px] mb-1">
                   {data.title}
                 </h2>
 
@@ -101,19 +97,33 @@ const MockInterviewDetails: React.FC = () => {
             </div>
           </div>
 
-          {/* BEFORE INTERVIEW */}
-          <div className="bg-white border border-[#E5E7EB] rounded-lg p-6 shadow-sm">
-            <h3 className="text-[18px] font-semibold mb-4">
+          {/* ================= BEFORE INTERVIEW ================= */}
+          <div className="bg-white border border-[#E5E7EB] rounded-[8px] p-6 shadow-sm  flex flex-col
+    gap-[27px]
+    w-full">
+            <h3 className="font-mada text-[18px] sm:text-[20px] font-normal text-black">
               Before the Interview
             </h3>
 
-            <ul className="list-disc ml-6 text-[15px] leading-7 mb-6">
+            <ul className="
+    list-disc
+    pl-6
+    text-[16px]
+    leading-[100%]
+    text-black
+    space-y-2
+  "
+  style={{
+    fontFamily: "Mada",
+    fontWeight: 400,
+  }}>
               {data.description.map((text, index) => (
                 <li key={index}>{text}</li>
               ))}
             </ul>
 
-            <div className="flex gap-4">
+            {/* QUESTION & REFERENCE */}
+            <div className="flex flex-col sm:flex-row gap-4">
 
               {/* QUESTION */}
               <div className="flex-1 h-[82px] bg-white border border-[#E5E7EB] rounded-[8px] shadow-sm flex overflow-hidden">
@@ -152,7 +162,7 @@ const MockInterviewDetails: React.FC = () => {
             </div>
           </div>
 
-          {/* PRIVATE COMMENT */}
+          {/* ================= PRIVATE COMMENT ================= */}
           <div className="bg-white border border-[#E5E7EB] rounded-lg p-6 shadow-sm">
             <h3 className="text-[20px] font-medium mb-3">Private Comment</h3>
 
@@ -183,7 +193,7 @@ const MockInterviewDetails: React.FC = () => {
                       setCommentText("");
                       setShowCommentBox(false);
                     }}
-                    className="text-[18px] text-[#4B5563] hover:underline"
+                    className="text-[16px] sm:text-[18px] text-[#4B5563]"
                   >
                     Cancel
                   </button>
@@ -202,17 +212,17 @@ const MockInterviewDetails: React.FC = () => {
         </div>
 
         {/* RIGHT PANEL */}
-        <div className="min-w-[280px] max-w-[300px]">
+        <div className="w-full lg:min-w-[280px] lg:max-w-[300px]">
           <div className="bg-white border border-[#E5E7EB] rounded-lg p-6 shadow-sm">
-            <h3 className="text-[24px] font-semibold mb-4">
+            <h3 className="text-[22px] sm:text-[24px] font-semibold mb-4">
               Interview Status
             </h3>
 
-            <button className="w-full h-[40px] border border-[#CFCFCF] rounded-full text-[20px] text-[#5E5E5E] mb-4">
+            <button className="w-full h-[40px] border border-[#CFCFCF] rounded-full text-[18px] sm:text-[20px] text-[#5E5E5E] mb-4">
               Not Attended
             </button>
 
-            <button className="w-full h-[40px] bg-[#002D74] rounded-full text-white text-[20px]">
+            <button className="w-full h-[40px] bg-[#002D74] rounded-full text-white text-[18px] sm:text-[20px]">
               Mark Attended
             </button>
           </div>

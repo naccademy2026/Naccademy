@@ -251,7 +251,8 @@ export const scheduledInterviews = [
       interviewee: "Anil",
       rating: 2,
       mode: "Online",
-      link: "https://meet.google.com/abc-defg-hij"
+      link: "https://meet.google.com/abc-defg-hij",
+      peopleCount: 3
     },
     {
       id: 2,
@@ -260,7 +261,8 @@ export const scheduledInterviews = [
       interviewee: "Anil",
       rating: 3,
       mode: "Online",
-      link: "https://meet.google.com/abc-defg-hij"
+      link: "https://meet.google.com/abc-defg-hij",
+      peopleCount: 2
     }
   ];
 
@@ -273,7 +275,8 @@ export const scheduledInterviews = [
       rating: 2,
       mode: "Online",
       link: "https://meet.google.com/abc-defg-hij",
-      status: "Attended"
+      status: "Attended",
+      peopleCount: 4
     },
     {
       id: 2,
@@ -283,7 +286,8 @@ export const scheduledInterviews = [
       rating: 3,
       mode: "Online",
       link: "https://meet.google.com/abc-defg-hij",
-      status: "Not-Attended"
+      status: "Not-Attended",
+      peopleCount: 2
     }
   ];
 
@@ -405,4 +409,3 @@ export const AttendanceData = {
   date: "5 Dec, 2025 (00:00 AM/PM)",
   image: AttendanceImg,
 };
-

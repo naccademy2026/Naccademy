@@ -79,15 +79,15 @@ const InterestsDialogue: React.FC<InterestsDialogueProps> = ({ isOpen, onClose }
     <div className="fixed inset-0 z-50 flex items-center justify-center">
       {/* Dimmed Background Overlay */}
       <div
-        className="absolute inset-0 bg-opacity-75"
+        className="absolute inset-0 bg-black/75 z-40"
         onClick={onClose}
       ></div>
 
       {/* Dialogue Content */}
-      <div className="relative bg-white rounded-2xl shadow-2xl w-full max-w-2xl mx-4 p-8">
+      <div role="dialog" aria-modal="true" aria-labelledby="interests-title" className="relative z-50 bg-white rounded-2xl shadow-2xl w-full max-w-md md:max-w-2xl mx-4 p-6 sm:p-8 max-h-[90vh] overflow-y-auto">
         {/* Header */}
         <div className="text-center mb-8">
-          <h2 className="text-2xl md:text-3xl font-bold text-black mb-2">
+          <h2 id="interests-title" className="text-2xl md:text-3xl font-bold text-black mb-2">
             Interests
           </h2>
           <p className="text-black text-sm md:text-base">
@@ -118,12 +118,12 @@ const InterestsDialogue: React.FC<InterestsDialogueProps> = ({ isOpen, onClose }
             <h3 className="text-lg font-semibold text-gray-900 mb-8">
               What field are you learning for?
             </h3>
-            <div className="grid grid-cols-3 gap-3 mt-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 mt-8">
               {fieldOptions.map((field) => (
                 <button
                   key={field}
                   onClick={() => setSelectedField(field)}
-                  className={`py-3 px-4 rounded-lg font-medium transition-all duration-200 ${
+                  className={`py-2 sm:py-3 px-3 sm:px-4 rounded-lg font-medium transition-all duration-200 ${
                     selectedField === field
                       ? "bg-[#031D4F] text-white border-2 border-[#031D4F]"
                       : "bg-white text-gray-700 border-2 border-gray-300 hover:border-[#031D4F] hover:text-[#031D4F]"
@@ -143,12 +143,12 @@ const InterestsDialogue: React.FC<InterestsDialogueProps> = ({ isOpen, onClose }
             <h3 className="text-lg font-semibold text-gray-900 mb-8">
               What occupation do you want to pursue?
             </h3>
-            <div className="grid grid-cols-3 gap-3 mt-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 mt-8">
               {occupationOptions.map((occupation) => (
                 <button
                   key={occupation}
                   onClick={() => setSelectedOccupation(occupation)}
-                  className={`py-3 px-4 rounded-lg font-medium transition-all duration-200 ${
+                  className={`py-2 sm:py-3 px-3 sm:px-4 rounded-lg font-medium transition-all duration-200 ${
                     selectedOccupation === occupation
                       ? "bg-[#031D4F] text-white border-2 border-[#031D4F]"
                       : "bg-white text-gray-700 border-2 border-gray-300 hover:border-[#031D4F] hover:text-[#031D4F]"
@@ -167,12 +167,12 @@ const InterestsDialogue: React.FC<InterestsDialogueProps> = ({ isOpen, onClose }
             <h3 className="text-lg font-semibold text-gray-900 mb-8">
               What skills are you interested in learning?
             </h3>
-            <div className="grid grid-cols-3 gap-3 mt-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 mt-8">
               {skillOptions.map((skill) => (
                 <button
                   key={skill}
                   onClick={() => handleSkillToggle(skill)}
-                  className={`py-3 px-4 rounded-lg font-medium transition-all duration-200 ${
+                  className={`py-2 sm:py-3 px-3 sm:px-4 rounded-lg font-medium transition-all duration-200 ${
                     selectedSkills.includes(skill)
                       ? "bg-[#031D4F] text-white border-2 border-[#031D4F]"
                       : "bg-white text-gray-700 border-2 border-gray-300 hover:border-[#031D4F] hover:text-[#031D4F]"
@@ -189,7 +189,7 @@ const InterestsDialogue: React.FC<InterestsDialogueProps> = ({ isOpen, onClose }
         )}
 
         {/* Navigation Buttons */}
-        <div className="flex gap-4 mt-8">
+        <div className="flex flex-col-reverse sm:flex-row gap-4 mt-8">
           {currentStep > 1 && (
             <button
               onClick={handleBack}

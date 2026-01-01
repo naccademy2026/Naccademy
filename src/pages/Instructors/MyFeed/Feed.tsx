@@ -1,8 +1,8 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
 
-import imgTesting from "/src/assets/images/image_java.svg";
-import imgSql from "/src/assets/images/image_SDET.svg";
+import imgTesting from "../../../assets/images/image_Java.svg";
+import imgSql from "../../../assets/images/image_SDET.svg";
 
 /* -----------------------------------------------------
    TODAY DATE FORMAT (22 - Aug - 2025)

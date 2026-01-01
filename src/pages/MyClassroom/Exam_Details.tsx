@@ -19,8 +19,10 @@ interface AssignmentData {
 
 const Exam_Details: React.FC = () => {
   const { assignmentId } = useParams<{ assignmentId: string }>();
-  
-  const [data, setData] = useState<{ assignments: AssignmentData[] } | null>(null);
+
+  const [data, setData] = useState<{ assignments: AssignmentData[] } | null>(
+    null
+  );
   const [showCommentBox, setShowCommentBox] = useState(false);
   const [commentText, setCommentText] = useState("");
 
@@ -31,10 +33,12 @@ const Exam_Details: React.FC = () => {
       .catch(() => setData({ assignments: [] }));
   }, []);
 
-  if (!data) return <div className="p-10">Loading...</div>;
+  if (!data) return <div className="p-6">Loading...</div>;
 
-  const exam = data.assignments.find((a) => a.id === Number(assignmentId));
-  if (!exam) return <div className="p-10">Assignment not found</div>;
+  const exam = data.assignments.find(
+    (a) => a.id === Number(assignmentId)
+  );
+  if (!exam) return <div className="p-6">Assignment not found</div>;
 
   const getFileImage = (file: FileItem) => {
     if (file.image) return file.image;
@@ -43,14 +47,18 @@ const Exam_Details: React.FC = () => {
   };
 
   return (
-    <div className="flex w-full bg-[#F5F5F5] p-6 gap-2 min-h-screen">
+    <div
+      className="
+        flex w-full bg-[#F5F5F5]
+        p-3 sm:p-4 md:p-6
+        gap-4 min-h-screen
+      "
+    >
       {/* LEFT CONTENT */}
-      <div className="flex flex-col flex-1 gap-4">
-
-        {/* ================= HEADER WITH ICON ================= */}
-        <div className="bg-white rounded-[8px] p-[24px] shadow-sm flex items-center gap-[16px]">
-
-          {/* ROUND ICON – EXACT LIKE SECOND IMAGE */}
+      <div className="flex flex-col w-full gap-4">
+        {/* ================= HEADER ================= */}
+        <div className="bg-white rounded-[8px] p-4 sm:p-6 shadow-sm flex gap-4">
+          {/* ICON */}
           <div
             className="flex items-center justify-center flex-shrink-0"
             style={{
@@ -60,7 +68,6 @@ const Exam_Details: React.FC = () => {
               background: "#FFE89C",
             }}
           >
-            {/* INLINE SVG – ALWAYS VISIBLE */}
             <svg
               width="20"
               height="20"
@@ -73,26 +80,32 @@ const Exam_Details: React.FC = () => {
             </svg>
           </div>
 
-          {/* TITLE + META */}
+          {/* TITLE */}
           <div className="flex flex-col">
-            <h2 className="text-[20px] font-semibold">
+            <h2 className="text-[18px] sm:text-[20px] font-semibold">
               {exam.title ?? "Mock Interview 1"}
             </h2>
             <p className="text-[12px] text-gray-600">
               Aiswarya K · 2hrs ago
             </p>
           </div>
-
-          
         </div>
 
         {/* ================= BEFORE EXAM ================= */}
-        <div className="bg-white rounded-[8px] p-[24px] shadow-sm flex flex-col gap-3">
-          <h3 className="font-mada text-[20px] font-normal leading-[100%] text-black mb-2">Before the interview</h3>
+        <div className="bg-white rounded-[8px] p-4 sm:p-6 shadow-sm flex flex-col gap-3">
+          <h3 className="font-mada text-[18px] sm:text-[20px] font-normal text-black">
+            Before the exam
+          </h3>
 
-          <ul className="list-disc pl-6 font-mada text-[16px] font-normal leading-[150%] text-gray-700 space-y-0">
+          <ul className="list-disc pl-6 text-[16px] leading-[100%] text-black space-y-2
+max-w-full
+  "
+  style={{
+    fontFamily: "Mada",
+    fontWeight: 400,
+  }}>
             {exam.instructions.map((item, idx) => (
-              <li key={idx} className="m-0 p-0">{item}</li>
+              <li key={idx}>{item}</li>
             ))}
           </ul>
 
@@ -101,12 +114,20 @@ const Exam_Details: React.FC = () => {
             {exam.files.map((file, idx) => (
               <div
                 key={idx}
-                className="w-[499.5px] border border-[#E1E1E1]
-             rounded-lg bg-white flex items-stretch pl-4"
+                className="
+                  w-full md:w-[48%] lg:w-[499px]
+                  border border-[#E1E1E1]
+                  rounded-lg bg-white
+                  flex items-stretch pl-4
+                "
               >
-                <div className="flex flex-col">
-                  <p className="text-[14px] font-medium">{file.name}</p>
-                  <p className="text-[12px] text-gray-500">{file.type}</p>
+                <div className="flex flex-col justify-center py-4">
+                  <p className="text-[14px] font-medium">
+                    {file.name}
+                  </p>
+                  <p className="text-[12px] text-gray-500">
+                    {file.type}
+                  </p>
                 </div>
 
                 <div className="ml-auto w-[80px] h-full rounded-[8px] overflow-hidden border">
@@ -122,23 +143,17 @@ const Exam_Details: React.FC = () => {
         </div>
 
         {/* ================= COMMENTS ================= */}
-        <div className="bg-white rounded-[8px] p-[24px] shadow-sm flex flex-col gap-4">
-          <h3 className="font-mada text-[20px] font-medium leading-[100%] text-black">Class Comments</h3>
+        <div className="bg-white rounded-[8px] p-4 sm:p-6 shadow-sm flex flex-col gap-4">
+          <h3 className="font-mada text-[18px] sm:text-[20px] font-medium text-black">
+            Class Comments
+          </h3>
 
           {!showCommentBox && (
-            <div className="flex items-center gap-[10px]">
+            <div className="flex items-center gap-2">
               <FiMessageSquare size={18} className="text-gray-600" />
               <button
                 onClick={() => setShowCommentBox(true)}
-                className="text-[14px]
-    text-black
-    border-b-2
-    border-[#0A2B5E]
-    pb-[2px]
-    font-medium
-    hover:text-[#031D4F]
-    hover:border-[#031D4F]
-  "
+                className="text-[14px] text-black border-b-2 border-[#0A2B5E] pb-[2px] font-medium"
               >
                 Add comment
               </button>
@@ -151,7 +166,7 @@ const Exam_Details: React.FC = () => {
                 value={commentText}
                 onChange={(e) => setCommentText(e.target.value)}
                 placeholder="Write a comment..."
-                className="w-full h-[120px] border rounded-[8px] p-3 text-[14px]"
+                className="w-full h-[100px] sm:h-[120px] border rounded-[8px] p-3 text-[14px]"
               />
 
               <div className="flex justify-end gap-4">
@@ -171,7 +186,7 @@ const Exam_Details: React.FC = () => {
                     setCommentText("");
                     setShowCommentBox(false);
                   }}
-                  className="bg-[#0A2B5E] text-white px-6 py-1 rounded-full"
+                  className="bg-[#0A2B5E] text-white px-6 py-1 rounded-full text-[14px]"
                 >
                   Post
                 </button>
@@ -179,7 +194,6 @@ const Exam_Details: React.FC = () => {
             </div>
           )}
         </div>
-
       </div>
     </div>
   );
