@@ -122,11 +122,10 @@ const MyClassrooms: React.FC = () => {
             className="w-full max-w-[240px] sm:max-w-[280px] md:max-w-[350px] lg:max-w-[400px] h-48 sm:h-60 md:h-72 lg:h-80 object-contain"
             alt="Classroom"
           />
-
           <button
             type="button"
             onClick={handleJoinClass}
-            className="w-full max-w-[180px] sm:max-w-[208px] h-[38px] sm:h-[40px] rounded-full px-4 sm:px-[12px] bg-[#031D4F] text-white text-sm sm:text-base font-semibold flex items-center justify-center hover:bg-[#052a6e] active:bg-[#021a3d] transition"
+            className="w-full max-w-[180px] sm:max-w-[208px] h-[38px] sm:h-[40px] rounded-full px-4 sm:px-[12px] bg-[#031D4F] text-white text-[18px] font-[500] leading-[8px] tracking-[-0.1px] text-center font-['Mada'] flex items-center justify-center hover:bg-[#052a6e] active:bg-[#021a3d] transition"
           >
             {data.classroom.buttonText}
           </button>
@@ -175,10 +174,11 @@ const MyClassrooms: React.FC = () => {
                 <div className="p-3 md:p-4 pb-4 md:pb-5 pl-5 sm:pl-6 md:pl-8 lg:pl-9 flex flex-col gap-2 sm:gap-3 flex-1 justify-between">
                   <div className="flex flex-col gap-2 sm:gap-3">
                     <div>
-                      <span className="inline-block bg-[#D8FFE6] py-0.5 sm:py-1 px-1.5 sm:px-2 rounded-lg text-[#20BC59] text-xs sm:text-sm font-medium">
-                        {course.type}
+                      <span className="inline-block bg-[#D8FFE6] py-0.5 sm:py-1 px-1.5 sm:px-2 rounded-lg text-[#20BC59] text-[14px] font-[500] leading-[14px] tracking-[0] font-['Mada']">
+                        {course.type}           
                       </span>
                     </div>
+
                     <h3 className="font-['Mada'] font-semibold text-base sm:text-lg md:text-[19px] lg:text-[20px] leading-snug text-[#031D4F] line-clamp-2">
                       {course.title}
                     </h3>
@@ -189,24 +189,27 @@ const MyClassrooms: React.FC = () => {
                       <svg className="w-3.5 h-3.5 sm:w-4 sm:h-4 mr-1.5 sm:mr-2 flex-shrink-0" viewBox="0 0 24 24" fill="#FFD54A">
                         <path d="M12 .587l3.668 7.431L24 9.748l-6 5.854L19.335 24 12 20.013 4.665 24 6 15.602 0 9.748l8.332-1.73L12 .587z" />
                       </svg>
-                      <span className="text-black text-base sm:text-lg md:text-xl font-medium">{course.rating.toFixed(1)}</span>
-                      <span className="text-[#5E5E5E] text-xs sm:text-sm md:text-base ml-1.5 sm:ml-2">
+                      <span className="text-black text-[20px] font-[500] leading-[20px] tracking-[0] align-middle font-['Mada']">
+                          {course.rating.toFixed(1)}
+                      </span>
+                      <span className="text-[#5E5E5E] text-[16px] font-[400] leading-[16px] tracking-[0] align-middle ml-1.5 sm:ml-2 font-['Mada']">
                         ({course.students.toLocaleString()})
                       </span>
+
                     </div>
-                    
                     <button
                       type="button"
-                      className="w-full max-w-[180px] sm:max-w-[208px] h-[36px] sm:h-[40px] rounded-full px-3 sm:px-[12px] bg-[#031D4F] text-white text-xs sm:text-sm md:text-base font-semibold flex items-center justify-center hover:bg-[#052a6e] active:bg-[#021a3d] transition"
+                      className="w-full max-w-[180px] sm:max-w-[208px] h-[36px] sm:h-[40px] rounded-full px-3 sm:px-[12px] bg-[#031D4F] text-white text-[20px] font-[600] leading-[20px] tracking-[0] text-center font-['Mada'] flex items-center justify-center hover:bg-[#052a6e] active:bg-[#021a3d] transition"
                       onClick={(e) => {
-                        e.stopPropagation();
-                        handleCourseClick(course.id);
-                      }}
+                      e.stopPropagation();
+                      handleCourseClick(course.id);
+                    }}
                     >
                       Enroll now
                     </button>
-                  </div>
-                </div>
+                  </div>  
+
+                  </div>  
               </div>
             ))}
           </div>
