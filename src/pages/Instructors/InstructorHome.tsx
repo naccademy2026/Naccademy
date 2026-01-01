@@ -162,27 +162,26 @@ const Home = () => {
                   className="bg-white border border-gray-200 rounded-2xl shadow-md hover:shadow-lg transition-shadow overflow-hidden flex-shrink-0 w-[calc(100%-1rem)] xs:w-[calc(100%-1rem)] sm:w-80 md:w-96 snap-center"
                 >
                   <div className="relative">
-                    <img src={batch.image} className="w-full h-40 sm:h-48 object-cover" alt={batch.title} />
-                    <span className={`absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-semibold ${
+                    <img src={batch.image} className="w-full h-40 sm:h-50 object-cover" alt={batch.title} />
+                  </div>
+                  <div className="p-4 sm:p-5 space-y-3">
+                    <span className={`inline-block px-3 py-1 rounded-full text-xs font-semibold ${
                       batch.mode === "ONLINE" 
                         ? "bg-blue-100 text-blue-800" 
                         : "bg-green-100 text-green-800"
                     }`}>
                       {batch.mode}
                     </span>
-                  </div>
-                  
-                  <div className="p-4 sm:p-5 space-y-3">
                     <h3 className="text-lg sm:text-xl font-semibold text-gray-900">{batch.title}</h3>
                     <div className="space-y-1 text-sm">
-                      <p className="text-gray-600">Batch Code</p>
+                      {/* <p className="text-gray-600">Batch Code</p> */}
                       <p className="font-semibold text-gray-900">{batch.batchCode}</p>
                     </div>
                     <div className="space-y-1 text-sm">
-                      <p className="text-gray-600">Time</p>
+                      {/* <p className="text-gray-600">Time</p> */}
                       <p className="font-semibold text-gray-900">{batch.time}</p>
                     </div>
-                    <button className="w-full bg-blue-900 hover:bg-blue-800 text-white py-2.5 sm:py-3 rounded-full font-medium text-sm sm:text-base transition-colors mt-3">
+                    <button onClick={() => navigate(`/instructor/course/${batch.id}`, { state: { statusFilter: 'In-progress', batchCode: batch.batchCode } })} className="w-full bg-blue-950 hover:bg-blue-950 text-white py-2.5 sm:py-3 rounded-full font-medium text-sm sm:text-base transition-colors mt-3">
                       View More
                     </button>
                   </div>
@@ -248,23 +247,27 @@ const Home = () => {
                   className="bg-white border border-gray-200 rounded-2xl shadow-md hover:shadow-lg transition-shadow overflow-hidden flex-shrink-0 w-[calc(100%-1rem)] xs:w-[calc(100%-1rem)] sm:w-80 md:w-96 snap-center"
                 >
                   <div className="relative">
-                    <img src={batch.image} className="w-full h-40 sm:h-48 object-cover" alt={batch.title} />
-                    <span className="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-800">
-                      {batch.mode}
-                    </span>
+                    <img src={batch.image} className="w-full h-24 sm:h-50 object-cover" alt={batch.title} />
                   </div>
                   
                   <div className="p-4 sm:p-5 space-y-3">
+                    <span className={`inline-block px-3 py-1 rounded-full text-xs font-semibold ${
+                      batch.mode === "ONLINE" 
+                        ? "bg-blue-100 text-blue-800" 
+                        : "bg-green-100 text-green-800"
+                    }`}>
+                      {batch.mode}
+                    </span>
                     <h3 className="text-lg sm:text-xl font-semibold text-gray-900">{batch.title}</h3>
                     <div className="space-y-1 text-sm">
-                      <p className="text-gray-600">Batch Code</p>
+                      {/* <p className="text-gray-600">Batch Code</p> */}
                       <p className="font-semibold text-gray-900">{batch.batchCode}</p>
                     </div>
                     <div className="space-y-1 text-sm">
-                      <p className="text-gray-600">Start Date</p>
+                      {/* <p className="text-gray-600">Start Date</p> */}
                       <p className="font-semibold text-gray-900">{batch.date}</p>
                     </div>
-                    <button className="w-full bg-blue-900 hover:bg-blue-800 text-white py-2.5 sm:py-3 rounded-full font-medium text-sm sm:text-base transition-colors mt-3">
+                    <button onClick={() => navigate(`/instructor/course/${batch.id}`, { state: { statusFilter: 'Yet to Start', batchCode: batch.batchCode } })} className="w-full bg-blue-950 hover:bg-blue-950 text-white py-2.5 sm:py-3 rounded-full font-medium text-sm sm:text-base transition-colors mt-3">
                       View More
                     </button>
                   </div>
@@ -289,7 +292,7 @@ const Home = () => {
         <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-4 sm:p-6">
           <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-4 sm:mb-6">Attendance</h2>
           
-          <div className="bg-blue-900 rounded-2xl p-4 sm:p-6 lg:p-8">
+          <div className="bg-blue-950 rounded-2xl p-4 sm:p-6 lg:p-8">
             <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 sm:gap-6">
               <div className="flex-1 text-white space-y-3 sm:space-y-4 text-center sm:text-left">
                 <h3 className="text-xl sm:text-2xl lg:text-3xl font-bold">{AttendanceData.title}</h3>
@@ -301,7 +304,7 @@ const Home = () => {
                   <p className="text-blue-100"></p>
                   <p className="font-semibold">{AttendanceData.date}</p>
                 </div>
-                <button className="text-white underline hover:text-blue-100 transition-colors text-sm sm:text-base">
+                <button onClick={() => navigate('/instructor/attendance/JAVA')} className="text-white underline hover:text-blue-100 transition-colors text-sm sm:text-base">
                   View More →
                 </button>
               </div>
@@ -309,7 +312,7 @@ const Home = () => {
               <div className="flex-shrink-0">
                 <img 
                   src={AttendanceData.image} 
-                  className="w-32 h-32 sm:w-40 sm:h-40 lg:w-48 lg:h-48 rounded-lg object-cover shadow-lg" 
+                  className="w-50 h-50 sm:w-40 sm:h-40 lg:w-48 lg:h-48 rounded-lg shadow-lg" 
                   alt="Attendance" 
                 />
               </div>

@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useNavigate, useLocation } from "react-router-dom";
+import { useNavigate, useLocation, useParams } from "react-router-dom";
 import { Edit2, Trash2, Search } from "lucide-react";
 import { coursesData } from "../../../data/data";
 import CreateBatchModal from "./CreateBatchModal";
@@ -8,18 +8,22 @@ import PlusIcon from '../../../assets/icons/state_Plusicon.svg';
 import CopyIcon from '../../../assets/icons/state_Copyicon.svg';
 // Mock data for demonstration
 const CourseDetailsPage = () => {
-  const course = coursesData[0];
-  const [batches, setBatches] = useState(coursesData[0]?.batches || []);
+  const { courseId } = useParams();
+  const navigate = useNavigate();
+  const location = useLocation();
+  
+  // Get course from URL parameter, fallback to first course
+  const course = courseId ? coursesData.find((c: any) => c.id === parseInt(courseId)) || coursesData[0] : coursesData[0];
+  const [batches, setBatches] = useState((course?.batches) || []);
   const [showCreateBatchModal, setShowCreateBatchModal] = useState(false);
   const [showFilterDropdown, setShowFilterDropdown] = useState(false);
   const [selectedStatusFilter, setSelectedStatusFilter] = useState<string | null>(null);
+  const [selectedBatchCode, setSelectedBatchCode] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
   const [batchToDelete, setBatchToDelete] = useState<number | null>(null);
   const [showEditModal, setShowEditModal] = useState(false);
   const [batchToEdit, setBatchToEdit] = useState<any>(null);
-  const navigate = useNavigate();
-  const location = useLocation();
 
   // Apply filter from navigation state
   useEffect(() => {
@@ -33,6 +37,11 @@ const CourseDetailsPage = () => {
       }
       setSelectedStatusFilter(filterValue);
     }
+    
+    // If batchCode is provided in state, set it
+    if (location.state?.batchCode) {
+      setSelectedBatchCode(location.state.batchCode);
+    }
   }, [location.state]);
 
   const handleDeleteBatch = (index: number) => {
@@ -45,10 +54,22 @@ const CourseDetailsPage = () => {
   };
 
   const handleUpdateBatch = (batchData: any) => {
-    if (batchToEdit !== null) {
-      const updatedBatches = batches.map((batch: any, index: number) =>
-        index === batchToEdit ? batchData : batch
-      );
+    if (batchToEdit !== null && typeof batchToEdit === 'object') {
+      // Merge all data, preserving students and including all other fields from batchData
+      const originalBatch = batchToEdit;
+      const preservedBatchData = {
+        ...originalBatch,
+        ...batchData,
+        students: batchData.students || originalBatch?.students
+      };
+      
+      // Find the index of the batch being edited
+      const batchIndex = batches.findIndex((b: any) => b.batchCode === originalBatch.batchCode);
+      
+      // Remove the updated batch from its current position and add it to the beginning
+      const filteredBatches = batches.filter((_: any, i: number) => i !== batchIndex);
+      const updatedBatches = [preservedBatchData, ...filteredBatches];
+      
       setBatches(updatedBatches);
     }
     setShowEditModal(false);
@@ -715,6 +736,8 @@ const CourseDetailsPage = () => {
                 <tbody className="table-body">
                   {batches
                     .filter((batch: any) => {
+                      // Filter by specific batch code if provided from navigation
+                      if (selectedBatchCode && batch.batchCode !== selectedBatchCode) return false;
                       if (selectedStatusFilter && batch.status.toLowerCase() !== selectedStatusFilter.toLowerCase()) return false;
                       if (searchQuery.trim() !== "") return batch.batchName.toLowerCase().includes(searchQuery.toLowerCase()) || batch.batchCode.toLowerCase().includes(searchQuery.toLowerCase());
                       return true;
@@ -747,7 +770,7 @@ const CourseDetailsPage = () => {
                           </td>
                           <td>
                             <div className="action-icons-wrapper">
-                              <button className="edit-icon-btn" onClick={() => { setBatchToEdit(index); setShowEditModal(true); }}>
+                              <button className="edit-icon-btn" onClick={() => { setBatchToEdit(batch); setShowEditModal(true); }}>
                                 <Edit2 size={18} />
                               </button>
                               <button className="delete-icon-btn" onClick={() => { setBatchToDelete(index); setShowDeleteConfirm(true); }}>
@@ -811,7 +834,7 @@ const CourseDetailsPage = () => {
         isOpen={showEditModal}
         onClose={handleCancelEdit}
         onSubmit={handleUpdateBatch}
-        initialData={batchToEdit}
+        initialData={typeof batchToEdit === 'object' ? batchToEdit : null}
         isEditMode={true}
       />
 

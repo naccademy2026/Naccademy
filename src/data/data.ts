@@ -30,7 +30,7 @@ export const coursesData = [
         batchName: "Java Fundamentals",
         sessionDate: "25-Aug-2025",
         time: "10:00 AM",
-        status: "completed",
+        status: "In-progress",
         students: 25,
         sessionLink: "https://meet.google.com/abc-defg-hij",
       },
@@ -39,7 +39,7 @@ export const coursesData = [
         batchName: "Advanced Java",
         sessionDate: "26-Aug-2025",
         time: "2:00 PM",
-        status: "In-progress",
+        status: "Yet to Start",
         students: 18,
         sessionLink: "https://meet.google.com/xyz-abcd-efg",
       },
@@ -47,6 +47,132 @@ export const coursesData = [
   },
   {
     id: 2,
+    courseCode: "S0001",
+    title: "Software testing",
+    date: "22 - Aug - 2025",
+    image:
+      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=500&h=300&fit=crop",
+    instructors: [
+      {
+        id: "inst4",
+        avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=40&h=40&fit=crop",
+      },
+      {
+        id: "inst5",
+        avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=40&h=40&fit=crop",
+      },
+      {
+        id: "inst6",
+        avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=40&h=40&fit=crop",
+      },
+    ],
+    batches: [
+      {
+        batchCode: "ST001",
+        batchName: "Manual testing",
+        sessionDate: "23-Aug-2025",
+        time: "11:00 AM",
+        status: "In-progress",
+        students: 30,
+        sessionLink: "https://meet.google.com/sql-test-abc",
+      },
+      {
+        batchCode: "ST002",
+        batchName: "API Testing",
+        sessionDate: "24-Aug-2025",
+        time: "11:00 AM",
+        status: "Yet to Start",
+        students: 30,
+        sessionLink: "https://meet.google.com/sql-test-abc",
+      },
+    ],
+  },
+  {
+    id: 3,
+    courseCode: "AT001",
+    title: "Automations with Java",
+    date: "22 - Aug - 2025",
+    image:
+      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=500&h=300&fit=crop",
+    instructors: [
+      {
+        id: "inst4",
+        avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=40&h=40&fit=crop",
+      },
+      {
+        id: "inst5",
+        avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=40&h=40&fit=crop",
+      },
+      {
+        id: "inst6",
+        avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=40&h=40&fit=crop",
+      },
+    ],
+    batches: [
+      {
+        batchCode: "AJ001",
+        batchName: "Java Basics",
+        sessionDate: "23-Aug-2025",
+        time: "11:00 AM",
+        status: "In-progress",
+        students: 30,
+        sessionLink: "https://meet.google.com/sql-test-abc",
+      },
+      {
+        batchCode: "AJ002",
+        batchName: "Automation with java",
+        sessionDate: "24-Aug-2025",
+        time: "11:00 AM",
+        status: "Yet to Start",
+        students: 30,
+        sessionLink: "https://meet.google.com/sql-test-abc",
+      }
+    ],
+  },
+  {
+    id: 4,
+    courseCode: "PY001",
+    title: "Python Basics",
+    date: "22 - Aug - 2025",
+    image:
+      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=500&h=300&fit=crop",
+    instructors: [
+      {
+        id: "inst4",
+        avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=40&h=40&fit=crop",
+      },
+      {
+        id: "inst5",
+        avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=40&h=40&fit=crop",
+      },
+      {
+        id: "inst6",
+        avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=40&h=40&fit=crop",
+      },
+    ],
+    batches: [
+      {
+        batchCode: "PYB001",
+        batchName: "Python Basics",
+        sessionDate: "23-Aug-2025",
+        time: "11:00 AM",
+        status: "In-progress",
+        students: 30,
+        sessionLink: "https://meet.google.com/sql-test-abc",
+      },
+      {
+        batchCode: "PYB002",
+        batchName: "Python Basics",
+        sessionDate: "24-Aug-2025",
+        time: "11:00 AM",
+        status: "Yet to Start",
+        students: 30,
+        sessionLink: "https://meet.google.com/sql-test-abc",
+      }
+    ],
+  },
+  {
+    id: 5,
     courseCode: "SQL",
     title: "SQL",
     date: "22 - Aug - 2025",
@@ -369,34 +495,34 @@ export const ongoingBatches = [
 // ================= UPCOMING BATCHES =================
 export const upcomingBatches = [
   {
-    id: 1,
+    id: 2,
     mode: "OFFLINE",
-    batchCode: "SEL001",
-    title: "Selenium",
+    batchCode: "ST002",
+    title: "Software Testing",
     date: "12 Dec, 2025",
     image: "https://images.pexels.com/photos/5380664/pexels-photo-5380664.jpeg",
   },
   {
-    id: 2,
+    id: 1,
     mode: "OFFLINE",
-    batchCode: "SEL002",
-    title: "Selenium Advanced",
+    batchCode: "JAVA002",
+    title: "JAVA",
     date: "15 Dec, 2025",
     image: "https://images.pexels.com/photos/3861958/pexels-photo-3861958.jpeg",
   },
   {
-    id: 3,
+    id: 4,
     mode: "ONLINE",
-    batchCode: "PA001",
-    title: "Python Automation",
+    batchCode: "PYB002",
+    title: "Python Basics",
     date: "18 Dec, 2025",
     image: "https://images.pexels.com/photos/3184651/pexels-photo-3184651.jpeg",
   },
   {
-    id: 4,
+    id: 3,
     mode: "ONLINE",
-    batchCode: "REACT001",
-    title: "React.js Masterclass",
+    batchCode: "AJ002",
+    title: "Automation with Java",
     date: "20 Dec, 2025",
     image: "https://images.pexels.com/photos/3184664/pexels-photo-3184664.jpeg",
   },
