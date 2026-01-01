@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { attendanceData } from "../../../data/data";
+import DeleteIcon from "../../../assets/icons/state_Deleteicon.svg";
 
 /* -----------------------------------------------------
    TYPES
@@ -11,121 +12,185 @@ interface Course {
   date: string;
   code: string;
 }
+
 /* -----------------------------------------------------
-   COMPONENT
+   DATE
+----------------------------------------------------- */
+const getTodayDate = (): string => {
+  const options: Intl.DateTimeFormatOptions = {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+  };
+
+  return new Date()
+    .toLocaleDateString("en-GB", options)
+    .replace(/ /g, " - ");
+};
+
+/* -----------------------------------------------------
+   STYLES (COPIED FROM MyFeed)
+----------------------------------------------------- */
+const styles: Record<string, React.CSSProperties> = {
+  container: {
+    width: "calc(100% - 10cm)",
+    marginLeft: "1cm",
+    marginRight: "10cm",
+    padding: "30px 20px",
+    background: "#f9fafb",
+  },
+
+  headerBox: {
+    background: "#ffffff",
+    border: "1px solid #e5e7eb",
+    borderRadius: "12px",
+    padding: "18px 24px",
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginBottom: "20px",
+  },
+
+  title: {
+    fontSize: "22px",
+    fontWeight: 600,
+    color: "#111",
+  },
+
+  contentBox: {
+    background: "#ffffff",
+    border: "1px solid #e5e7eb",
+    borderRadius: "12px",
+    padding: "22px",
+    display: "flex",
+    flexDirection: "column",
+    gap: "14px",
+  },
+
+  card: {
+    display: "flex",
+    alignItems: "center",
+    gap: "20px",
+    border: "1px solid #e5e7eb",
+    borderRadius: "12px",
+    padding: "18px 20px",
+    background: "#ffffff",
+  },
+
+  image: {
+    width: "150px",
+    height: "95px",
+    borderRadius: "12px",
+    objectFit: "cover",
+    flexShrink: 0,
+  },
+
+  metaRow: {
+    display: "flex",
+    justifyContent: "space-between",
+    fontSize: "12px",
+    color: "#6b7280",
+    marginBottom: "6px",
+  },
+
+  courseTitle: {
+    fontSize: "16px",
+    fontWeight: 600,
+    color: "#111",
+    marginBottom: "8px",
+  },
+
+  link: {
+    fontSize: "14px",
+    fontWeight: 500,
+    color: "#2563eb",
+    textDecoration: "none",
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "6px",
+  },
+};
+
+/* -----------------------------------------------------
+   CARD
+----------------------------------------------------- */
+const AttendanceCard: React.FC<{ course: Course }> = ({ course }) => {
+  return (
+    <div style={styles.card}>
+      <img
+        src={course.image}
+        alt={course.title}
+        style={styles.image}
+      />
+
+      <div style={{ flex: 1 }}>
+        <div style={styles.metaRow}>
+          <span>Course Code</span>
+          <span>{getTodayDate()}</span>
+        </div>
+
+        <div style={styles.courseTitle}>{course.title}</div>
+
+        <Link
+          to={`/instructor/attendance/${course.code}`}
+          style={styles.link}
+        >
+          View more →
+        </Link>
+      </div>
+    </div>
+  );
+};
+
+/* -----------------------------------------------------
+   PAGE
 ----------------------------------------------------- */
 const InstructorAttendance: React.FC = () => {
   const [courses, setCourses] = useState<Course[]>(
     attendanceData.courses
   );
 
-  /* ✅ CORRECT MOUSE EVENT + DELETE LOGIC */
-  const handleDelete = (
-    event: React.MouseEvent<HTMLButtonElement>
-  ): void => {
-    event.preventDefault();
-
-    const confirmed = window.confirm(
-      "Are you sure you want to delete all attendance?"
-    );
-
-    if (confirmed) {
+  const handleDelete = () => {
+    if (window.confirm("Delete all attendance?")) {
       setCourses([]);
     }
   };
 
   return (
-    <div className="attendance-container" style={{ padding: "25px" }}>
-      {/* HEADER */}
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          marginBottom: "20px",
-        }}
-      >
-        <h2 className="title">My Attendance</h2>
+    <div style={styles.container}>
+      {/* Header */}
+      <div style={styles.headerBox}>
+        <span style={styles.title}>My Attendance</span>
 
         <button
           onClick={handleDelete}
           style={{
-            background: "transparent",
             border: "none",
+            background: "transparent",
             cursor: "pointer",
-            fontSize: "18px",
-          }}
-          title="Delete Attendance"
-        >
-          🗑️
-        </button>
-      </div>
-
-      {/* EMPTY STATE */}
-      {courses.length === 0 && (
-        <p style={{ color: "#6b7280" }}>
-          No attendance available
-        </p>
-      )}
-
-      {/* COURSES */}
-      {courses.map((course, index) => (
-        <div
-          key={index}
-          className="attendance-card"
-          style={{
-            display: "flex",
-            gap: "20px",
-            padding: "15px",
-            borderRadius: "12px",
-            border: "1px solid #e5e7eb",
-            marginBottom: "16px",
-            background: "#fff",
-            alignItems: "center",
+            padding: "6px",
           }}
         >
           <img
-            src={course.image}
-            alt={course.title}
-            style={{
-              width: "180px",
-              height: "110px",
-              borderRadius: "12px",
-              objectFit: "cover",
-            }}
+            src={DeleteIcon}
+            alt="Delete"
+            style={{ width: "18px", height: "18px" }}
           />
+        </button>
+      </div>
 
-          <div style={{ flexGrow: 1 }}>
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "space-between",
-                fontSize: "13px",
-                color: "#6b7280",
-              }}
-            >
-              <span>Course Code</span>
-              <span>{course.date}</span>
-            </div>
+      {/* Content */}
+      <div style={styles.contentBox}>
+        {courses.map((course, index) => (
+          <AttendanceCard key={index} course={course} />
+        ))}
 
-            <h3 style={{ margin: "6px 0", color: "#002B5B" }}>
-              {course.title}
-            </h3>
-
-            <Link
-              to={`/instructor/attendance/${course.code}`}
-              style={{
-                color: "#002B5B",
-                fontWeight: 600,
-                textDecoration: "underline",
-                fontSize: "14px",
-              }}
-            >
-              View more →
-            </Link>
-          </div>
-        </div>
-      ))}
+        {courses.length === 0 && (
+          <p style={{ color: "#6b7280" }}>
+            No attendance available
+          </p>
+        )}
+      </div>
     </div>
   );
 };

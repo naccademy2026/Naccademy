@@ -1,176 +1,194 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
 
-import imgTesting from "../../../assets/images/image_Java.svg";
-import imgSql from "../../../assets/images/image_SDET.svg";
+//import imgTesting from "../../../assets/images/image_Java.svg";
+//import imgSql from "../../../assets/images/image_SDET.svg";
+import imgJava from "/src/assets/images/image_java.svg";
+import imgSql from "/src/assets/images/image_SDET.svg";
 
-/* -----------------------------------------------------
-   TODAY DATE FORMAT (22 - Aug - 2025)
------------------------------------------------------ */
-const getTodayDate = (): string => {
-  const options: Intl.DateTimeFormatOptions = {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-  };
-
-  return new Date()
-    .toLocaleDateString("en-GB", options)
-    .replace(/ /g, " - ");
+/* ---------------- DATE ---------------- */
+const getTodayDate = () => {
+  return "31 - Dec - 2025";
 };
 
-/* -----------------------------------------------------
-   STYLES (MATCH ASSIGNMENTS PAGE)
------------------------------------------------------ */
+/* ---------------- STYLES ---------------- */
 const styles: Record<string, React.CSSProperties> = {
-  wrapper: {
-    background: "#fff",
-    padding: "30px",
-    borderRadius: "15px",
-    border: "1px solid #e5e5e5",
-    maxWidth: "950px",
-    margin: "0 auto",
+  page: {
+    background: "#f9fafb",
+    padding: "40px",
+    minHeight: "100vh",
   },
 
-  headerRow: {
+  headerBox: {
+    background: "#fff",
+    border: "1px solid #e5e7eb",
+    borderRadius: "8px",
+    padding: "14px 16px",
+    marginBottom: "16px",
     display: "flex",
     justifyContent: "space-between",
     alignItems: "center",
-    marginBottom: "25px",
   },
 
-  title: {
-    fontSize: "28px",
-    fontWeight: 700,
+  headerTitle: {
+    fontSize: "15px",
+    fontWeight: 600,
+    color: "#111827",
   },
 
-  iconDelete: {
+  deleteBtn: {
+    width: "32px",
+    height: "32px",
+    borderRadius: "6px",
+    border: "none",
+    background: "transparent",
     cursor: "pointer",
-    fontSize: "20px",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
   },
 
-  cardContainer: {
-    border: "1px solid #e3e3e3",
-    borderRadius: "20px",
-    padding: "20px",
+  feedBox: {
     background: "#fff",
+    border: "1px solid #e5e7eb",
+    borderRadius: "10px",
+    padding: "12px",
   },
 
   card: {
     display: "flex",
-    gap: "20px",
-    padding: "20px 0",
-    borderBottom: "1px solid #f1f1f1",
+    alignItems: "center",
+    gap: "18px",
+    padding: "14px",
+    borderRadius: "10px",
+    border: "1px solid #e5e7eb",
+    marginBottom: "12px",
   },
 
   image: {
-    width: "300px",
-    height: "180px",
-    borderRadius: "15px",
+    width: "210px",
+    height: "120px",
+    borderRadius: "10px",
     objectFit: "cover",
+    flexShrink: 0,
   },
 
   content: {
     flex: 1,
   },
 
-  topRow: {
-    display: "flex",
-    justifyContent: "space-between",
-    marginBottom: "8px",
-  },
-
   label: {
-    color: "#444",
-    fontSize: "15px",
-  },
-
-  date: {
-    fontSize: "15px",
-    color: "#000",
+    fontSize: "12px",
+    color: "#6b7280",
+    marginBottom: "2px",
   },
 
   courseTitle: {
-    margin: "10px 0",
-    fontSize: "20px",
-    fontWeight: 700,
-    color: "#002B5B",
+    fontSize: "14px",
+    fontWeight: 600,
+    color: "#1e3a8a",
+    marginBottom: "6px",
   },
 
   viewMore: {
-    display: "inline-block",
-    marginTop: "6px",
-    color: "#002B5B",
-    fontWeight: 600,
+    fontSize: "13px",
+    fontWeight: 500,
+    color: "#1e3a8a",
     cursor: "pointer",
-    borderBottom: "2px solid #002B5B",
-    paddingBottom: "3px",
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "4px",
+  },
+
+  date: {
+    fontSize: "12px",
+    color: "#111827",
+  },
+
+  right: {
+    marginLeft: "auto",
+    alignSelf: "flex-start",
   },
 };
 
-/* -----------------------------------------------------
-   DATA
------------------------------------------------------ */
-interface Course {
-  title: string;
-  img: string;
-  code: string;
-}
-
-const courses: Course[] = [
-  {
-    title: "JAVA",
-    img: imgTesting,
-    code: "JAVA",
-  },
-  {
-    title: "SQL",
-    img: imgSql,
-    code: "SQL",
-  },
+/* ---------------- DATA ---------------- */
+const courses = [
+  { title: "JAVA", img: imgJava },
+  { title: "SQL", img: imgSql },
 ];
 
-/* -----------------------------------------------------
-   COMPONENT
------------------------------------------------------ */
-const FeedCards: React.FC = () => {
+/* ---------------- CARD ---------------- */
+const FeedCard = ({ course }: any) => {
   const navigate = useNavigate();
 
   return (
-    <div style={styles.wrapper}>
-      {/* Header */}
-      <div style={styles.headerRow}>
-        <h2 style={styles.title}>My Feed</h2>
-        <div style={styles.iconDelete}>🗑️</div>
+    <div style={styles.card}>
+      <img src={course.img} alt={course.title} style={styles.image} />
+
+      <div style={styles.content}>
+        <div style={styles.label}>Course Code</div>
+        <div style={styles.courseTitle}>{course.title}</div>
+
+        <div
+          style={styles.viewMore}
+          onClick={() => navigate("/instructor/myfeedHome")}
+        >
+          View more →
+        </div>
       </div>
 
-      {/* Feed Cards */}
-      <div style={styles.cardContainer}>
+      <div style={styles.right}>
+        <div style={styles.date}>{getTodayDate()}</div>
+      </div>
+    </div>
+  );
+};
+
+/* ---------------- MAIN ---------------- */
+const Feed = () => {
+  return (
+    <div style={styles.page}>
+      {/* HEADER */}
+      <div style={styles.headerBox}>
+        <span style={styles.headerTitle}>My Feed</span>
+
+        {/* DELETE ICON */}
+        <button
+          style={styles.deleteBtn}
+          onMouseEnter={(e) =>
+            (e.currentTarget.style.backgroundColor = "#f3f4f6")
+          }
+          onMouseLeave={(e) =>
+            (e.currentTarget.style.backgroundColor = "transparent")
+          }
+        >
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#111827"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <polyline points="3 6 5 6 21 6" />
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+            <path d="M10 11v6" />
+            <path d="M14 11v6" />
+            <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+          </svg>
+        </button>
+      </div>
+
+      {/* FEED */}
+      <div style={styles.feedBox}>
         {courses.map((course, index) => (
-          <div key={index} style={styles.card}>
-            <img src={course.img} alt={course.title} style={styles.image} />
-
-            <div style={styles.content}>
-              <div style={styles.topRow}>
-                <span style={styles.label}>Course Code</span>
-                {/* ✅ PRESENT DATE */}
-                <span style={styles.date}>{getTodayDate()}</span>
-              </div>
-
-              <h3 style={styles.courseTitle}>{course.title}</h3>
-
-              <span
-                style={styles.viewMore}
-                onClick={() => navigate("/instructor/myfeedHome")}
-              >
-                View more →
-              </span>
-            </div>
-          </div>
+          <FeedCard key={index} course={course} />
         ))}
       </div>
     </div>
   );
 };
 
-export default FeedCards;
+export default Feed;
