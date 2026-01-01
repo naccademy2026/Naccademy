@@ -101,11 +101,11 @@ const ProfileLanding: React.FC = () => {
   const handleDownloadPDF = () => {};
 
   return (
-<div className="bg-[#F7F7F7] w-full min-h-screen py-6 px-10 pr-16">
+<div className="bg-[#F7F7F7] w-full min-h-screen py-6 px-10 pr-4">
   <div className="w-full flex flex-col gap-6">
 
 
-      <div className="w-[900px] h-[79px] bg-white px-6 py-4 border border-[#E1E1E1] rounded-lg mb-6 flex items-center justify-between">
+      <div className="w-[900px] h-[79px] bg-white px-10 py-4 border border-[#E1E1E1] rounded-lg mb-6 flex items-center justify-between">
         <h1 className="text-2xl font-bold">My Nacademy Profile</h1>
         <button
           className="text-blue-600 underline text-sm"
