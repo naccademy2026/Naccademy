@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { attendanceData } from "../../../data/data";
 import DeleteIcon from "../../../assets/icons/state_Deleteicon.svg";
@@ -29,131 +29,143 @@ const getTodayDate = (): string => {
 };
 
 /* -----------------------------------------------------
-   STYLES (COPIED FROM MyFeed)
------------------------------------------------------ */
-const styles: Record<string, React.CSSProperties> = {
-  container: {
-    width: "calc(100% - 10cm)",
-    marginLeft: "1cm",
-    marginRight: "10cm",
-    padding: "30px 20px",
-    background: "#f9fafb",
-  },
-
-  headerBox: {
-    background: "#ffffff",
-    border: "1px solid #e5e7eb",
-    borderRadius: "12px",
-    padding: "18px 24px",
-    display: "flex",
-    justifyContent: "space-between",
-    alignItems: "center",
-    marginBottom: "20px",
-  },
-
-  title: {
-    fontSize: "22px",
-    fontWeight: 600,
-    color: "#111",
-  },
-
-  contentBox: {
-    background: "#ffffff",
-    border: "1px solid #e5e7eb",
-    borderRadius: "12px",
-    padding: "22px",
-    display: "flex",
-    flexDirection: "column",
-    gap: "14px",
-  },
-
-  card: {
-    display: "flex",
-    alignItems: "center",
-    gap: "20px",
-    border: "1px solid #e5e7eb",
-    borderRadius: "12px",
-    padding: "18px 20px",
-    background: "#ffffff",
-  },
-
-  image: {
-    width: "150px",
-    height: "95px",
-    borderRadius: "12px",
-    objectFit: "cover",
-    flexShrink: 0,
-  },
-
-  metaRow: {
-    display: "flex",
-    justifyContent: "space-between",
-    fontSize: "12px",
-    color: "#6b7280",
-    marginBottom: "6px",
-  },
-
-  courseTitle: {
-    fontSize: "16px",
-    fontWeight: 600,
-    color: "#111",
-    marginBottom: "8px",
-  },
-
-  link: {
-    fontSize: "14px",
-    fontWeight: 500,
-    color: "#2563eb",
-    textDecoration: "none",
-    display: "inline-flex",
-    alignItems: "center",
-    gap: "6px",
-  },
-};
-
-/* -----------------------------------------------------
-   CARD
------------------------------------------------------ */
-const AttendanceCard: React.FC<{ course: Course }> = ({ course }) => {
-  return (
-    <div style={styles.card}>
-      <img
-        src={course.image}
-        alt={course.title}
-        style={styles.image}
-      />
-
-      <div style={{ flex: 1 }}>
-        <div style={styles.metaRow}>
-          <span>Course Code</span>
-          <span>{getTodayDate()}</span>
-        </div>
-
-        <div style={styles.courseTitle}>{course.title}</div>
-
-        <Link
-          to={`/instructor/attendance/${course.code}`}
-          style={styles.link}
-        >
-          View more →
-        </Link>
-      </div>
-    </div>
-  );
-};
-
-/* -----------------------------------------------------
    PAGE
 ----------------------------------------------------- */
 const InstructorAttendance: React.FC = () => {
   const [courses, setCourses] = useState<Course[]>(
     attendanceData.courses
   );
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobile(window.innerWidth <= 768);
+    };
+
+    handleResize();
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
 
   const handleDelete = () => {
     if (window.confirm("Delete all attendance?")) {
       setCourses([]);
     }
+  };
+
+  /* -----------------------------------------------------
+     STYLES (DESKTOP SAME, MOBILE ADDED)
+  ----------------------------------------------------- */
+  const styles: Record<string, React.CSSProperties> = {
+    container: {
+      width: isMobile ? "100%" : "calc(100% - 10cm)",
+      marginLeft: isMobile ? "0" : "1cm",
+      marginRight: isMobile ? "0" : "10cm",
+      padding: isMobile ? "16px" : "30px 20px",
+      background: "#f9fafb",
+    },
+
+    headerBox: {
+      background: "#ffffff",
+      border: "1px solid #e5e7eb",
+      borderRadius: "12px",
+      padding: isMobile ? "14px 16px" : "18px 24px",
+      display: "flex",
+      justifyContent: "space-between",
+      alignItems: "center",
+      marginBottom: "20px",
+    },
+
+    title: {
+      fontSize: isMobile ? "16px" : "22px",
+      fontWeight: 600,
+      color: "#111",
+    },
+
+    contentBox: {
+      background: "#ffffff",
+      border: "1px solid #e5e7eb",
+      borderRadius: "12px",
+      padding: isMobile ? "14px" : "22px",
+      display: "flex",
+      flexDirection: "column",
+      gap: "14px",
+    },
+
+    card: {
+      display: "flex",
+      flexDirection: isMobile ? "column" : "row",
+      alignItems: isMobile ? "flex-start" : "center",
+      gap: "16px",
+      border: "1px solid #e5e7eb",
+      borderRadius: "12px",
+      padding: "18px 20px",
+      background: "#ffffff",
+    },
+
+    image: {
+      width: isMobile ? "100%" : "150px",
+      height: isMobile ? "160px" : "95px",
+      borderRadius: "12px",
+      objectFit: "cover",
+      flexShrink: 0,
+    },
+
+    metaRow: {
+      display: "flex",
+      justifyContent: "space-between",
+      fontSize: "12px",
+      color: "#6b7280",
+      marginBottom: "6px",
+    },
+
+    courseTitle: {
+      fontSize: isMobile ? "14px" : "16px",
+      fontWeight: 600,
+      color: "#111",
+      marginBottom: "8px",
+    },
+
+    link: {
+      fontSize: "14px",
+      fontWeight: 500,
+      color: "#2563eb",
+      textDecoration: "none",
+      display: "inline-flex",
+      alignItems: "center",
+      gap: "6px",
+    },
+  };
+
+  /* -----------------------------------------------------
+     CARD
+  ----------------------------------------------------- */
+  const AttendanceCard: React.FC<{ course: Course }> = ({ course }) => {
+    return (
+      <div style={styles.card}>
+        <img
+          src={course.image}
+          alt={course.title}
+          style={styles.image}
+        />
+
+        <div style={{ flex: 1, width: "100%" }}>
+          <div style={styles.metaRow}>
+            <span>Course Code</span>
+            <span>{getTodayDate()}</span>
+          </div>
+
+          <div style={styles.courseTitle}>{course.title}</div>
+
+          <Link
+            to={`/instructor/attendance/${course.code}`}
+            style={styles.link}
+          >
+            View more →
+          </Link>
+        </div>
+      </div>
+    );
   };
 
   return (
