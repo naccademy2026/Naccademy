@@ -1,0 +1,60 @@
+{
+  "courses": [
+    {
+      "id": 1,
+      "title": "Professional Starter Development: Java Full Stack",
+      "date": "2 Feb 2024",
+      "status": "Ongoing",
+      "hasPayFees": true
+    },
+    {
+      "id": 2,
+      "title": "Professional Starter Development: Playwright",
+      "date": "2 Feb 2024",
+      "status": "Ongoing",
+      "hasPayFees": true
+    },
+    {
+      "id": 3,
+      "title": "Professional Starter Development: Mern Stack",
+      "date": "2 Feb 2024",
+      "status": "Completed",
+      "hasCertificate": true
+    },
+    {
+      "id": 4,
+      "title": "Professional Starter Development: Mean Stack",
+      "date": "1 Jan 2024",
+      "status": "Completed",
+      "hasCertificate": true
+    },
+    {
+      "id": 5,
+      "title": "Professional Advanced: Software Testing",
+      "date": "15 Dec 2023",
+      "status": "Completed",
+      "hasCertificate": true
+    },
+    {
+      "id": 6,
+      "title": "Professional Advanced: Playwright",
+      "date": "10 Nov 2023",
+      "status": "Completed",
+      "hasCertificate": true
+    },
+    {
+      "id": 7,
+      "title": "Professional Advanced: DevOps",
+      "date": "5 Oct 2023",
+      "status": "Completed",
+      "hasCertificate": true
+    },
+    {
+      "id": 8,
+      "title": "Professional Advanced: Cloud Computing",
+      "date": "1 Sep 2023",
+      "status": "Completed",
+      "hasCertificate": true
+    }
+  ]
+}
