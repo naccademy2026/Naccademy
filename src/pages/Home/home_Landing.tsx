@@ -115,7 +115,7 @@ const Home: React.FC = () => {
       </section>
 
       {/* Upcoming Batches Section */}
-      <section className="py-16 bg-gray-50 -mx-4 md:-mx-12 lg:-mx-20 px-4 md:px-12 lg:px-20 rounded-lg">
+      <section className="py-16 -mx-4 md:-mx-12 lg:-mx-20 px-4 md:px-12 lg:px-20 rounded-lg">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-8 items-center">
           <h2 className="text-3xl font-bold text-gray-900 text-center md:text-left">Courses we offer in other fields</h2>
           <button className="text-[#031D4F] font-semibold hover:underline mt-3 md:mt-0">
@@ -200,7 +200,7 @@ const Home: React.FC = () => {
       </section> */}
 
       {/* CTA Section */}
-      <section className="bg-white py-16 -mx-4 md:-mx-12 lg:-mx-20 px-4 md:px-12 lg:px-20">
+      <section className="py-16 -mx-4 md:-mx-12 lg:-mx-20 px-4 md:px-12 lg:px-20">
         <h2 className="text-2xl md:text-3xl font-bold mb-6 md:mb-8 text-gray-900">Placements</h2>
         <div className="bg-[#0A2463] text-white rounded-2xl p-6 md:p-12 flex flex-col md:flex-row items-center md:items-start gap-6 md:gap-8">
           <div className="flex-1 min-w-0 max-w-xl text-center md:text-left space-y-4">
