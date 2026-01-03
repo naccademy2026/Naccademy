@@ -82,20 +82,44 @@ const Exam_Details: React.FC = () => {
 
           {/* TITLE */}
           <div className="flex flex-col">
-            <h2 className="text-[18px] sm:text-[20px] font-semibold">
-              {exam.title ?? "Mock Interview 1"}
-            </h2>
-            <p className="text-[12px] text-gray-600">
-              Aiswarya K · 2hrs ago
-            </p>
+            <span
+               className="text-black"
+                   style={{
+                    fontFamily: "Mada",
+                    fontWeight: 400,
+                    fontSize: "20px",
+                    lineHeight: "100%",
+                    letterSpacing: "0%",
+                      }}> Exam Details
+             </span>
+            <span className="text-black"
+                          style={{
+                     fontFamily: "Mada",
+                     fontWeight: 400,
+                     fontSize: "14px",
+                     lineHeight: "30px",
+                     letterSpacing: "-0.5px",
+                     }}>Aiswarya K · 2hrs ago
+            </span>
           </div>
         </div>
 
         {/* ================= BEFORE EXAM ================= */}
         <div className="bg-white rounded-[8px] p-4 sm:p-6 shadow-sm flex flex-col gap-3">
-          <h3 className="font-mada text-[18px] sm:text-[20px] font-normal text-black">
-            Before the exam
-          </h3>
+          <span
+  style={{
+    fontFamily: "Mada",
+    fontWeight: 400,
+    fontSize: "20px",
+    lineHeight: "100%",
+    letterSpacing: "0%",
+    color: "#000000",
+    display: "block",
+    marginBottom: "12px",
+  }}
+>
+  Before the exam
+</span>
 
           <ul className="list-disc pl-6 text-[16px] leading-[100%] text-black space-y-2
 max-w-full
@@ -122,10 +146,18 @@ max-w-full
                 "
               >
                 <div className="flex flex-col justify-center py-4">
-                  <p className="text-[14px] font-medium">
+                  <p className="text-black"
+  style={{
+    fontFamily: "Mada",
+    fontWeight: 400,
+    fontSize: "20px",
+    lineHeight: "100%",
+    letterSpacing: "0%",
+  }}
+>
                     {file.name}
                   </p>
-                  <p className="text-[12px] text-gray-500">
+                  <p style={{fontFamily: "Mada",fontWeight: 400,fontSize: "14px",lineHeight: "8px",letterSpacing: "-0.1px",color: "#5F5F5F",marginTop: "4px",}}>
                     {file.type}
                   </p>
                 </div>
@@ -144,16 +176,33 @@ max-w-full
 
         {/* ================= COMMENTS ================= */}
         <div className="bg-white rounded-[8px] p-4 sm:p-6 shadow-sm flex flex-col gap-4">
-          <h3 className="font-mada text-[18px] sm:text-[20px] font-medium text-black">
-            Class Comments
-          </h3>
+          <span
+  style={{
+    fontFamily: "Mada",
+    fontWeight: 500,
+    fontSize: "20px",
+    lineHeight: "100%",
+    letterSpacing: "0%",
+    color: "#000000",
+    display: "block",
+    marginBottom: "12px",
+  }}
+>
+  Class Comments
+</span>
 
           {!showCommentBox && (
             <div className="flex items-center gap-2">
               <FiMessageSquare size={18} className="text-gray-600" />
               <button
                 onClick={() => setShowCommentBox(true)}
-                className="text-[14px] text-black border-b-2 border-[#0A2B5E] pb-[2px] font-medium"
+                className="font-mada
+                          font-normal
+                          text-[20px]
+                          leading-[100%]
+                          text-black
+                          underline"
+
               >
                 Add comment
               </button>

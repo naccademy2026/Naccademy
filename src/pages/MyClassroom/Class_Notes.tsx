@@ -65,11 +65,11 @@ const Class_Notes: React.FC = () => {
             />
           </div>
 
-          <div className="flex flex-col">
-            <p className="text-[18px] sm:text-[20px] font-semibold">
+          <div className="flex flex-col gap-2">
+            <p className="font-mada font-normal text-[20px] leading-[100%] tracking-[0] text-black">
               {data.title}
             </p>
-            <p className="text-[13px] sm:text-[14px] text-gray-500">
+            <p className="font-mada font-normal text-[14px] leading-[8px] tracking-[-0.1px] text-black ">
               Ahanaa Das • 2hrs ago
             </p>
           </div>
@@ -77,7 +77,14 @@ const Class_Notes: React.FC = () => {
 
         {/* ================= NOTES ================= */}
         <div className="w-full border border-[#E1E1E1] rounded-lg bg-white p-4 sm:p-6 flex flex-col gap-4">
-          <p className="text-[15px] sm:text-[16px] font-medium">
+          <p className="
+    font-mada
+    font-normal
+    text-[16px]
+    leading-[100%]
+    tracking-[0]
+    text-black
+  ">
             Please refer the following notes:
           </p>
 
@@ -95,11 +102,11 @@ const Class_Notes: React.FC = () => {
                   pl-4
                 "
               >
-                <div className="flex flex-col">
-                  <p className="text-[14px] sm:text-[15px] font-medium">
-                    {file.name}
+                <div className="flex flex-col gap-2">
+                  <p className="font-mada font-normal text-[20px] leading-[100%] tracking-[0]text-black">
+                    {file.name}  
                   </p>
-                  <p className="text-[12px] text-gray-500">
+                  <p className="font-mada font-normal text-[14px] leading-[8px] tracking-[-0.1px] text-[#9CA3AF]">
                     {file.type}
                   </p>
                 </div>
@@ -115,7 +122,14 @@ const Class_Notes: React.FC = () => {
 
         {/* ================= COMMENTS ================= */}
         <div className="w-full border border-[#E1E1E1] rounded-lg bg-white p-4 sm:p-6 flex flex-col gap-3">
-          <p className="text-[18px] sm:text-[20px] font-medium">
+          <p className="
+    font-mada
+    font-medium
+    text-[20px]
+    leading-[100%]
+    tracking-[0]
+    text-black
+  ">
             Class Comments
           </p>
 
@@ -125,12 +139,15 @@ const Class_Notes: React.FC = () => {
               <button
                 onClick={() => setShowCommentInput(true)}
                 className="
-                  text-[14px]
-                  text-black
-                  border-b-2 border-black
-                  pb-[2px]
-                  font-medium
-                "
+    font-mada
+    font-normal
+    text-[20px]
+    leading-[100%]
+    tracking-[0]
+    text-black
+    underline
+    underline
+  "
               >
                 Add comment
               </button>
