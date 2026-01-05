@@ -1,6 +1,6 @@
 import React from "react";
 import nqaLogo from "../../assets/images/NQALogo_png.png";
-
+import coursesData from "../../coursedata/courses.json";
 
 interface Course {
   id: number;
@@ -10,69 +10,15 @@ interface Course {
   hasCertificate?: boolean;
   hasPayFees?: boolean;
 }
+type CoursesJson = {
+  courses: Course[];
+};
 
-const courses: Course[] = [
-  {
-    id: 1,
-    title: "Professional Starter Development: Java Full Stack",
-    date: "2 Feb 2024",
-    status: "Ongoing",
-    hasPayFees: true,
-  },
-  {
-    id: 2,
-    title: "Professional Starter Development: Playwright",
-    date: "2 Feb 2024",
-    status: "Ongoing",
-    hasPayFees: true,
-  },
-  {
-    id: 3,
-    title: "Professional Starter Development: Mern Stack",
-    date: "2 Feb 2024",
-    status: "Completed",
-    hasCertificate: true,
-  },
-  {
-    id: 4, 
-    title: "Professional Starter Development: Mean Stack",
-    date: "1 Jan 2024",
-    status: "Completed",
-    hasCertificate: true,
-  },
-  {
-    id: 5,
-    title: "Professional Advanced: Software Testing",
-    date: "15 Dec 2023",
-    status: "Completed",
-    hasCertificate: true,
-  },
-  {
-    id: 6,
-    title: "Professional Advanced: Playwright",
-    date: "10 Nov 2023",
-    status: "Completed",
-    hasCertificate: true,
-  },
-  {
-    id: 7,
-    title: "Professional Advanced: DevOps",
-    date: "5 Oct 2023",
-    status: "Completed",
-    hasCertificate: true,
-  },
-  {
-    id: 8,
-    title: "Professional Advanced: Cloud Computing",
-    date: "1 Sep 2023",
-    status: "Completed",
-    hasCertificate: true,
-  }
-];
+const courses = (coursesData as CoursesJson).courses;
 
 export const ProfileCoursesViewAll: React.FC = () => {
   const [isReceiptOpen, setIsReceiptOpen] = React.useState(false);
-  const [, setSelectedCourseId] = React.useState<number | null>(null);
+const [selectedCourse, setSelectedCourse] = React.useState<Course | null>(null);
   const receiptRef = React.useRef<HTMLDivElement>(null);  // ⭐ add here
 
   const query = new URLSearchParams(window.location.search);
@@ -80,14 +26,18 @@ export const ProfileCoursesViewAll: React.FC = () => {
 
   React.useEffect(() => {
     if (receiptId) {
-      setSelectedCourseId(Number(receiptId));
+      const id = Number(receiptId);
+      const course = courses.find((c) => c.id === id) || null;
+      setSelectedCourse(course);
       setIsReceiptOpen(true);
     }
   }, [receiptId]);
   const handleViewReceipt = (id: number) => {
-    setSelectedCourseId(id);
-    setIsReceiptOpen(true);
-  };
+  const course = courses.find(c => c.id === id) || null;
+  setSelectedCourse(course);
+  setIsReceiptOpen(true);
+};
+
 
   const handleDownloadPDF = async () => {
   console.log("Download button clicked");
@@ -131,15 +81,20 @@ export const ProfileCoursesViewAll: React.FC = () => {
   }
 };
 
+  // TEMP amounts until backend exists
+  const totalAmount = 5000;
+  const paidAmount = selectedCourse?.status === "Completed" ? 5000 : 1000;
+  const pendingAmount = totalAmount - paidAmount;
+
 
 
   return (
   <div className="bg-[#F7F7F7] w-full min-h-screen py-6">
-    <div className="w-full flex flex-col gap-[20px] pl-10 pr-4">
+    <div className="w-full flex flex-col gap-5 px-4 sm:px-6 lg:px-10">
 
 
       {/* Header */}
-      <div className="bg-white rounded-lg shadow-sm px-8 py-6 w-[900px]" style={{ marginBottom: "20px" }}>
+      <div className="bg-white rounded-lg shadow-sm px-6 py-6 w-full max-w-[900px] mx-auto">
         <h1 className="text-[20px] leading-[26px] font-semibold text-gray-900">
   Course Information
 </h1>
@@ -147,24 +102,24 @@ export const ProfileCoursesViewAll: React.FC = () => {
       </div>
 
       {/* Courses List */}
-      <div className="bg-white rounded-lg shadow-sm overflow-y-auto w-[900px]" style={{ }}>
+      <div className="bg-white rounded-lg shadow-sm overflow-y-auto w-full max-w-[900px] mx-auto">
         <div className="divide-y divide-gray-200">
           {courses.map((course) => (
             <div key={course.id} className="px-6 py-6">
               {/* One line */}
-              <div className="flex items-center justify-between gap-6">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
 
-                <div className="flex-shrink-0" style={{ width: "240px", whiteSpace: "normal" }}>
+                <div className="flex-shrink-0 w-full sm:w-[240px] whitespace-normal">
   <h3 className="text-[16px] leading-[20px] font-normal text-gray-900 break-words">
     {course.title}
   </h3>
 </div>
 
-                <div className="flex-shrink-0" style={{ width: "90px" }}>
+                <div className="flex-shrink-0 w-full sm:w-[90px] mt-2 sm:mt-0">
                   <span className="text-base text-gray-900">{course.date}</span>
                 </div>
 
-                <div className="flex-shrink-0" style={{ width: "105px" }}>
+                <div className="flex-shrink-0 w-full sm:w-[105px] mt-2 sm:mt-0">
                   <span
                     className={`inline-block px-4 py-1 rounded text-sm font-medium ${
                       course.status === "Ongoing"
@@ -176,7 +131,7 @@ export const ProfileCoursesViewAll: React.FC = () => {
                   </span>
                 </div>
 
-                <div className="flex items-center gap-4 justify-end flex-1">
+                <div className="flex items-center gap-4 justify-end flex-1 w-full sm:w-auto mt-2 sm:mt-0">
                   {course.status === "Ongoing" && course.hasPayFees && (
                     <button className="px-5 py-2 bg-blue-900 text-white text-base rounded hover:bg-blue-800 transition-colors whitespace-nowrap">
                       Pay fees
@@ -210,7 +165,7 @@ export const ProfileCoursesViewAll: React.FC = () => {
   <div className="fixed inset-0 bg-white/30 backdrop-blur-md flex justify-center items-center z-50 p-4">
 
     <div
-      className="bg-white rounded-3xl shadow-2xl w-full max-w-4xl relative z-[999]"
+      className="bg-white rounded-3xl shadow-2xl w-full max-w-full sm:max-w-4xl relative z-[999]"
       style={{ maxHeight: "90vh", overflowY: "auto" }}
     >
 
@@ -223,13 +178,13 @@ export const ProfileCoursesViewAll: React.FC = () => {
         ✕
       </button>
 
-      <div ref={receiptRef} className="p-12">
+      <div ref={receiptRef} className="p-6 sm:p-12">
 
         {/* Header */}
         <div className="flex items-center justify-between mb-8">
           <h2 className="font-medium text-[24px] leading-[24px] text-gray-900">Receipt</h2>
 
-          <img
+        <img
             src={nqaLogo}
             alt="Company Logo"
             crossOrigin="anonymous"
@@ -249,8 +204,14 @@ export const ProfileCoursesViewAll: React.FC = () => {
           </div>
 
           <div className="text-base text-gray-900 text-right">
-            <p className="mb-1"><span className="font-semibold">Date:</span> 4 Feb 2025</p>
-            <p><span className="font-semibold">Receipt No:</span> D47715833716</p>
+            <p className="mb-1">
+              <span className="font-semibold">Date:</span>{' '}
+              {selectedCourse?.date}
+            </p>
+            <p>
+              <span className="font-semibold">Receipt No:</span>{' '}
+              {selectedCourse ? `D${String(selectedCourse.id).padStart(11, '0')}` : 'D47715833716'}
+            </p>
           </div>
         </div>
 
@@ -273,21 +234,15 @@ export const ProfileCoursesViewAll: React.FC = () => {
             </thead>
 
             <tbody>
-              <tr>
-                <td className="py-4 pr-4 text-gray-900">Professional Advanced: Software Testing</td>
-                <td className="py-4 text-center">5000</td>
-                <td className="py-4 text-center">1000</td>
-                <td className="py-4 text-center">4000</td>
-                <td className="py-4 text-right">4 April 2025</td>
-              </tr>
-
-              <tr>
-                <td className="py-4 pr-4 text-gray-900">Professional Advanced: Playwright</td>
-                <td className="py-4 text-center">5000</td>
-                <td className="py-4 text-center">0</td>
-                <td className="py-4 text-center">5000</td>
-                <td className="py-4 text-right">4 April 2026</td>
-              </tr>
+              {selectedCourse && (
+                <tr>
+                  <td className="py-4 pr-4 text-gray-900">{selectedCourse.title}</td>
+                  <td className="py-4 text-center">{totalAmount}</td>
+                  <td className="py-4 text-center">{paidAmount}</td>
+                  <td className="py-4 text-center">{pendingAmount}</td>
+                  <td className="py-4 text-right">4 April 2025</td>
+                </tr>
+              )}
             </tbody>
           </table>
         </div>
