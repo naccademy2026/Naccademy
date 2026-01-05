@@ -52,51 +52,74 @@ const Class_Project: React.FC = () => {
 
   return (
     <div className="flex flex-col lg:flex-row w-full bg-[#F7F7F7] p-4 lg:p-8 gap-4">
+
       {/* LEFT CONTENT */}
       <div className="flex flex-col w-full lg:flex-1 gap-4">
-        {/* HEADER */}
-        <div className="bg-white rounded-[8px] border border-[#E1E1E1] p-6 shadow-sm flex items-center justify-between">
-          {/* LEFT */}
-          <div className="flex items-center gap-4">
-            <img
-              src="/icons/Icon1.svg"
-              className="w-[43px] h-[44px]"
-              alt="icon"
-            />
 
-            <div>
-              <h2 className="text-[20px] font-semibold text-black">
-                {assignment.title}
-              </h2>
-              <p className="text-[13px] text-gray-500 mt-1">
-                Sreeraj K · 2 days ago
-              </p>
+        {/* HEADER – FIRST UI */}
+        <div className="bg-white rounded-[8px] border border-[#E1E1E1] px-4 py-4 shadow-sm">
+          <div className="flex items-start justify-between gap-3">
+
+            <div className="flex items-start gap-4">
+              <img
+                src="/icons/Icon1.svg"
+                className="w-[43px] h-[44px] flex-shrink-0"
+                alt="icon"
+              />
+
+              <div className="flex flex-col">
+                <h2
+                  className="text-black"
+                  style={{
+                    fontFamily: "Mada",
+                    fontWeight: 400,
+                    fontSize: "20px",
+                    lineHeight: "100%",
+                  }}
+                >
+                  Class Project
+                </h2>
+
+                <span
+                  className="mt-1 text-gray-500"
+                  style={{
+                    fontFamily: "Mada",
+                    fontSize: "13px",
+                  }}
+                >
+                  Sreeraj K · 2 days ago
+                </span>
+              </div>
             </div>
-          </div>
 
-          {/* RIGHT – DATE */}
-          <div className="text-black"style={{fontFamily: "Mada",fontWeight: 400,fontSize: "20px",lineHeight: "100%",}}
->
-            Due date:{" "}
-            <span className="text-black">{assignment.due_date}</span>
+            <div
+              className="text-right flex-shrink-0"
+              style={{
+                fontFamily: "Mada",
+                fontSize: "14px",
+                fontWeight: 400,
+              }}
+            >
+              Due date:
+              <br />
+              <span className="font-medium">{assignment.due_date}</span>
+            </div>
           </div>
         </div>
 
         {/* INSTRUCTIONS */}
         <div className="bg-white rounded-[8px] border border-[#E1E1E1] p-6 shadow-sm flex flex-col gap-4">
-          {/* CENTER TITLE */}
           <div className="flex justify-center">
             <span
-              className="text-[20px] leading-[100%] text-black font-normal"
-              style={{ fontFamily: "Mada" }}
+              className="text-[20px] text-black"
+              style={{ fontFamily: "Mada", fontWeight: 400 }}
             >
               Please submit the following
             </span>
           </div>
 
-          {/* LIST */}
           <ul
-            className="list-disc pl-6 text-[16px] text-black leading-[100%] space-y-2"
+            className="list-disc pl-6 text-[16px] text-black space-y-2"
             style={{ fontFamily: "Mada", fontWeight: 400 }}
           >
             {assignment.instructions.map((item, i) => (
@@ -104,7 +127,6 @@ const Class_Project: React.FC = () => {
             ))}
           </ul>
 
-          {/* FILE CARDS */}
           <div className="flex gap-4 flex-wrap mt-2">
             {assignment.files.map((file, idx) => (
               <div
@@ -112,8 +134,27 @@ const Class_Project: React.FC = () => {
                 className="w-full sm:w-[48%] lg:w-[330px] bg-white border border-[#E1E1E1] rounded-[8px] flex justify-between items-stretch pl-4"
               >
                 <div className="flex flex-col justify-center py-4">
-                  <p className="text-[14px] font-medium">{file.name}</p>
-                  <p className="text-[12px] text-gray-500">{file.type}</p>
+                  <p
+                    className="text-black"
+                    style={{
+                      fontFamily: "Mada",
+                      fontWeight: 400,
+                      fontSize: "20px",
+                      lineHeight: "100%",
+                    }}
+                  >
+                    {file.name}
+                  </p>
+                  <p
+                    className="text-gray-500"
+                    style={{
+                      fontFamily: "Mada",
+                      fontWeight: 400,
+                      fontSize: "12px",
+                    }}
+                  >
+                    {file.type}
+                  </p>
                 </div>
 
                 <div className="w-[80px] h-full rounded-[8px] overflow-hidden border">
@@ -128,15 +169,29 @@ const Class_Project: React.FC = () => {
           </div>
         </div>
 
-        {/* CLASS COMMENTS */}
+        {/* CLASS COMMENTS – FUNCTIONALITY KEPT */}
         <div className="bg-white rounded-[8px] border border-[#E1E1E1] p-6 shadow-sm flex flex-col gap-4">
-          <h3 className="text-[16px] font-semibold">Class Comments</h3>
+          <h3
+            className="text-black"
+            style={{
+              fontFamily: "Mada",
+              fontWeight: 500,
+              fontSize: "20px",
+            }}
+          >
+            Class Comments
+          </h3>
 
           <div className="flex items-center gap-3 h-[44px]">
             <FiMessageSquare size={18} />
             <button
               onClick={() => setShowCommentInput(true)}
-              className="text-[14px] border-b-2 border-black font-medium"
+              className="text-black underline"
+              style={{
+                fontFamily: "Mada",
+                fontWeight: 400,
+                fontSize: "20px",
+              }}
             >
               Add comment
             </button>
@@ -167,31 +222,37 @@ const Class_Project: React.FC = () => {
         </div>
       </div>
 
-      {/* RIGHT PANEL */}
+      {/* RIGHT PANEL – FUNCTIONALITY KEPT */}
       <div className="w-full lg:w-[290px] flex flex-col gap-4">
-        {/* YOUR WORK */}
+
         <div className="bg-white rounded-[8px] border border-[#E1E1E1] p-6 shadow-sm flex flex-col gap-4">
-          <h3 className="text-[20px] font-semibold">Your Work</h3>
+          <h3
+            className="text-black"
+            style={{
+              fontFamily: "Mada",
+              fontWeight: 600,
+              fontSize: "24px",
+            }}
+          >
+            Your Work
+          </h3>
 
           <button
             onClick={() => setShowUpload(true)}
-            className="w-full h-[40px] border border-[#031D4F] rounded-full text-[#031D4F] font-medium hover:bg-[#031D4F] hover:text-white"
+            className="w-full h-[40px] border border-[#031D4F] rounded-full text-[#031D4F] font-medium"
           >
             + Add
           </button>
         </div>
 
-        {/* PRIVATE COMMENT */}
         <div className="bg-white rounded-[8px] border border-[#E1E1E1] p-6 shadow-sm flex flex-col gap-3">
-          <h3 className="text-[20px] font-medium">Private Comment</h3>
-
-          {!showPrivateCommentInput && (
+          <h3 className="text-black"style={{fontFamily: "Mada",fontWeight: 500,fontSize: "20px",lineHeight: "100%",letterSpacing: "0%",}}>Private Comment</h3>
+         {!showPrivateCommentInput && (
             <div className="flex items-center gap-3 h-[44px]">
               <FiMessageSquare size={18} />
               <button
                 onClick={() => setShowPrivateCommentInput(true)}
-                className="text-[14px] border-b-2 border-black font-medium"
-              >
+                className="text-black underline"style={{fontFamily: "Mada",fontWeight: 400,fontSize: "20px",lineHeight: "100%",letterSpacing: "0%",}}>
                 Add comment
               </button>
             </div>
@@ -222,7 +283,7 @@ const Class_Project: React.FC = () => {
         </div>
       </div>
 
-      {/* UPLOAD MODAL */}
+      {/* UPLOAD MODAL – FUNCTIONALITY KEPT */}
       {showUpload && (
         <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
           <div className="bg-white w-[420px] rounded-2xl p-6 relative">

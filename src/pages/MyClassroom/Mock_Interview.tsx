@@ -83,7 +83,7 @@ const MockInterviewDetails: React.FC = () => {
 
               {/* TITLE + META */}
               <div>
-                <h2 className="text-[18px] sm:text-[20px] font-semibold leading-[26px] mb-1">
+                <h2 className="font-mada font-normal text-[20px] leading-[100%] tracking-[0] text-black mb-1">
                   {data.title}
                 </h2>
 
@@ -127,11 +127,11 @@ const MockInterviewDetails: React.FC = () => {
 
               {/* QUESTION */}
               <div className="flex-1 h-[82px] bg-white border border-[#E5E7EB] rounded-[8px] shadow-sm flex overflow-hidden">
-                <div className="flex flex-col justify-center pl-4 flex-1">
-                  <p className="text-[16px] font-semibold">
+                <div className="flex flex-col justify-center gap-[6px] pl-4 flex-1">
+                  <p className="font-mada font-normal text-[20px] leading-[100%] tracking-[0] text-black">
                     {data.questionFile.name}
                   </p>
-                  <p className="text-[12px] text-[#5E5E5E]">
+                  <p className="font-mada font-normal text-[14px] leading-[8px] tracking-[-0.1px]text-[#5F5F5F]">
                     {data.questionFile.type}
                   </p>
                 </div>
@@ -144,11 +144,11 @@ const MockInterviewDetails: React.FC = () => {
 
               {/* REFERENCE */}
               <div className="flex-1 h-[82px] bg-white border border-[#E5E7EB] rounded-[8px] shadow-sm flex overflow-hidden">
-                <div className="flex flex-col justify-center pl-4 flex-1">
-                  <p className="text-[16px] font-semibold">
+                <div className="flex flex-col justify-center  gap-[6px] pl-4 flex-1">
+                  <p className="font-mada font-normal text-[20px] leading-[100%] tracking-[0] text-black">
                     {data.referenceFile.name}
                   </p>
-                  <p className="text-[12px] text-[#5E5E5E]">
+                  <p className="font-mada font-normal text-[14px] leading-[8px] tracking-[-0.1px]text-[#5F5F5F]">
                     {data.referenceFile.type}
                   </p>
                 </div>
@@ -164,15 +164,14 @@ const MockInterviewDetails: React.FC = () => {
 
           {/* ================= PRIVATE COMMENT ================= */}
           <div className="bg-white border border-[#E5E7EB] rounded-lg p-6 shadow-sm">
-            <h3 className="text-[20px] font-medium mb-3">Private Comment</h3>
+            <h3 className="font-mada font-medium text-[20px] leading-[100%] tracking-[0] text-black mb-3">Private Comment</h3>
 
             {!showCommentBox && (
               <div className="flex items-center gap-2">
                 <MessageIcon />
                 <button
                   onClick={() => setShowCommentBox(true)}
-                  className="text-[14px] text-black border-b-2 border-black pb-[2px] font-medium"
-                >
+                  className="font-mada font-normal text-[20px] leading-[100%] tracking-[0] text-black underline underline">
                   Add comment
                 </button>
               </div>
@@ -214,15 +213,17 @@ const MockInterviewDetails: React.FC = () => {
         {/* RIGHT PANEL */}
         <div className="w-full lg:min-w-[280px] lg:max-w-[300px]">
           <div className="bg-white border border-[#E5E7EB] rounded-lg p-6 shadow-sm">
-            <h3 className="text-[22px] sm:text-[24px] font-semibold mb-4">
+            <h3 className="font-mada font-semibold text-[24px] leading-[100%] tracking-[0] text-black mb-4">
               Interview Status
             </h3>
 
-            <button className="w-full h-[40px] border border-[#CFCFCF] rounded-full text-[18px] sm:text-[20px] text-[#5E5E5E] mb-4">
+            <button className="w-full h-[40px] border border-[#CFCFCF] rounded-full font-mada font-normal text-[20px] leading-[8px]
+                              tracking-[0] text-[#5E5E5E]  flex items-center justify-center mb-4">
               Not Attended
             </button>
 
-            <button className="w-full h-[40px] bg-[#002D74] rounded-full text-white text-[18px] sm:text-[20px]">
+            <button className="w-full h-[40px] bg-[#002D74] rounded-full font-mada font-normal text-[20px]
+                                   leading-[8px] tracking-[0] text-white flex items-center justify-center">
               Mark Attended
             </button>
           </div>
