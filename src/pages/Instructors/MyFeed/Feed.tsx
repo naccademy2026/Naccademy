@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-import imgJava from "/src/assets/images/image_java.svg";
-import imgSql from "/src/assets/images/image_SDET.svg";
+import imgJava from "../../../assets/images/image_java.svg";
+import imgSql from "../../../assets/images/image_SDET.svg";
 
 /* ---------------- DATE ---------------- */
 const getTodayDate = () => {
