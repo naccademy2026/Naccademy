@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import InterestsDialogue from "../../components/common/home_InterstsDialogue";
 import PlacementImage from "../../assets/images/home_image_Placement.svg";
 import HeroCarousel from "../../components/home/hero_carousel";
+import CourseCarousel from "../../components/home/CourseCarousel";
 
 
 const Home: React.FC = () => {
@@ -28,7 +29,7 @@ const Home: React.FC = () => {
         isOpen={showInterestsDialogue}
         onClose={handleCloseDialogue}
       />
-      <div className="w-full min-h-screen px-4 md:px-12 lg:px-20 pt-3">
+      <div className="w-full bg-[#F7F7F7] min-h-screen px-2 sm:px-4 md:px-6 lg:px-8 pt-0">
 
       {/* Hero Section
       <section className="relative w-full h-[500px] bg-gradient-to-r from-blue-50 to-indigo-50 flex items-center justify-center overflow-hidden rounded-lg">
@@ -45,77 +46,29 @@ const Home: React.FC = () => {
           </button>
         </div>
       </section> */}
-      <section className="py-6 sm:py-8 md:py-12 lg:py-16">
+      <section className="py-2 sm:py-4 md:py-6 lg:py-8">
         <div className="mx-auto w-full max-w-7xl px-3 sm:px-4">
           <HeroCarousel />
         </div>
       </section>
 
-      {/* Ongoing Batches Section */}
-      <section className="py-16">
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-8 items-center">
-          <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-gray-900 text-center md:text-left">Enhance your skills today!</h2>
-          <button className="text-[#031D4F] font-semibold hover:underline mt-3 md:mt-0">
-            Explore more →
-          </button>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {/* Course Card 1 */}
-          <div className="bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100 hover:shadow-xl transition-shadow duration-300">
-            <div className="h-48 bg-gradient-to-br from-blue-400 to-blue-600 relative">
-              <div className="absolute top-4 left-4 bg-blue-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
-                ONLINE
-              </div>
-            </div>
-            <div className="p-6">
-              <h3 className="text-xl font-bold text-gray-900 mb-2">JAVA</h3>
-              <p className="text-sm text-gray-600 mb-4">Batch Code</p>
-              <p className="text-sm text-gray-500 mb-6">00:00 AM/PM</p>
-              <button className="w-full bg-[#031D4F] text-white py-3 rounded-lg font-semibold hover:bg-[#042a6b] transition-colors">
-                Enroll Now
-              </button>
-            </div>
+      {/* Enhance your skills today section */}
+      <section className="py-2 sm:py-4 md:py-6 lg:py-8">
+        <div className="mx-auto w-full max-w-[1072px] bg-white rounded-[8px] border border-[#E1E1E1] p-6 h-auto lg:h-[503px] gap-3">
+          <div className="flex items-start justify-between mb-4">
+            <h2 className="text-gray-900" style={{ fontFamily: "Mada, sans-serif", fontWeight: 600, fontSize: "24px", lineHeight: "100%", letterSpacing: "0%", fontStyle: "normal" }}>Enhance your skills today!</h2>
+            <button className="text-[#031D4F] font-semibold hover:underline">Explore more →</button>
           </div>
 
-          {/* Course Card 2 */}
-          <div className="bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100 hover:shadow-xl transition-shadow duration-300">
-            <div className="h-48 bg-gradient-to-br from-green-400 to-green-600 relative">
-              <div className="absolute top-4 left-4 bg-green-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
-                OFFLINE
-              </div>
-            </div>
-            <div className="p-6">
-              <h3 className="text-xl font-bold text-gray-900 mb-2">Professional Starter: Software Testing (Python)</h3>
-              <p className="text-sm text-gray-600 mb-4">Batch Code</p>
-              <p className="text-sm text-gray-500 mb-6">00:00 AM/PM</p>
-              <button className="w-full bg-[#031D4F] text-white py-3 rounded-lg font-semibold hover:bg-[#042a6b] transition-colors">
-                Enroll Now
-              </button>
-            </div>
-          </div>
-
-          {/* Course Card 3 */}
-          <div className="bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100 hover:shadow-xl transition-shadow duration-300">
-            <div className="h-48 bg-gradient-to-br from-purple-400 to-purple-600 relative">
-              <div className="absolute top-4 left-4 bg-purple-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
-                ONLINE
-              </div>
-            </div>
-            <div className="p-6">
-              <h3 className="text-xl font-bold text-gray-900 mb-2">Professional Starter: Test Automation (Selenium)</h3>
-              <p className="text-sm text-gray-600 mb-4">Batch Code</p>
-              <p className="text-sm text-gray-500 mb-6">00:00 AM/PM</p>
-              <button className="w-full bg-[#031D4F] text-white py-3 rounded-lg font-semibold hover:bg-[#042a6b] transition-colors">
-                Enroll Now
-              </button>
-            </div>
+          <div className="mt-2">
+            {/* Carousel inside container */}
+            <CourseCarousel />
           </div>
         </div>
       </section>
 
       {/* Upcoming Batches Section */}
-      <section className="py-16 -mx-4 md:-mx-12 lg:-mx-20 px-4 md:px-12 lg:px-20 rounded-lg">
+      <section className="py-2 sm:py-4 md:py-6 lg:py-8 -mx-2 md:-mx-6 lg:-mx-8 px-2 md:px-6 lg:px-8 rounded-lg">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-8 items-center">
           <h2 className="text-3xl font-bold text-gray-900 text-center md:text-left">Courses we offer in other fields</h2>
           <button className="text-[#031D4F] font-semibold hover:underline mt-3 md:mt-0">
@@ -200,7 +153,7 @@ const Home: React.FC = () => {
       </section> */}
 
       {/* CTA Section */}
-      <section className="py-16 -mx-4 md:-mx-12 lg:-mx-20 px-4 md:px-12 lg:px-20">
+      <section className="py-2 sm:py-4 md:py-6 lg:py-8 -mx-2 md:-mx-6 lg:-mx-8 px-2 md:px-6 lg:px-8">
         <h2 className="text-2xl md:text-3xl font-bold mb-6 md:mb-8 text-gray-900">Placements</h2>
         <div className="bg-[#0A2463] text-white rounded-2xl p-6 md:p-12 flex flex-col md:flex-row items-center md:items-start gap-6 md:gap-8">
           <div className="flex-1 min-w-0 max-w-xl text-center md:text-left space-y-4">
