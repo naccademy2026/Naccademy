@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { X } from "lucide-react";
+import InviteStudentsToBatchModal from "./InviteStudentsToBatchModal";
 
 interface Batch {
   batchCode: string;
@@ -17,21 +18,26 @@ interface CreateBatchModalProps {
   onSubmit: (batchData: any) => void;
   initialData?: Batch | null;
   isEditMode?: boolean;
+  courseId?: string;
 }
 
-const CreateBatchModal: React.FC<CreateBatchModalProps> = ({ isOpen, onClose, onSubmit, initialData, isEditMode = false }) => {
-  const [batchCode, setBatchCode] = useState("NQA-202511-01-JAVA");
-  const [batchName, setBatchName] = useState("NQA-20251125-JAVA");
-  const [createdDate, setCreatedDate] = useState("");
+const CreateBatchModal: React.FC<CreateBatchModalProps> = ({ isOpen, onClose, onSubmit, initialData, isEditMode = false, courseId }) => {
+  const [batchCode, setBatchCode] = useState("");
+  const [batchName, setBatchName] = useState("");
+  const [startDate, setStartDate] = useState("");
   const [sessionDate, setSessionDate] = useState("");
-  const [sessionTime, setSessionTime] = useState("00:00 AM/PM");
+  const [sessionTime, setSessionTime] = useState("");
   const [status, setStatus] = useState("Status");
-  const [sessionLink, setSessionLink] = useState("https://meet.google.com/xyz-abcd-efg");
-  const [batchLink, setBatchLink] = useState("https://chat.whatsapp.com/nAcademy-LearningHub-Invite");
+  const [sessionLink, setSessionLink] = useState("");
+  const [batchLink, setBatchLink] = useState("");
   const [showStatusDropdown, setShowStatusDropdown] = useState(false);
-  const [, setShowCreatedDatePicker] = useState(false);
+  const [, setShowStartDatePicker] = useState(false);
   const [showSessionDatePicker, setShowSessionDatePicker] = useState(false);
   const [currentMonth, setCurrentMonth] = useState(new Date());
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [showInviteModal, setShowInviteModal] = useState(false);
+  const [createdBatchId, setCreatedBatchId] = useState<string | null>(null);
 
   const statusOptions = ["Yet to Start", "In-progress", "Completed"];
   
@@ -44,33 +50,81 @@ const CreateBatchModal: React.FC<CreateBatchModalProps> = ({ isOpen, onClose, on
       setStatus(initialData.status);
       setSessionLink(initialData.sessionLink);
     } else {
-      setBatchCode("NQA-202511-01-JAVA");
-      setBatchName("NQA-20251125-JAVA");
+      setBatchCode("");
+      setBatchName("");
       setSessionDate("");
-      setSessionTime("00:00 AM/PM");
+      setSessionTime("");
       setStatus("Status");
-      setSessionLink("https://meet.google.com/xyz-abcd-efg");
-      setBatchLink("https://chat.whatsapp.com/nAcademy-LearningHub-Invite");
+      setSessionLink("");
+      setBatchLink("");
     }
     
     const today = new Date();
     const d = String(today.getDate()).padStart(2, "0");
     const m = String(today.getMonth() + 1).padStart(2, "0");
     const y = today.getFullYear();
-    setCreatedDate(`${d}/${m}/${y}`);
+    setStartDate(`${d}/${m}/${y}`);
   }, [isOpen, initialData, isEditMode]);
 
   const handleSubmit = () => {
+    try {
+      setLoading(true);
+      setError(null);
+      
+      // TODO: Replace with API call when ready
+      // const batchData = {
+      //   batchCode,
+      //   batchName,
+      //   startDate,
+      //   sessionDate,
+      //   time: sessionTime,
+      //   status,
+      //   sessionLink,
+      //   batchLink,
+      //   courseId,
+      // };
+      // const response = await fetch("https://enquiry-node.vercel.app/api/batches/create", ...);
+
+      console.log("Batch data:", {
+        batchCode,
+        batchName,
+        startDate,
+        sessionDate,
+        sessionTime,
+        status,
+        sessionLink,
+        batchLink,
+        courseId,
+      });
+      
+      // Generate a temporary batch ID for now
+      const tempBatchId = `batch_${Date.now()}`;
+      setCreatedBatchId(tempBatchId);
+      setShowInviteModal(true);
+    } catch (err) {
+      console.error("Error:", err);
+      setError(err instanceof Error ? err.message : "An error occurred");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleInviteStudentsComplete = (selectedStudents: any) => {
+    // Call the original onSubmit with batch data
     const batchData = {
       batchCode,
       batchName,
-      createdDate,
+      startDate,
       sessionDate,
-      sessionTime,
+      time: sessionTime,
       status,
       sessionLink,
       batchLink,
+      courseId,
+      _id: createdBatchId,
+      students: selectedStudents.length,
     };
+    
     onSubmit(batchData);
     onClose();
   };
@@ -91,11 +145,11 @@ const CreateBatchModal: React.FC<CreateBatchModalProps> = ({ isOpen, onClose, on
     return `${d}/${m}/${y}`;
   };
 
-  const handleDateSelect = (day: number, dateType: "created" | "session") => {
+  const handleDateSelect = (day: number, dateType: "start" | "session") => {
     const formattedDate = formatDate(day);
-    if (dateType === "created") {
-      setCreatedDate(formattedDate);
-      setShowCreatedDatePicker(false);
+    if (dateType === "start") {
+      setStartDate(formattedDate);
+      setShowStartDatePicker(false);
     } else {
       setSessionDate(formattedDate);
       setShowSessionDatePicker(false);
@@ -110,7 +164,7 @@ const CreateBatchModal: React.FC<CreateBatchModalProps> = ({ isOpen, onClose, on
     setCurrentMonth(new Date(currentMonth.getFullYear(), currentMonth.getMonth() + 1));
   };
 
-  const renderCalendar = (dateType: "created" | "session") => {
+  const renderCalendar = (dateType: "start" | "session") => {
     const daysInMonth = getDaysInMonth(currentMonth);
     const firstDay = getFirstDayOfMonth(currentMonth);
     const days = [];
@@ -205,6 +259,17 @@ const CreateBatchModal: React.FC<CreateBatchModalProps> = ({ isOpen, onClose, on
 
         .modal-body {
           padding: 24px 20px;
+        }
+
+        .error-message {
+          background-color: #fee2e2;
+          border: 1px solid #fca5a5;
+          color: #dc2626;
+          padding: 12px 16px;
+          border-radius: 8px;
+          font-size: 14px;
+          margin-bottom: 16px;
+          font-family: 'Mada', sans-serif;
         }
 
         .form-grid {
@@ -486,6 +551,11 @@ const CreateBatchModal: React.FC<CreateBatchModalProps> = ({ isOpen, onClose, on
           border-color: #031D4F;
         }
 
+        .btn:disabled {
+          opacity: 0.6;
+          cursor: not-allowed;
+        }
+
         /* Tablet and larger screens */
         @media (min-width: 640px) {
           .modal-header {
@@ -636,6 +706,7 @@ const CreateBatchModal: React.FC<CreateBatchModalProps> = ({ isOpen, onClose, on
           </div>
 
           <div className="modal-body">
+            {error && <div className="error-message">{error}</div>}
             <div className="form-grid">
               <div className="form-group">
                 <label className="form-label">Batch Code :</label>
@@ -648,14 +719,14 @@ const CreateBatchModal: React.FC<CreateBatchModalProps> = ({ isOpen, onClose, on
               </div>
 
               <div className="form-group">
-                <label className="form-label">Created Date :</label>
+                <label className="form-label">Start Date :</label>
                 <div className="input-wrapper">
                   <input
                     type="text"
                     className="form-input"
                     placeholder="dd/mm/yyyy"
-                    value={createdDate}
-                    onChange={(e) => setCreatedDate(e.target.value)}
+                    value={startDate}
+                    onChange={(e) => setStartDate(e.target.value)}
                     readOnly
                   />
                 </div>
@@ -785,7 +856,7 @@ const CreateBatchModal: React.FC<CreateBatchModalProps> = ({ isOpen, onClose, on
                 />
               </div>
 
-              <div className="form-group form-group-full">
+              {/* <div className="form-group form-group-full">
                 <label className="form-label">Batch Link :</label>
                 <input
                   type="text"
@@ -793,20 +864,32 @@ const CreateBatchModal: React.FC<CreateBatchModalProps> = ({ isOpen, onClose, on
                   value={batchLink}
                   onChange={(e) => setBatchLink(e.target.value)}
                 />
-              </div>
+              </div> */}
             </div>
           </div>
 
           <div className="modal-footer">
-            <button className="btn btn-cancel" onClick={onClose}>
+            <button className="btn btn-cancel" onClick={onClose} disabled={loading}>
               Cancel
             </button>
-            <button className="btn btn-create" onClick={handleSubmit}>
-              {isEditMode ? "Save" : "Create"}
+            <button className="btn btn-create" onClick={handleSubmit} disabled={loading}>
+              {loading ? "Creating..." : isEditMode ? "Save" : "Next"}
             </button>
           </div>
         </div>
       </div>
+      
+      {/* Invite Students Modal */}
+      <InviteStudentsToBatchModal
+        isOpen={showInviteModal}
+        onClose={() => {
+          setShowInviteModal(false);
+          onClose();
+        }}
+        onSendRequest={handleInviteStudentsComplete}
+        batchId={createdBatchId || undefined}
+        courseId={courseId}
+      />
     </>
   );
 };

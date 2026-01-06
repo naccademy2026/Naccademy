@@ -1,23 +1,111 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { ChevronRight, Trash2 } from "lucide-react";
 import { coursesData } from "../../../data/data";
 
 interface Course {
   id: string | number;
-  courseCode: string;
+  courseCode?: string;
   title: string;
-  date: string;
+  date?: string;
   image: string;
+  name?: string;
+  _id?: string;
 }
+
+interface ApiCourse {
+  _id: string;
+  name: string;
+  code: string;
+  startDate?: string;
+  description?: string;
+  prerequisites?: string;
+  syllabus?: string;
+  overview?: string;
+  [key: string]: any;
+}
+
+// Image mapping for courses
+const courseImageMap: { [key: string]: string } = {
+  // "JAVA": "https://images.unsplash.com/photo-1516116216624-53e697fedbea?w=500&h=300&fit=crop",
+  // "Software testing": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=500&h=300&fit=crop",
+  // "Automations with Java": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=500&h=300&fit=crop",
+  // "Python Basics": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=500&h=300&fit=crop",
+  // "SQL": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=500&h=300&fit=crop",
+};
 
 const MyCoursesPage: React.FC = () => {
   const navigate = useNavigate();
+  const [courses, setCourses] = useState<Course[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [imageErrors, setImageErrors] = useState<{ [key: string]: boolean }>({});
+
+  useEffect(() => {
+    const fetchCourses = async () => {
+      try {
+        setLoading(true);
+        
+        // Get token from localStorage
+        const token = localStorage.getItem("token");
+        
+        const response = await fetch("https://enquiry-node.vercel.app/api/subjects", {
+          method: "GET",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${token}`,
+          },
+        });
+        
+        if (!response.ok) {
+          throw new Error(`Failed to fetch courses (Status: ${response.status})`);
+        }
+        
+        const data = await response.json();
+        
+        console.log("Raw API Response:", JSON.stringify(data, null, 2));
+        
+        // Transform API data to match our Course interface
+        const transformedCourses = data.map((apiCourse: ApiCourse) => {
+          console.log(`Course: ${apiCourse.name}, Code: ${apiCourse.code}, StartDate: ${apiCourse.startDate}, Image: ${apiCourse.image}`);
+          return {
+            id: apiCourse._id || apiCourse.id,
+            courseCode: apiCourse.code || "",
+            title: apiCourse.name || "",
+            date: apiCourse.startDate || "N/A",
+            // Use image from API if available, otherwise fallback to mapping
+            image: apiCourse.image || courseImageMap[apiCourse.name] || "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=500&h=300&fit=crop",
+            ...apiCourse
+          };
+        });
+        
+        setCourses(transformedCourses);
+        setError(null);
+      } catch (err) {
+        console.error("Error fetching courses:", err);
+        setError("Failed to load courses. Using static data.");
+        // Fallback to static data on error
+        setCourses(coursesData);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchCourses();
+  }, []);
 
   const handleViewMore = (course: Course) => {
     navigate(`/instructor/course/${course.id}`, {
       state: { course },
     });
+  };
+
+  const handleImageError = (courseId: string | number) => {
+    console.warn(`Image failed to load for course: ${courseId}`);
+    setImageErrors((prev) => ({
+      ...prev,
+      [courseId]: true,
+    }));
   };
 
   const handleDelete = () => {
@@ -352,20 +440,34 @@ const MyCoursesPage: React.FC = () => {
 
         {/* Courses Wrapper - White container that wraps all course cards */}
         <div className="courses-wrapper">
-          {coursesData && coursesData.length > 0 ? (
+          {loading ? (
+            <div className="empty-state">
+              <p className="empty-state-title">Loading Courses...</p>
+            </div>
+          ) : error ? (
+            <div className="empty-state">
+              <p className="empty-state-title">Note</p>
+              <p className="empty-state-text">{error}</p>
+            </div>
+          ) : courses && courses.length > 0 ? (
             <div className="courses-container">
-              {coursesData.map((course) => (
+              {courses.map((course) => (
                 <div key={course.id} className="course-card">
                   <img
-                    src={course.image}
+                    src={
+                      imageErrors[course.id]
+                        ? "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=500&h=300&fit=crop"
+                        : course.image
+                    }
                     alt={course.title}
                     className="course-image"
                     loading="lazy"
+                    onError={() => handleImageError(course.id)}
                   />
                   <div className="course-content">
                     <div className="course-meta">
                       <div className="course-meta-left">
-                        <p className="course-code-label">Course Code</p>
+                        <p className="course-code-label">{course.courseCode}</p>
                         <h3 className="course-title">{course.title}</h3>
                       </div>
                       <span className="course-date">{course.date}</span>

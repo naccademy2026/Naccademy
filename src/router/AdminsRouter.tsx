@@ -8,6 +8,7 @@ import Header from "../components/layout/header/header_Navbar";
 import InstructorSidebar from "../components/layout/default_Sidebar/InstructorSidebar";
 import { SidebarProvider, useSidebar } from "../components/layout/SidebarProvider";
 
+
 // Admin Pages
 import CreateCourse from "../pages/Admin/CreateCourse";
 

@@ -77,17 +77,16 @@ function ContentWithSidebar({ activeSection, setActiveSection }: { activeSection
             path="attendance"
             element={<InstructorAttendance />}
           />
-          <Route path="/courses" element={<MyCoursesPage />} />
-          <Route path="/course/:courseId" element={<CourseDetailsPage />} />
-          <Route path="/course/:courseId/batch/:batchCode" element={<BatchDetailsPage />} />
-          <Route path="/course/:courseId/people" element={<ShowPeopleView onBack={() => {}} />} />
-          <Route path="/course/:courseId/batch/:batchCode/people" element={<ShowPeopleView onBack={() => {}} />} />
+          <Route path="courses" element={<MyCoursesPage />} />
+          <Route path="course/:courseId" element={<CourseDetailsPage />} />
+          <Route path="course/:courseId/batch/:batchCode" element={<BatchDetailsPage />} />
+          <Route path="course/:courseId/people" element={<ShowPeopleView onBack={() => {}} />} />
+          <Route path="course/:courseId/batch/:batchCode/people" element={<ShowPeopleView onBack={() => {}} />} />
           {/* PROFILE */}
           <Route
             path="profile"
             element={<InstructProfilePage />}
           />
-
           {/* FEED */}
           <Route path="feed" element={<MyFeedPage />} />
           <Route

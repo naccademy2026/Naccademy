@@ -6,15 +6,40 @@ import CreateBatchModal from "./CreateBatchModal";
 import FilterIcon from '../../../assets/icons/state_Filter.svg';
 import PlusIcon from '../../../assets/icons/state_Plusicon.svg';
 import CopyIcon from '../../../assets/icons/state_Copyicon.svg';
-// Mock data for demonstration
+
+interface CourseData {
+  _id: string;
+  name: string;
+  code: string;
+  createdAt?: string;
+  startDate?: string;
+  image?: string;
+  description?: string;
+  overview?: string;
+  [key: string]: any;
+}
+
+interface TransformedCourse {
+  id: string;
+  title: string;
+  courseCode: string;
+  date: string;
+  image?: string;
+  batches?: any[];
+  instructors?: any[];
+  // Add index signature to allow additional properties
+  [key: string]: any;
+}
+
 const CourseDetailsPage = () => {
   const { courseId } = useParams();
   const navigate = useNavigate();
   const location = useLocation();
   
-  // Get course from URL parameter, fallback to first course
-  const course = courseId ? coursesData.find((c: any) => c.id === parseInt(courseId)) || coursesData[0] : coursesData[0];
-  const [batches, setBatches] = useState((course?.batches) || []);
+  const [course, setCourse] = useState<TransformedCourse | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [batches, setBatches] = useState<any[]>([]);
   const [showCreateBatchModal, setShowCreateBatchModal] = useState(false);
   const [showFilterDropdown, setShowFilterDropdown] = useState(false);
   const [selectedStatusFilter, setSelectedStatusFilter] = useState<string | null>(null);
@@ -24,6 +49,211 @@ const CourseDetailsPage = () => {
   const [batchToDelete, setBatchToDelete] = useState<number | null>(null);
   const [showEditModal, setShowEditModal] = useState(false);
   const [batchToEdit, setBatchToEdit] = useState<any>(null);
+
+  // Fetch course data from API
+  useEffect(() => {
+  const fetchCourseDetails = async () => {
+    try {
+      setLoading(true);
+      const token = localStorage.getItem("token");
+      
+      const response = await fetch("https://enquiry-node.vercel.app/api/subjects", {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${token}`,
+        },
+      });
+
+      if (!response.ok) {
+        throw new Error(`Failed to fetch courses (Status: ${response.status})`);
+      }
+
+      const data = await response.json();
+      console.log("Raw API Response:", JSON.stringify(data, null, 2));
+      console.log("Looking for courseId:", courseId);
+
+      // Find the specific course by courseId - check both _id and id fields
+      const apiCourse = data.find((c: CourseData) => 
+        c._id === courseId || c.id === courseId
+      );
+
+      console.log("Found course:", apiCourse);
+
+      if (apiCourse) {
+        const transformedCourse: TransformedCourse = {
+          id: apiCourse._id || apiCourse.id,
+          title: apiCourse.name || "",
+          courseCode: apiCourse.code || "",
+          date: apiCourse.createdAt || "N/A",
+          image: apiCourse.image || "https://images.unsplash.com/photo-1516116216624-53e697fedbea?w=800&h=300&fit=crop",
+          batches: Array.isArray(apiCourse.batches) ? apiCourse.batches : [],
+          instructors: Array.isArray(apiCourse.instructors) ? apiCourse.instructors : [],
+          ...apiCourse
+        };
+
+        console.log("Transformed course with batches:", transformedCourse);
+        setCourse(transformedCourse);
+        // Set batches directly from the course
+        if (Array.isArray(transformedCourse.batches) && transformedCourse.batches.length > 0) {
+          console.log("Setting batches from API course:", transformedCourse.batches);
+          setBatches(transformedCourse.batches);
+        }
+        setError(null);
+      } else {
+        throw new Error("Course not found");
+      }
+    } catch (err) {
+  console.error("Error fetching course details:", err);
+  
+  // First try to use course data from navigation state
+  if (location.state?.course) {
+    const stateCourse = location.state.course as any;
+    console.log("Using course from navigation state:", stateCourse);
+    const transformedCourse: TransformedCourse = {
+      id: stateCourse.id || stateCourse._id || "",
+      title: stateCourse.title || stateCourse.name || "",
+      courseCode: stateCourse.courseCode || stateCourse.code || "",
+      date: stateCourse.createdAt || "N/A",
+      image: stateCourse.image || "https://images.unsplash.com/photo-1516116216624-53e697fedbea?w=800&h=300&fit=crop",
+      batches: Array.isArray(stateCourse.batches) ? stateCourse.batches : [],
+      instructors: Array.isArray(stateCourse.instructors) ? stateCourse.instructors : [],
+    };
+    console.log("Transformed state course with batches:", transformedCourse);
+    setCourse(transformedCourse);
+    // Set batches directly from the state course
+    if (Array.isArray(transformedCourse.batches) && transformedCourse.batches.length > 0) {
+      console.log("Setting batches from state course:", transformedCourse.batches);
+      setBatches(transformedCourse.batches);
+    }
+    setError(null);
+  } else if (coursesData && coursesData.length > 0) {
+    // Fallback to static data
+    console.log("Using static data for course");
+    setError("Failed to load course details. Using static data.");
+    // Find matching course from static data by ID
+    let staticCourse = coursesData.find((c: any) => String(c.id) === String(courseId)) || coursesData[0];
+    console.log("Found static course:", staticCourse);
+    
+    const transformedCourse: TransformedCourse = {
+      id: String(staticCourse.id || ""),
+      title: staticCourse.title || "",
+      courseCode: staticCourse.courseCode || "",
+      date: staticCourse.date || "N/A",
+      image: staticCourse.image || "https://images.unsplash.com/photo-1516116216624-53e697fedbea?w=800&h=300&fit=crop",
+      batches: Array.isArray(staticCourse.batches) ? staticCourse.batches : [],
+      instructors: Array.isArray(staticCourse.instructors) ? staticCourse.instructors : [],
+    };
+    console.log("Transformed static course with batches:", transformedCourse);
+    setCourse(transformedCourse);
+    // Set batches directly from the static course
+    if (Array.isArray(transformedCourse.batches) && transformedCourse.batches.length > 0) {
+      console.log("Setting batches from static course:", transformedCourse.batches);
+      setBatches(transformedCourse.batches);
+    }
+  } else {
+    // If no data available at all
+    setError("Failed to load course details.");
+    setCourse({
+      id: "",
+      title: "Course not found",
+      courseCode: "",
+      date: "N/A",
+      image: "",
+      batches: [],
+      instructors: [],
+    });
+    setBatches([]);
+  }
+} finally {
+  setLoading(false);
+}
+  };
+
+  if (courseId) {
+    fetchCourseDetails();
+  }
+}, [courseId, location.state?.course]);
+
+  // Transform batch object to match expected field names
+  const transformBatchData = (batch: any): any => {
+    return {
+      // Map various possible field names to our expected format
+      batchCode: batch.batchCode || batch.code || batch.batch_code || "N/A",
+      batchName: batch.batchName || batch.name || batch.batch_name || "N/A",
+      sessionDate: batch.sessionDate || batch.date || batch.session_date || "N/A",
+      time: batch.time || batch.sessionTime || batch.session_time || batch.startTime || batch.start_time || "N/A",
+      status: batch.status || "N/A",
+      state: batch.state || batch.batch_state || "N/A",
+      students: batch.students || batch.studentCount || batch.student_count || batch.numberOfStudents || batch.number_of_students || 0,
+      sessionLink: batch.sessionLink || batch.link || batch.session_link || batch.meetingLink || "#",
+      ...batch // Keep all original fields as well
+    };
+  };
+
+  // Fetch batches for the course from backend
+  useEffect(() => {
+    const fetchBatchesFromBackend = async () => {
+      if (!courseId) {
+        console.log("No courseId available, skipping batch fetch");
+        return;
+      }
+
+      console.log("Fetching batches for courseId:", courseId);
+
+      try {
+        const token = localStorage.getItem("token");
+        
+        // Fetch batches from backend using the courseId as subjectId
+        // Try the query parameter format first
+        const response = await fetch(`https://enquiry-node.vercel.app/api/batches?subjectId=${courseId}`, {
+          method: "GET",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${token}`,
+          },
+        });
+
+        console.log("Backend batch API response status:", response.status);
+
+        if (response.ok) {
+          const batchesData = await response.json();
+          console.log("Fetched raw batches from backend API:", batchesData);
+          
+          // Handle both array and object responses
+          const batchesArray = Array.isArray(batchesData) ? batchesData : (batchesData.data || batchesData.batches || []);
+          
+          if (batchesArray.length > 0) {
+            // Transform all batches to match expected field names
+            const transformedBatches = batchesArray.map((batch: any) => transformBatchData(batch));
+            console.log("Transformed batches:", transformedBatches);
+            setBatches(transformedBatches);
+            return; // Success, exit
+          } else {
+            console.log("No batches returned from API, will use course batches as fallback");
+          }
+        } else {
+          console.warn("Backend API returned status:", response.status, "- will use fallback");
+        }
+      } catch (err) {
+        console.error("Error fetching batches from backend:", err);
+      }
+
+      // Fallback to course batches if API fails or returns nothing
+      console.log("Using fallback: course batches");
+      if (Array.isArray(course?.batches) && course.batches.length > 0) {
+        // Transform fallback batches as well
+        const transformedBatches = course.batches.map((batch: any) => transformBatchData(batch));
+        console.log("Setting transformed batches from course object:", transformedBatches);
+        setBatches(transformedBatches);
+      } else {
+        console.log("No batches available from course object either");
+        setBatches([]);
+      }
+    };
+
+    fetchBatchesFromBackend();
+  }, [courseId]);
 
   // Apply filter from navigation state
   useEffect(() => {
@@ -37,6 +267,7 @@ const CourseDetailsPage = () => {
       }
       setSelectedStatusFilter(filterValue);
     }
+    
     
     // If batchCode is provided in state, set it
     if (location.state?.batchCode) {
@@ -135,7 +366,6 @@ const CourseDetailsPage = () => {
           left: 0;
           right: 0;
           bottom: 0;
-          background-image: url('https://images.unsplash.com/photo-1516116216624-53e697fedbea?w=800&h=300&fit=crop');
           background-size: cover;
           background-position: center;
           background-blend-mode: overlay;
@@ -626,42 +856,63 @@ const CourseDetailsPage = () => {
 
       <div className="course-details-wrapper">
         <div className="course-details-container">
-          <div className="course-header-card">
-            <div className="course-header-content">
-              <div className="course-header-left">
-                <div className="course-header-info">
-                  <h1 className="course-header-title">{course.title}</h1>
-                  <p className="course-code-label">{course.courseCode}</p>
-                </div>
-              </div>
-
-              <div className="course-header-right">
-                <div className="avatars-and-link">
-                  <div className="instructors-avatars">
-                    {course.instructors?.map((instructor: any) => (
-                      <img
-                        key={instructor.id}
-                        src={instructor.avatar}
-                        alt="Instructor"
-                        className="avatar"
-                      />
-                    ))}
+          {loading ? (
+            <div style={{ padding: "40px", textAlign: "center", color: "#6b7280" }}>
+              <p>Loading course details...</p>
+            </div>
+          ) : error ? (
+            <div style={{ padding: "40px", textAlign: "center", color: "#dc2626" }}>
+              <p>{error}</p>
+            </div>
+          ) : course ? (
+            <div 
+              className="course-header-card"
+              style={{
+                backgroundImage: `url('${course.image || 'https://images.unsplash.com/photo-1516116216624-53e697fedbea?w=800&h=300&fit=crop'}')`
+              }}
+            >
+              <div className="course-header-content">
+                <div className="course-header-left">
+                  <div className="course-header-info">
+                    <h1 className="course-header-title">{course.title}</h1>
+                    <p className="course-code-label">{course.courseCode}</p>
                   </div>
-                  <button 
-                    className="show-all-people"
-                    onClick={() => navigate(`/instructor/course/${course.id}/people`)}
-                  >
-                    Show all people
-                  </button>
                 </div>
-                <div className="created-date-right">
-                  Created Date : {course.date}
+
+                <div className="course-header-right">
+                  <div className="avatars-and-link">
+                    <div className="instructors-avatars">
+                      {course.instructors?.map((instructor: any) => (
+                        <img
+                          key={instructor.id}
+                          src={instructor.avatar}
+                          alt="Instructor"
+                          className="avatar"
+                        />
+                      ))}
+                    </div>
+                    <button 
+                      className="show-all-people"
+                      onClick={() => navigate(`/instructor/course/${course.id}/people`)}
+                    >
+                      Show all people
+                    </button>
+                  </div>
+                  <div className="created-date-right">
+                    Created Date : {course.date}
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
+          ) : (
+            <div style={{ padding: "40px", textAlign: "center", color: "#6b7280" }}>
+              <p>No course data available</p>
+            </div>
+          )}
         </div>
 
+        {course && (
+        <>
         <div className="search-filter-section">
           <div className="search-filter-wrapper">
             <div className="search-input-wrapper">
@@ -728,6 +979,7 @@ const CourseDetailsPage = () => {
                     <th>Session Date</th>
                     <th>Time</th>
                     <th>Status</th>
+                    <th>State</th>
                     <th>No. of Students</th>
                     <th>Session Link</th>
                     <th>Action</th>
@@ -762,6 +1014,11 @@ const CourseDetailsPage = () => {
                               {batch.status}
                             </span>
                           </td>
+                          <td>
+                            <span style={{ fontSize: "12px", color: "#6b7280" }}>
+                              {batch.state || "—"}
+                            </span>
+                          </td>
                           <td>{batch.students}</td>
                           <td>
                             <a href={batch.sessionLink} className="session-link" target="_blank" rel="noreferrer">
@@ -787,9 +1044,14 @@ const CourseDetailsPage = () => {
           ) : (
             <div className="empty-message">
               <p>No batches found. Create a new batch to get started.</p>
+              <p style={{ fontSize: "12px", color: "#999", marginTop: "10px" }}>
+                (Debug: courseId={courseId}, batches.length={batches?.length})
+              </p>
             </div>
           )}
         </div>
+        </>
+        )}
 
         {showDeleteConfirm && (
           <div style={{ position: "fixed", top: 0, left: 0, width: "100vw", height: "100vh", background: "rgba(0,0,0,0.3)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 99999, padding: "20px" }}>
@@ -828,6 +1090,7 @@ const CourseDetailsPage = () => {
           }}
           initialData={null}
           isEditMode={false}
+          courseId={course?.id}
         />
       )}
       <CreateBatchModal
@@ -837,7 +1100,6 @@ const CourseDetailsPage = () => {
         initialData={typeof batchToEdit === 'object' ? batchToEdit : null}
         isEditMode={true}
       />
-
     </div>
   );
 };
