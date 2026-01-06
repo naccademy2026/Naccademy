@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import bannerImage from "/src/assets/images/image_testinginstructor.svg";
+import bannerImage from "../../../assets/images/image_testinginstructor.svg";
 import searchIcon from "../../../assets/icons/state_Search.svg";
 
 /* ACTION ICONS */
