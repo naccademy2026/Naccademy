@@ -16,7 +16,7 @@ const Login: React.FC = () => {
     if (email === "instructor@test.com" && password === "inst@123") {
       const mockUser = {
         // 👇 PASTE YOUR POSTMAN TOKEN HERE (replace the string below)
-        token: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsIm5hbWUiOm51bGwsImVtYWlsIjoiYWRtaW5AZXhhbXBsZS5jb20iLCJyb2xlIjoiQURNSU4iLCJpYXQiOjE3Njc2ODQyMzksImV4cCI6MTc2Nzc3MDYzOX0.8_k45txxHqwKVJ2bITUiih817kr8c5WxxYXlN05pLW4",
+        token: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjgsIm5hbWUiOiJOZXcgVXNlciIsImVtYWlsIjoibmV3dXNlckBleGFtcGxlLmNvbSIsInJvbGUiOiJpbnN0cnVjdG9yIiwiaWF0IjoxNzY3NzA1NjIyLCJleHAiOjE3Njc3OTIwMjJ9.haRCgNaQWTk-2Y5dlMRWw0KHbk1nb0WRiRpAG83YYBo",
         role: "INSTRUCTOR",
         userId: 1,
       };
