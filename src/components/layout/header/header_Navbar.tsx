@@ -1,5 +1,6 @@
 import type { FC } from 'react';
 import { useState, useRef, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useSidebar } from '../SidebarProvider';
 import NQALogo from '../../../assets/images/NQALogo.svg';
 import searchIconSrc from '../../../assets/icons/state_GreySearchIcon.svg';
@@ -17,6 +18,62 @@ const MergedHeader: FC<HeaderProps> = ({
   const [showMobileMenu, setShowMobileMenu] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const { toggle } = useSidebar();
+  const navigate = useNavigate();
+
+  // Community dropdown states
+  const [showCommunityMenu, setShowCommunityMenu] = useState(false);
+  const [showNConnectSubmenu, setShowNConnectSubmenu] = useState(false);
+  const communityRef = useRef<HTMLDivElement>(null);
+
+  // Abyasa dropdown states
+  const [showAbyasaMenu, setShowAbyasaMenu] = useState(false);
+  const [showAbyasaQATools, setShowAbyasaQATools] = useState(false);
+  const [showAbyasaPractice, setShowAbyasaPractice] = useState(false);
+  const [showAbyasaQuiz, setShowAbyasaQuiz] = useState(false);
+  const abyasaRef = useRef<HTMLDivElement>(null);
+
+  // nCareer dropdown states
+  const [showNCareerMenu, setShowNCareerMenu] = useState(false);
+  const [showNCareerInterviewSubmenu, setShowNCareerInterviewSubmenu] = useState(false);
+  const ncareerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    function handleOutsideClick(e: MouseEvent) {
+      const target = e.target as Node;
+      if (communityRef.current && communityRef.current.contains(target)) return;
+      if (abyasaRef.current && abyasaRef.current.contains(target)) return;
+      if (ncareerRef.current && ncareerRef.current.contains(target)) return;
+
+      setShowCommunityMenu(false);
+      setShowNConnectSubmenu(false);
+      setShowAbyasaMenu(false);
+      setShowAbyasaQATools(false);
+      setShowAbyasaPractice(false);
+      setShowAbyasaQuiz(false);
+      setShowNCareerMenu(false);
+      setShowNCareerInterviewSubmenu(false);
+    }
+
+    function handleEsc(e: KeyboardEvent) {
+      if (e.key === 'Escape') {
+        setShowCommunityMenu(false);
+        setShowNConnectSubmenu(false);
+        setShowAbyasaMenu(false);
+        setShowAbyasaQATools(false);
+        setShowAbyasaPractice(false);
+        setShowAbyasaQuiz(false);
+        setShowNCareerMenu(false);
+        setShowNCareerInterviewSubmenu(false);
+      }
+    }
+
+    document.addEventListener('mousedown', handleOutsideClick);
+    document.addEventListener('keydown', handleEsc);
+    return () => {
+      document.removeEventListener('mousedown', handleOutsideClick);
+      document.removeEventListener('keydown', handleEsc);
+    };
+  }, []);
 
   useEffect(() => {
     if (showSearch) inputRef.current?.focus();
@@ -101,6 +158,29 @@ const MergedHeader: FC<HeaderProps> = ({
         .mobile-menu a.active {
           color: #031D4F;
           font-weight: 600;
+        }
+
+        /* Dropdown menus for desktop nav */
+        .dropdown-menu {
+          min-width: 200px;
+        }
+
+        .dropdown-menu button {
+          background: transparent;
+          border: none;
+          width: 100%;
+          text-align: left;
+          font-family: 'Mada', sans-serif;
+          cursor: pointer;
+        }
+
+        .dropdown-menu button:focus {
+          outline: none;
+          box-shadow: inset 0 0 0 2px rgba(3,29,79,0.06);
+        }
+
+        .dropdown-submenu {
+          min-width: 180px;
         }
       `}</style>
 
@@ -233,12 +313,60 @@ const MergedHeader: FC<HeaderProps> = ({
 
           {/* RIGHT SECTION – Navigation Links (Desktop only) */}
           <div className="nav-links hidden xl:flex items-center gap-4 lg:gap-6 xl:gap-8">
-            
-            <div className="flex items-center gap-1 cursor-pointer">
-              <a href="#" className="text-gray-700 text-base lg:text-lg xl:text-xl font-mada hover:text-gray-900">
-                Community
-              </a>
-              <img src={dropdownIcon} alt="dropdown" className="w-1.5 h-1.5 lg:w-2 lg:h-2" />
+
+            {/* Community with dropdown */}
+            <div className="relative" ref={communityRef}>
+              <div className="flex items-center gap-1">
+                <button
+                  onClick={() => { navigate('/community'); setShowCommunityMenu(false); }}
+                  className="text-gray-700 text-base lg:text-lg xl:text-xl font-mada hover:text-gray-900"
+                >
+                  Community
+                </button>
+                <button
+                  aria-expanded={showCommunityMenu}
+                  aria-label="toggle community menu"
+                  onClick={(e) => { e.stopPropagation(); setShowCommunityMenu(s => !s); }}
+                  className="w-5 h-5 flex items-center justify-center"
+                >
+                  <img src={dropdownIcon} alt="dropdown" className="w-1.5 h-1.5 lg:w-2 lg:h-2" />
+                </button>
+              </div>
+
+              {showCommunityMenu && (
+                <div className="dropdown-menu absolute top-full left-0 mt-2 bg-white border border-gray-200 rounded shadow-md z-40 w-[220px]">
+                  <div className="flex flex-col py-2">
+                    <button onClick={() => { navigate('/community/parichaya'); setShowCommunityMenu(false); }} className="text-left px-4 py-2 text-gray-700 hover:bg-gray-50">Parichaya</button>
+                    <button onClick={() => { navigate('/community/gronet'); setShowCommunityMenu(false); }} className="text-left px-4 py-2 text-gray-700 hover:bg-gray-50">Gronet</button>
+
+                    {/* nConnect with nested submenu */}
+                    <div className="relative group">
+                      <button
+                        onMouseEnter={() => setShowNConnectSubmenu(true)}
+                        onMouseLeave={() => setShowNConnectSubmenu(false)}
+                        onClick={() => setShowNConnectSubmenu(s => !s)}
+                        className="w-full text-left px-4 py-2 flex items-center justify-between text-gray-700 hover:bg-gray-50"
+                      >
+                        <span>nConnect</span>
+                        <span className="text-gray-400">→</span>
+                      </button>
+
+                      {showNConnectSubmenu && (
+                        <div className="dropdown-submenu absolute top-0 left-full ml-2 bg-white border border-gray-200 rounded shadow-md w-[200px]">
+                          <button onClick={() => { navigate('/community/nconnect/meetup'); setShowCommunityMenu(false); }} className="text-left px-4 py-2 text-gray-700 hover:bg-gray-50">Meetup</button>
+                          <button onClick={() => { navigate('/community/nconnect/hackathon'); setShowCommunityMenu(false); }} className="text-left px-4 py-2 text-gray-700 hover:bg-gray-50">Hackathon</button>
+                          <button onClick={() => { navigate('/community/nconnect/workshop'); setShowCommunityMenu(false); }} className="text-left px-4 py-2 text-gray-700 hover:bg-gray-50">Workshop</button>
+                          <button onClick={() => { navigate('/community/nconnect/special-event'); setShowCommunityMenu(false); }} className="text-left px-4 py-2 text-gray-700 hover:bg-gray-50">Special Event</button>
+                          <button onClick={() => { navigate('/community/nconnect/xpertzone'); setShowCommunityMenu(false); }} className="text-left px-4 py-2 text-gray-700 hover:bg-gray-50">Xpertzone</button>
+                        </div>
+                      )}
+                    </div>
+
+                    <button onClick={() => { navigate('/community/success-stories'); setShowCommunityMenu(false); }} className="text-left px-4 py-2 text-gray-700 hover:bg-gray-50">Success Stories</button>
+                    <button onClick={() => { navigate('/community/testimonials'); setShowCommunityMenu(false); }} className="text-left px-4 py-2 text-gray-700 hover:bg-gray-50">Testimonials</button>
+                  </div>
+                </div>
+              )}
             </div>
 
             <a href="#" className="text-[#031D4F] text-base lg:text-lg xl:text-xl font-mada border-b-2 border-[#031D4F] pb-1">
@@ -249,18 +377,136 @@ const MergedHeader: FC<HeaderProps> = ({
               Articles
             </a>
 
-            <div className="flex items-center gap-1 cursor-pointer">
-              <a href="#" className="text-gray-700 text-base lg:text-lg xl:text-xl font-mada hover:text-gray-900">
-                Abyasa
-              </a>
-              <img src={dropdownIcon} alt="dropdown" className="w-1.5 h-1.5 lg:w-2 lg:h-2" />
+            {/* Abyasa with dropdown (click caret to toggle; click label to navigate) */}
+            <div className="relative" ref={abyasaRef}>
+              <div className="flex items-center gap-1">
+                <button
+                  onClick={() => { navigate('/abyasa'); setShowCommunityMenu(false); setShowAbyasaMenu(false); }}
+                  className="text-gray-700 text-base lg:text-lg xl:text-xl font-mada hover:text-gray-900"
+                >
+                  Abyasa
+                </button>
+                <button
+                  aria-expanded={false}
+                  aria-label="toggle abyasa menu"
+                  onClick={(e) => { e.stopPropagation(); setShowAbyasaMenu(s => !s); }}
+                  className="w-5 h-5 flex items-center justify-center"
+                >
+                  <img src={dropdownIcon} alt="dropdown" className="w-1.5 h-1.5 lg:w-2 lg:h-2" />
+                </button>
+              </div>
+
+              {showAbyasaMenu && (
+                <div className="dropdown-menu absolute top-full left-0 mt-2 bg-white border border-gray-200 rounded shadow-md z-40 w-[240px]">
+                  <div className="flex flex-col py-2">
+                    <button onClick={() => { navigate('/abyasa/programming-compiler'); setShowAbyasaMenu(false); }} className="text-left px-4 py-2 text-gray-700 hover:bg-gray-50">Programming Compiler</button>
+
+                    {/* QA Tools with submenu */}
+                    <div className="relative">
+                      <button
+                        onClick={() => setShowAbyasaQATools(s => !s)}
+                        className="w-full text-left px-4 py-2 flex items-center justify-between text-gray-700 hover:bg-gray-50"
+                      >
+                        <span>QA Tools</span>
+                        <span className="text-gray-400">→</span>
+                      </button>
+
+                      {showAbyasaQATools && (
+                        <div className="dropdown-submenu absolute top-0 left-full ml-2 bg-white border border-gray-200 rounded shadow-md w-[200px]">
+                          <button onClick={() => { navigate('/abyasa/qa-tools/testcase-management'); setShowAbyasaMenu(false); }} className="text-left px-4 py-2 text-gray-700 hover:bg-gray-50">Testcase Management</button>
+                          <button onClick={() => { navigate('/abyasa/qa-tools/quiz-management'); setShowAbyasaMenu(false); }} className="text-left px-4 py-2 text-gray-700 hover:bg-gray-50">Quiz Management</button>
+                        </div>
+                      )}
+                    </div>
+
+                    {/* Practice with submenu */}
+                    <div className="relative">
+                      <button
+                        onClick={() => setShowAbyasaPractice(s => !s)}
+                        className="w-full text-left px-4 py-2 flex items-center justify-between text-gray-700 hover:bg-gray-50"
+                      >
+                        <span>Practice</span>
+                        <span className="text-gray-400">→</span>
+                      </button>
+
+                      {showAbyasaPractice && (
+                        <div className="dropdown-submenu absolute top-0 left-full ml-2 bg-white border border-gray-200 rounded shadow-md w-[220px]">
+                          <button onClick={() => { navigate('/abyasa/practice/daily'); setShowAbyasaMenu(false); }} className="text-left px-4 py-2 text-gray-700 hover:bg-gray-50">Website</button>
+                          <button onClick={() => { navigate('/abyasa/practice/archive'); setShowAbyasaMenu(false); }} className="text-left px-4 py-2 text-gray-700 hover:bg-gray-50">API</button>
+                          <button onClick={() => { navigate('/abyasa/practice/leaderboard'); setShowAbyasaMenu(false); }} className="text-left px-4 py-2 text-gray-700 hover:bg-gray-50">SQL</button>
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="relative">
+                      <button
+                        onClick={() => setShowAbyasaQuiz(s => !s)}
+                        className="w-full text-left px-4 py-2 flex items-center justify-between text-gray-700 hover:bg-gray-50"
+                      >
+                        <span>Quiz of the Day</span>
+                        <span className="text-gray-400">→</span>
+                      </button>
+
+                      {showAbyasaQuiz && (
+                        <div className="dropdown-submenu absolute top-0 left-full ml-2 bg-white border border-gray-200 rounded shadow-md w-[200px]">
+                          <button onClick={() => { navigate('/abyasa/quiz-of-the-day/tech'); setShowAbyasaMenu(false); }} className="text-left px-4 py-2 text-gray-700 hover:bg-gray-50">Tech</button>
+                          <button onClick={() => { navigate('/abyasa/quiz-of-the-day/coding'); setShowAbyasaMenu(false); }} className="text-left px-4 py-2 text-gray-700 hover:bg-gray-50">Coding</button>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
 
-            <div className="flex items-center gap-1 cursor-pointer">
-              <a href="#" className="text-gray-700 text-base lg:text-lg xl:text-xl font-mada hover:text-gray-900">
-                nCareer
-              </a>
-              <img src={dropdownIcon} alt="dropdown" className="w-1.5 h-1.5 lg:w-2 lg:h-2" />
+            {/* nCareer with dropdown */}
+            <div className="relative" ref={ncareerRef}>
+              <div className="flex items-center gap-1">
+                <button
+                  onClick={() => { navigate('/ncareer'); setShowNCareerMenu(false); }}
+                  className="text-gray-700 text-base lg:text-lg xl:text-xl font-mada hover:text-gray-900"
+                >
+                  nCareer
+                </button>
+                <button
+                  aria-expanded={showNCareerMenu}
+                  aria-label="toggle nCareer menu"
+                  onClick={(e) => { e.stopPropagation(); setShowNCareerMenu(s => !s); }}
+                  className="w-5 h-5 flex items-center justify-center"
+                >
+                  <img src={dropdownIcon} alt="dropdown" className="w-1.5 h-1.5 lg:w-2 lg:h-2" />
+                </button>
+              </div>
+
+              {showNCareerMenu && (
+                <div className="dropdown-menu absolute top-full left-0 mt-2 bg-white border border-gray-200 rounded shadow-md z-40 w-[320px]">
+                  <div className="flex flex-col py-2">
+                    <button onClick={() => { navigate('/ncareer/jobs'); setShowNCareerMenu(false); }} className="text-left px-6 py-4 text-gray-700 hover:bg-gray-50 text-lg">Jobs</button>
+
+                    <div className="relative">
+                      <button
+                        onMouseEnter={() => setShowNCareerInterviewSubmenu(true)}
+                        onMouseLeave={() => setShowNCareerInterviewSubmenu(false)}
+                        onClick={() => setShowNCareerInterviewSubmenu(s => !s)}
+                        className="w-full text-left px-6 py-4 flex items-center justify-between text-gray-700 hover:bg-gray-50 text-lg"
+                      >
+                        <span>Interview Questions</span>
+                        <span className="text-gray-400">→</span>
+                      </button>
+
+                      {showNCareerInterviewSubmenu && (
+                        <div className="dropdown-submenu absolute top-0 left-full ml-2 bg-white border border-gray-200 rounded shadow-md w-[240px]">
+                          <button onClick={() => { navigate('/ncareer/interview-questions/general'); setShowNCareerMenu(false); }} className="text-left px-6 py-4 text-gray-700 hover:bg-gray-50 text-lg">General Questions</button>
+                          <button onClick={() => { navigate('/ncareer/interview-questions/latest'); setShowNCareerMenu(false); }} className="text-left px-6 py-4 text-gray-700 hover:bg-gray-50 text-lg">Latest Questions</button>
+                        </div>
+                      )}
+                    </div>
+
+                    <button onClick={() => { navigate('/ncareer/bowizzy'); setShowNCareerMenu(false); }} className="text-left px-6 py-4 text-gray-700 hover:bg-gray-50 text-lg">BoWizzy</button>
+                    <button onClick={() => { navigate('/ncareer/nstore'); setShowNCareerMenu(false); }} className="text-left px-6 py-4 text-gray-700 hover:bg-gray-50 text-lg">nStore</button>
+                  </div>
+                </div>
+              )}
             </div>
 
             <a href="#" className="text-gray-700 text-base lg:text-lg xl:text-xl font-mada hover:text-gray-900">
@@ -301,10 +547,10 @@ const MergedHeader: FC<HeaderProps> = ({
             <div className="mobile-menu xl:hidden">
               <div className="flex flex-col gap-2">
                 <a href="#" className="active">nAcademy</a>
-                <a href="#">Community</a>
+                <a href="/community">Community</a>
                 <a href="#">Articles</a>
-                <a href="#">Abyasa</a>
-                <a href="#">nCareer</a>
+                <a href="/abyasa">Abyasa</a>
+                <a href="/ncareer">nCareer</a>
                 <a href="#">Hire From Us</a>
                 <a href="#">Reach Out to Us</a>
               </div>

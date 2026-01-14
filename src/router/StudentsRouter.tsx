@@ -68,7 +68,7 @@ function ContentWithSidebar({ activeSection, setActiveSection }: { activeSection
           {/* Other Routes */}
           <Route path="/attendance" element={<Attendance />} />
           <Route path="/placements" element={<Placement />} />
-          
+
           {/* Profile Routes */}
           <Route path="/profile" element={<ProfileLanding />} />
           <Route path="/profile/courses" element={<ProfileCoursesViewAll />} />
