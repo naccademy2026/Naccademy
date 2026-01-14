@@ -17,11 +17,20 @@ const Home: React.FC = () => {
   //     setShowInterestsDialogue(false);
   //   }
   // }, []);
-
+  
   const handleCloseDialogue = () => {
     setShowInterestsDialogue(false);
     // localStorage.setItem("interestsCompleted", "true");
   };
+
+  const otherFieldCourses = [
+    { id: "c1", title: "Cybersecurity and Security Testing", badge: "STARTING SOON", imgSrc: "/images/course_cyber.jpg", rating: "4.0" },
+    { id: "c2", title: "Professional Starter Development: Java Full Stack", badge: "STARTING SOON", imgSrc: "/images/course_java.jpg", rating: "4.0" },
+    { id: "c3", title: "Professional Starter Development: Django with Python", badge: "STARTING SOON", imgSrc: "/images/course_django.jpg", rating: "4.0" },
+    { id: "c4", title: "Cloud Computing & DevOps", badge: "STARTING SOON", imgSrc: "/images/course_cloud.jpg", rating: "4.0" },
+    { id: "c5", title: "Data Science & Analytics", badge: "STARTING SOON", imgSrc: "/images/course_datasci.jpg", rating: "4.0" },
+    { id: "c6", title: "Professional Advanced: Automation with Java", badge: "STARTING SOON", imgSrc: "/images/course_automation.jpg", rating: "4.0" }
+  ];
 
   return (
     <>
@@ -29,7 +38,8 @@ const Home: React.FC = () => {
         isOpen={showInterestsDialogue}
         onClose={handleCloseDialogue}
       />
-      <div className="w-full bg-[#F7F7F7] min-h-screen px-2 sm:px-4 md:px-6 lg:px-8 pt-0">
+      <div className="bg-[#F7F7F7] min-h-screen p-2">
+
 
       {/* Hero Section
       <section className="relative w-full h-[500px] bg-gradient-to-r from-blue-50 to-indigo-50 flex items-center justify-center overflow-hidden rounded-lg">
@@ -46,14 +56,14 @@ const Home: React.FC = () => {
           </button>
         </div>
       </section> */}
-      <section className="py-2 sm:py-4 md:py-6 lg:py-8">
-        <div className="mx-auto w-full max-w-7xl px-3 sm:px-4">
+      <section className="py-2 sm:py-4 md:py-6 lg:py-8 px-[5px]">
+        <div className="mx-auto w-full max-w-7xl">
           <HeroCarousel />
         </div>
       </section>
 
       {/* Enhance your skills today section */}
-      <section className="py-2 sm:py-4 md:py-6 lg:py-8">
+      <section className="py-2 sm:py-4 md:py-6 lg:py-8 px-[5px]">
         <div className="mx-auto w-full max-w-[1072px] bg-white rounded-[8px] border border-[#E1E1E1] p-6 h-auto lg:h-[503px] gap-3">
           <div className="flex items-start justify-between mb-4">
             <h2 className="text-gray-900" style={{ fontFamily: "Mada, sans-serif", fontWeight: 600, fontSize: "24px", lineHeight: "100%", letterSpacing: "0%", fontStyle: "normal" }}>Enhance your skills today!</h2>
@@ -67,65 +77,18 @@ const Home: React.FC = () => {
         </div>
       </section>
 
-      {/* Upcoming Batches Section */}
-      <section className="py-2 sm:py-4 md:py-6 lg:py-8 -mx-2 md:-mx-6 lg:-mx-8 px-2 md:px-6 lg:px-8 rounded-lg">
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-8 items-center">
-          <h2 className="text-3xl font-bold text-gray-900 text-center md:text-left">Courses we offer in other fields</h2>
-          <button className="text-[#031D4F] font-semibold hover:underline mt-3 md:mt-0">
-            Explore more →
-          </button>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {/* Upcoming Course Card 1 */}
-          <div className="bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100 hover:shadow-xl transition-shadow duration-300">
-            <div className="h-48 bg-gradient-to-br from-orange-400 to-orange-600 relative">
-              <div className="absolute top-4 left-4 bg-orange-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
-                STARTING SOON
-              </div>
-            </div>
-            <div className="p-6">
-              <h3 className="text-xl font-bold text-gray-900 mb-2">Full Stack Development</h3>
-              <p className="text-sm text-gray-600 mb-4">Batch Code: FS-2024-01</p>
-              <p className="text-sm text-gray-500 mb-6">Starts: January 15, 2025</p>
-              <button className="w-full bg-[#031D4F] text-white py-3 rounded-lg font-semibold hover:bg-[#042a6b] transition-colors">
-                Register Now
-              </button>
-            </div>
+      {/* Courses we offer in other fields */}
+      <section className="py-2 sm:py-4 md:py-6 lg:py-8 px-[5px]">
+        <div className="mx-auto w-full max-w-[1072px] bg-white rounded-[8px] border border-[#E1E1E1] p-6 h-auto lg:h-[503px] gap-3">
+          <div className="flex items-start justify-between mb-4">
+            <h2 className="text-gray-900" style={{ fontFamily: "Mada, sans-serif", fontWeight: 600, fontSize: "24px", lineHeight: "100%", letterSpacing: "0%", fontStyle: "normal" }}>
+              Courses we offer in other fields
+            </h2>
+            <button className="text-[#031D4F] font-semibold hover:underline">Explore more →</button>
           </div>
 
-          {/* Upcoming Course Card 2 */}
-          <div className="bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100 hover:shadow-xl transition-shadow duration-300">
-            <div className="h-48 bg-gradient-to-br from-pink-400 to-pink-600 relative">
-              <div className="absolute top-4 left-4 bg-pink-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
-                STARTING SOON
-              </div>
-            </div>
-            <div className="p-6">
-              <h3 className="text-xl font-bold text-gray-900 mb-2">Data Science & Analytics</h3>
-              <p className="text-sm text-gray-600 mb-4">Batch Code: DS-2024-02</p>
-              <p className="text-sm text-gray-500 mb-6">Starts: January 20, 2025</p>
-              <button className="w-full bg-[#031D4F] text-white py-3 rounded-lg font-semibold hover:bg-[#042a6b] transition-colors">
-                Register Now
-              </button>
-            </div>
-          </div>
-
-          {/* Upcoming Course Card 3 */}
-          <div className="bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100 hover:shadow-xl transition-shadow duration-300">
-            <div className="h-48 bg-gradient-to-br from-teal-400 to-teal-600 relative">
-              <div className="absolute top-4 left-4 bg-teal-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
-                STARTING SOON
-              </div>
-            </div>
-            <div className="p-6">
-              <h3 className="text-xl font-bold text-gray-900 mb-2">Cloud Computing & DevOps</h3>
-              <p className="text-sm text-gray-600 mb-4">Batch Code: CC-2024-03</p>
-              <p className="text-sm text-gray-500 mb-6">Starts: January 25, 2025</p>
-              <button className="w-full bg-[#031D4F] text-white py-3 rounded-lg font-semibold hover:bg-[#042a6b] transition-colors">
-                Register Now
-              </button>
-            </div>
+          <div className="mt-2">
+            <CourseCarousel courses={otherFieldCourses} />
           </div>
         </div>
       </section>
@@ -153,27 +116,32 @@ const Home: React.FC = () => {
       </section> */}
 
       {/* CTA Section */}
-      <section className="py-2 sm:py-4 md:py-6 lg:py-8 -mx-2 md:-mx-6 lg:-mx-8 px-2 md:px-6 lg:px-8">
-        <h2 className="text-2xl md:text-3xl font-bold mb-6 md:mb-8 text-gray-900">Placements</h2>
-        <div className="bg-[#0A2463] text-white rounded-2xl p-6 md:p-12 flex flex-col md:flex-row items-center md:items-start gap-6 md:gap-8">
-          <div className="flex-1 min-w-0 max-w-xl text-center md:text-left space-y-4">
-            <h3 className="text-2xl md:text-3xl lg:text-4xl font-bold mb-2 md:mb-4">Your Skills Deserve the Right Opportunity</h3>
-            <p className="text-base md:text-lg lg:text-xl mb-4 md:mb-6 text-gray-200">
-              We don't just train you — we guide you till you get placed. Our dedicated placement team connects you with top companies.
-            </p>
-            <button className="bg-transparent border-2 border-white text-white px-6 py-3 rounded-lg font-semibold hover:bg-white hover:text-[#0A2463] transition-all duration-300 inline-flex items-center gap-2 w-full md:w-auto justify-center md:justify-start">
-              Enroll Now
-              <svg className="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-              </svg>
-            </button>
-          </div>
-          <div className="flex-shrink-0 mx-auto md:mx-0">
-            <img 
-              src={PlacementImage} 
-              alt="Student success" 
-              className="w-36 sm:w-48 md:w-80 h-36 sm:h-48 md:h-80 object-cover rounded-xl"
-            />
+      <section className="py-2 sm:py-4 md:py-6 lg:py-8 px-[5px]">
+        <div className="mx-auto w-full max-w-[1072px] bg-white rounded-[8px] border border-[#E1E1E1] p-6 gap-2 h-[300px] flex items-center">
+          <div className="w-full">
+            <h2 className="text-gray-900 mb-4" style={{ fontFamily: "Mada, sans-serif", fontWeight: 600, fontSize: "24px", lineHeight: "100%", letterSpacing: "0%", fontStyle: "normal" }}>Placements</h2>
+            <div className="text-white rounded-xl p-4 md:p-6 flex flex-col md:flex-row items-center md:items-start gap-4 h-[200px] relative overflow-hidden" style={{ background: "linear-gradient(101.2deg, #031D4F 0.38%, #1F396C 31.19%, #213C6F 58.68%, #031D4F 97.47%)" }}>
+              <div className="flex-1 min-w-0 max-w-xl text-center md:text-left space-y-3">
+                <h3 className="mb-1 md:mb-2" style={{ fontFamily: "Mada, sans-serif", fontWeight: 600, fontSize: "20px", lineHeight: "32px", letterSpacing: "0%", fontStyle: "normal" }}>Your Skills Deserve the Right Opportunity</h3>
+                <p className="mb-3 md:mb-4 text-gray-200" style={{ fontFamily: "Mada, sans-serif", fontWeight: 400, fontSize: "16px", lineHeight: "24px", letterSpacing: "0%", fontStyle: "normal" }}>
+                  We don't just train you — we guide you till you get placed. Our dedicated placement team connects you with top companies.
+                </p>
+                <button className="bg-transparent border-2 border-white text-white px-6 py-3 rounded-lg font-semibold hover:bg-white hover:text-[#0A2463] transition-all duration-300 inline-flex items-center gap-2 w-full md:w-auto justify-center md:justify-start">
+                  Enroll Now
+                  <svg className="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
+              <div className="flex-shrink-0 mx-auto md:ml-auto flex items-center justify-center md:absolute md:top-30 md:-translate-y-1/2 md:right-[50px]">
+                <img 
+                  src={PlacementImage} 
+                  alt="Student success" 
+                  style={{ width: '205px', height: '202px', objectFit: 'cover', opacity: 1, transform: 'none' }}
+                  className="rounded-xl"
+                />
+              </div>
+            </div>
           </div>
         </div>
       </section>

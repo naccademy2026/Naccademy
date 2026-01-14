@@ -4,7 +4,7 @@ import HomeCarouselImg3 from "../../assets/images/home_corouse_img3.svg.svg";
 import HomeCarouselImg2 from "../../assets/images/home_corouse_img2.svg.svg";
 
 const SlideOne = () => (
-  <div className="w-full h-full flex flex-col md:flex-row items-center gap-4 md:gap-6 lg:gap-[20px]">
+  <div className="w-full h-full flex flex-col md:flex-row items-center gap-4 md:gap-6 lg:gap-[20px] hero-slide">
     <img
       src={HomeCarouselImg}
       alt="MEAN Stack"
@@ -60,7 +60,7 @@ const SlideOne = () => (
 );
 
 const SlideTwo = () => (
-  <div className="w-full h-full flex flex-col md:flex-row items-center gap-4 md:gap-6 lg:gap-[20px]">
+  <div className="w-full h-full flex flex-col md:flex-row items-center gap-4 md:gap-6 lg:gap-[20px] hero-slide">
     <img src="/images/super_sale.svg" alt="Super Sale" className="flex-shrink-0 w-28 h-28 sm:w-36 sm:h-36 md:w-[140px] md:h-[180px] lg:w-[196.876px] lg:h-[320.3867px] object-cover rounded-lg" />
 
     <div className="flex-1 max-w-[420px] lg:max-w-[440px] text-center md:text-left">
@@ -77,7 +77,7 @@ const SlideTwo = () => (
 );
 
 const SlideThree = () => (
-  <div className="w-full h-full flex flex-col md:flex-row items-center gap-4 md:gap-6 lg:gap-[20px]">
+  <div className="w-full h-full flex flex-col md:flex-row items-center gap-4 md:gap-6 lg:gap-[20px] hero-slide">
     <img src="/images/cs3_manwriting.svg" alt="Testing" className="flex-shrink-0 w-28 h-28 sm:w-36 sm:h-36 md:w-[140px] md:h-[180px] lg:w-[196.876px] lg:h-[320.3867px] object-cover rounded-lg" />
 
     <div className="flex-1 max-w-[420px] lg:max-w-[440px] text-center md:text-left">
@@ -101,7 +101,7 @@ const SlideThree = () => (
 );
 
 const SlideFour = () => (
-  <div className="w-full h-full flex flex-col md:flex-row items-center gap-4 md:gap-6 lg:gap-[20px]">
+  <div className="w-full h-full flex flex-col md:flex-row items-center gap-4 md:gap-6 lg:gap-[20px] hero-slide">
     <img src="/images/cs4_Target.svg" alt="Build Skills" className="flex-shrink-0 w-28 h-28 sm:w-36 sm:h-36 md:w-[140px] md:h-[180px] lg:w-[196.876px] lg:h-[320.3867px] object-cover rounded-lg" />
 
     <div className="flex-1 max-w-[420px] lg:max-w-[440px] text-center md:text-left">
@@ -126,14 +126,71 @@ const HeroCarousel = () => {
   const next = () => setCurrent((p) => (p + 1) % TOTAL_SLIDES);
 
   return (
-    <section className="w-full flex justify-center items-center p-4">
-      <div className="relative w-full max-w-[1072px] bg-white border border-[#E1E1E1] rounded-[8px] overflow-hidden lg:h-[408.38671875px] group">
+    <>
+      <style>{`
+        /* Preserve desktop height but ensure mobile slides are at least desktop height, center content and avoid overlap */
+        .hero-carousel {
+          min-height: 408.38671875px;
+        }
+
+        @media (max-width: 1279px) {
+          /* Force slides to have at least desktop height and layout vertically centered */
+          .hero-slide {
+            min-height: 408.38671875px; /* desktop carousel height */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            padding-top: 12px;
+            padding-bottom: 12px;
+            box-sizing: border-box;
+            width: 100%;
+          }
+
+          /* Ensure inner slide area matches desktop inner height and centers content */
+          .hero-carousel .slide-area {
+            min-height: 348.38671875px; /* desktop inner slide content height */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+          }
+
+          /* Make images responsive on small screens and center them */
+          .hero-slide img {
+            width: auto !important;
+            height: auto !important;
+            max-width: 240px;
+            max-height: 360px;
+            display: block;
+            margin: 0 auto !important;
+          }
+
+          /* Ensure the text column spans full width and is centered */
+          .hero-slide .flex-1 {
+            max-width: 100% !important;
+            text-align: center !important;
+          }
+
+          /* Keep large-only decorative images hidden on small screens */
+          .hero-slide .hidden.lg\:flex {
+            display: none !important;
+          }
+
+          /* Slightly nudge nav buttons inward on smaller screens to avoid overlap */
+          .hero-carousel .left-nav { left: 8px !important; }
+          .hero-carousel .right-nav { right: 8px !important; }
+        }
+      `}</style>
+
+      <section className="w-full flex justify-center items-center p-4">
+<div className="relative w-full max-w-[1072px] bg-white border border-[#E1E1E1] rounded-[8px] overflow-hidden lg:h-[408.38671875px] group hero-carousel">
 
         {/* Navigation buttons (translucent, visible on hover) */}
         <button
           onClick={prev}
           aria-label="Previous slide"
-          className="absolute left-[16px] top-1/2 -translate-y-1/2 z-30 w-[40px] h-[40px] rounded-lg flex items-center justify-center bg-white/60 backdrop-blur-sm border border-[#E1E1E1] opacity-0 group-hover:opacity-100 transition"
+          className="absolute left-[16px] top-1/2 -translate-y-1/2 z-30 w-[40px] h-[40px] rounded-lg flex items-center justify-center bg-white/60 backdrop-blur-sm border border-[#E1E1E1] opacity-0 group-hover:opacity-100 transition left-nav"
         >
           <img src="/icons/corousel_navigateback.svg" alt="Prev" className="w-4 h-4" />
         </button>
@@ -141,13 +198,13 @@ const HeroCarousel = () => {
         <button
           onClick={next}
           aria-label="Next slide"
-          className="absolute right-[16px] top-1/2 -translate-y-1/2 z-30 w-[40px] h-[40px] rounded-lg flex items-center justify-center bg-white/60 backdrop-blur-sm border border-[#E1E1E1] opacity-0 group-hover:opacity-100 transition"
+          className="absolute right-[16px] top-1/2 -translate-y-1/2 z-30 w-[40px] h-[40px] rounded-lg flex items-center justify-center bg-white/60 backdrop-blur-sm border border-[#E1E1E1] opacity-0 group-hover:opacity-100 transition right-nav"
         >
           <img src="/icons/corousel_navigatenext.svg" alt="Next" className="w-4 h-4" />
         </button>
 
         {/* Slide area */}
-        <div className="px-5 py-6 md:px-8 md:py-8 lg:px-[60px] lg:pt-[40px] lg:pb-[20px]">
+        <div className="px-5 py-6 md:px-8 md:py-8 lg:px-[60px] lg:pt-[40px] lg:pb-[20px] slide-area">
           <div className="w-full h-auto lg:h-[348.38671875px] flex items-center">
             {current === 0 && <SlideOne />}
             {current === 1 && <SlideTwo />}
@@ -171,6 +228,7 @@ const HeroCarousel = () => {
         </div>
       </div>
     </section>
+      </>
   );
 };
 
